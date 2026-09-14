@@ -28,5 +28,11 @@ flask>=3.0.0
 # pycryptodome provides RSA/ECC timing reference
 pycryptodome>=3.18.0
 
+# --- AI Explainability (SHAP feature importance) ---
+shap>=0.42.0
+
+# --- Parquet Dataset Support (Hugging Face CICIDS2017) ---
+pyarrow>=12.0.0
+
 # --- Optional: Jupyter for exploratory notebooks ---
 # jupyter>=1.0.0

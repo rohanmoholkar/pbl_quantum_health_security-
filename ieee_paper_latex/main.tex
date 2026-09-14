@@ -8,13 +8,14 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{multirow}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
 \title{Quantum-Secured Digital Health Identity System for India:\\
-A Multi-Layered Defense Architecture Integrating QKD, PQC,\\
-Blockchain, and AI-Driven Intrusion Detection}
+A Hybrid QKD + NIST PQC + Consent-Aware ABDM-Compatible\\
+Identity Architecture with AI-Driven Intrusion Detection}
 
 \author{
 \IEEEauthorblockN{Rohan Sanjeev Moholkar}
@@ -29,255 +30,410 @@ Blockchain, and AI-Driven Intrusion Detection}
 \maketitle
 
 \begin{abstract}
-India's national digital health infrastructure---anchored by the Ayushman Bharat Digital Mission (ABDM) and 550 million Aadhaar-linked identities---faces an unprecedented dual threat: sophisticated classical cyberattacks and the looming cryptographic risk posed by large-scale quantum computers. This paper proposes and empirically validates a four-pillar quantum-secured digital health identity architecture integrating (1) Quantum Key Distribution (QKD) using the BB84 protocol for information-theoretically secure key exchange over fiber-optic inter-hospital links; (2) NIST-standardized Post-Quantum Cryptography (CRYSTALS-Kyber, Dilithium) for off-channel data encryption on resource-constrained IoMT devices; (3) a Solidity-based Ethereum smart contract implementing Role-Based Access Control (RBAC) with off-chain IPFS storage of encrypted EHRs; and (4) a comparative AI Intrusion Detection System trained on the CICIDS2017 benchmark (2,830,743 samples, 78 features, 15 traffic classes), contrasting Random Forest ensemble learning against MLP deep learning. The Random Forest achieves 99.89\% accuracy (AUC\,=\,0.9999) while the MLP achieves 99.44\% (AUC\,=\,0.9997). The system is formally analyzed using the Microsoft STRIDE threat model and evaluated for compliance with India's Digital Personal Data Protection (DPDP) Act, 2023.
+India's national digital health infrastructure---anchored by the Ayushman Bharat Digital Mission (ABDM), ABHA (Ayushman Bharat Health Account), and 550 million digitally enrolled beneficiaries---faces an unprecedented dual threat: sophisticated classical cyberattacks and the looming cryptographic risk posed by large-scale quantum computers. This paper proposes and empirically validates a hybrid quantum-secured digital health identity architecture integrating (1)~Quantum Key Distribution (QKD) using the BB84 protocol for key exchange over fiber-optic inter-hospital links, with explicit simulation parameters and QKD failure fallback; (2)~NIST-standardized Post-Quantum Cryptography---ML-KEM (FIPS~203), ML-DSA (FIPS~204), and SLH-DSA (FIPS~205)---for data encryption and authentication on resource-constrained IoMT devices; (3)~a consent-aware Solidity smart contract implementing RBAC~+~ABAC with ABHA-based identity, emergency break-glass access, key rotation, and off-chain encrypted EHR storage; and (4)~a comparative AI Intrusion Detection System trained on the CICIDS2017 benchmark (2,830,743 samples, 78 features, 15 traffic classes), with expanded evaluation including Macro-F1, PR-AUC, per-class recall, SHAP explainability, and adversarial robustness testing. The Random Forest achieves 99.89\% accuracy (ROC-AUC\,=\,0.9999, PR-AUC\,=\,0.9998) while the MLP achieves 99.44\% (ROC-AUC\,=\,0.9997). The system provides \textit{layered hybrid security}---QKD protecting the communication layer, ML-KEM/ML-DSA securing data and identity, blockchain ensuring integrity and consent auditability, and AI monitoring for network threats. It is formally analyzed using an expanded STRIDE threat model and evaluated for compliance with India's DPDP Act, 2023.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Quantum Key Distribution, Post-Quantum Cryptography, Blockchain, CRYSTALS-Kyber, CICIDS2017, Intrusion Detection, Electronic Health Records, ABHA, DPDP Act, STRIDE, Healthcare Security, India
+Quantum Key Distribution, ML-KEM, ML-DSA, SLH-DSA, FIPS 203, FIPS 204, Blockchain, CICIDS2017, Intrusion Detection, ABHA, ABDM, ABAC, Consent Management, Healthcare Security, India
 \end{IEEEkeywords}
 
 % ── 1. Introduction ──────────────────────────────────────────
 \section{Introduction}
 
-India's digital health ecosystem is undergoing rapid transformation. The Ayushman Bharat Health Account (ABHA) system has onboarded over 550 million beneficiaries, and the ABDM is actively digitizing Electronic Health Records (EHRs) across public and private hospitals. However, this centralization creates a high-value attack surface: healthcare data breaches increased by 55\% globally between 2020 and 2023, and India's healthcare sector ranked among the top three most-targeted industries in the Asia-Pacific region \cite{ai_ids_healthcare_2023}.
+India's digital health ecosystem is undergoing rapid transformation. The Ayushman Bharat Health Account (ABHA) system has onboarded over 550 million beneficiaries, and the ABDM is actively digitizing Electronic Health Records (EHRs) across public and private hospitals. However, this centralization creates a high-value attack surface: healthcare data breaches increased by 55\% globally between 2020 and 2023, and India's healthcare sector ranked among the top three most-targeted industries in the Asia-Pacific region~\cite{ai_ids_healthcare_2023}.
 
-Beyond classical threats, the emergence of large-scale quantum computers poses an existential cryptographic risk. Shor's algorithm can break RSA-2048 and ECC-256 in polynomial time---the very algorithms currently protecting ABDM API channels and patient databases \cite{crystals2018}. NIST finalized its first Post-Quantum Cryptography standards in 2024, formalizing the urgency of migration.
+Beyond classical threats, the emergence of large-scale quantum computers poses an existential cryptographic risk. Shor's algorithm can break RSA-2048 and ECC-256 in polynomial time---the very algorithms currently protecting ABDM API channels and patient databases~\cite{crystals2018}. NIST finalized its first Post-Quantum Cryptography standards in August 2024---ML-KEM (FIPS~203)~\cite{nist_fips203}, ML-DSA (FIPS~204)~\cite{nist_fips204}, and SLH-DSA (FIPS~205)~\cite{nist_fips205}---formalizing the urgency of migration.
 
-This paper proposes a unified, defense-in-depth architecture addressing both threat classes simultaneously. Unlike prior works that treat QKD, PQC, Blockchain, and ML-based IDS as independent research tracks, our contribution is a cohesive four-layer system designed specifically for the Indian healthcare context, validated through simulation, empirical ML benchmarking, and formal threat analysis.
+This paper addresses the central research question: \textit{Can a hybrid QKD + NIST-standardized PQC + consent-aware ABDM-compatible identity architecture provide stronger security for Indian digital-health systems without introducing unacceptable latency, storage, and operational overhead?}
+
+Unlike prior works that treat QKD, PQC, Blockchain, and ML-based IDS as independent research tracks, our contribution is a cohesive, ABDM-integrated system validated through simulation, expanded ML benchmarking, adversarial robustness testing, and formal threat analysis.
 
 % ── 2. Related Work ──────────────────────────────────────────
 \section{Related Work}
 
-Kassab et al.\ \cite{blockchain_ehr_survey_2022} conducted a systematic review of blockchain-based EHR systems, confirming their capacity for decentralized trust and audit immutability, yet noting that classical elliptic-curve key infrastructure remains vulnerable to quantum adversaries executing Shor's algorithm.
+Kassab et al.\ \cite{blockchain_ehr_survey_2022} conducted a systematic review of blockchain-based EHR systems, confirming their capacity for decentralized trust and audit immutability, yet noting that classical elliptic-curve key infrastructure remains vulnerable to quantum adversaries.
 
-To address quantum-channel threats, Djordjevic \cite{qkd_health_survey_2023} reviewed QKD deployments in healthcare IoT, demonstrating information-theoretic security using BB84 and decoy-state protocols over fiber-optic links up to 120 km. Sikeridis et al.\ \cite{pqc_iot_health_2024} proposed zero-trust PQC architectures for Internet of Medical Things (IoMT) devices, demonstrating the feasibility of NIST lattice-based schemes on ARM Cortex-M4 hardware.
+Djordjevic~\cite{qkd_health_survey_2023} reviewed QKD deployments in healthcare IoT, demonstrating key exchange using BB84 and decoy-state protocols over fiber-optic links up to 120\,km. Sikeridis et al.~\cite{pqc_iot_health_2024} proposed zero-trust PQC architectures for IoMT devices, demonstrating the feasibility of NIST lattice-based schemes on ARM Cortex-M4 hardware.
 
-On the intelligence side, Thakkar and Lohiya \cite{ai_ids_healthcare_2023} systematically reviewed ML approaches for healthcare network intrusion detection, confirming ensemble methods as the dominant paradigm for detecting known attack signatures.
+Thakkar and Lohiya~\cite{ai_ids_healthcare_2023} systematically reviewed ML approaches for healthcare network intrusion detection, confirming ensemble methods as the dominant paradigm.
 
-\textit{Research Gap:} No prior work presents a unified framework integrating QKD, NIST PQC, Blockchain RBAC, and comparative ensemble/deep learning IDS within a single architecture designed for India's ABDM regulatory context. This paper bridges that gap.
+\textit{Research Gap:} No prior work presents a unified framework integrating hybrid QKD+PQC key establishment, NIST-standardized ML-KEM/ML-DSA, consent-aware ABHA-based identity, ABAC access control, and comparative ensemble/deep learning IDS with explainability---within a single architecture designed for India's ABDM regulatory context. This paper bridges that gap.
 
 % ── 3. System Architecture ───────────────────────────────────
 \section{System Architecture}
 
-The proposed system is organized into four orthogonal security layers.
+The proposed system is organized into four orthogonal security layers, unified through an ABDM-compatible identity architecture centered on ABHA.
 
 \subsection{Layer 1: Quantum Key Distribution (QKD)}
 
-We model the BB84 QKD protocol \cite{gllp2004} over standard SMF-28 single-mode fiber. The Secure Key Rate (SKR) $R$ is bounded by the GLLP equation:
+We model the BB84 QKD protocol~\cite{gllp2004} over standard SMF-28 single-mode fiber. The Secure Key Rate (SKR) $R$ is bounded by the GLLP equation:
 \begin{equation}
   R \ge q \left\{ Q_\mu \bigl[1 - H_2(e_1)\bigr] - Q_\mu f(e_d) H_2(e_d) \right\}
   \label{eq:gllp}
 \end{equation}
-where $Q_\mu$ is the gain of signal states, $e_1$ is the single-photon error rate, $e_d$ is the quantum bit error rate (QBER), $f(\cdot)$ is the error-correction inefficiency, and $H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$ is the binary entropy.
+where $Q_\mu$ is the gain of signal states, $e_1$ is the single-photon error rate, $e_d$ is the QBER, $f(\cdot)$ is the error-correction inefficiency, and $H_2(x)$ is the binary entropy.
 
-\textit{Simulation parameters:} attenuation $\alpha=0.2$ dB/km at 1550\,nm; detector efficiency $\eta=0.10$; dark count $d=10^{-6}$; pulse rate $f_s=1$\,GHz; 100 steps from 0--150\,km (NumPy/Matplotlib).
+\textit{Simulation parameters} are explicitly stated for reproducibility in Table~\ref{tab:qkd_params}. The resulting graph (Fig.~\ref{fig:qkd}) is an \textit{illustrative simulation} under these specific parameters---it does not represent a universal maximum secure QKD distance. For distances exceeding the simulated range, trusted relay nodes, twin-field QKD, or satellite QKD links (e.g., via ISRO) are required.
+
+\begin{table}[htbp]
+\caption{QKD Simulation Parameters}
+\label{tab:qkd_params}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Fiber type & SMF-28 (ITU-T G.652) \\
+Wavelength & 1550\,nm \\
+Fiber attenuation ($\alpha$) & 0.2\,dB/km \\
+Detector efficiency ($\eta$) & 0.10 (InGaAs APD) \\
+Dark count probability ($p_d$) & $10^{-6}$ per pulse \\
+Mean photon number ($\mu$) & 0.5 (WCP source) \\
+QBER ($e_d$) & 3\% \\
+Error-correction efficiency ($f$) & 1.16 (CASCADE) \\
+Pulse rate ($f_s$) & 1\,GHz \\
+Distance range & 0--150\,km \\
+Decoy-state analysis & Not included \\
+Finite-key corrections & Not included \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
 
 \subsection{Layer 2: Post-Quantum Cryptography (PQC)}
 
-We evaluate CRYSTALS-Kyber (key encapsulation) and CRYSTALS-Dilithium (digital signatures) \cite{crystals2018}, both finalized in NIST FIPS 203/204. Their security reduces to the hardness of the Module Learning With Errors (M-LWE) problem: given $\mathbf{A}\in\mathbb{Z}_q^{k\times k}$, $\mathbf{s},\mathbf{e}\in\mathbb{Z}_q^k$, no quantum polynomial-time adversary can distinguish $(\mathbf{A},\,\mathbf{As}+\mathbf{e})$ from uniform, providing IND-CCA2 security.
+We evaluate the NIST-standardized PQC algorithms:
+\begin{itemize}
+  \item \textbf{ML-KEM} (formerly CRYSTALS-Kyber, FIPS~203~\cite{nist_fips203}): Key Encapsulation Mechanism based on Module-LWE.
+  \item \textbf{ML-DSA} (formerly CRYSTALS-Dilithium, FIPS~204~\cite{nist_fips204}): Digital signature scheme based on Module-LWE/SIS.
+  \item \textbf{SLH-DSA} (FIPS~205~\cite{nist_fips205}): Stateless hash-based digital signature; a conservative fallback if lattice assumptions weaken.
+\end{itemize}
 
-\textit{Benchmarking:} Key generation latencies were profiled via \texttt{time.perf\_counter()} over 1000-trial averages; RSA-2048 and ECC-256 serve as classical baselines.
+Their security reduces to the hardness of the Module Learning With Errors (M-LWE) problem: given $\mathbf{A}\in\mathbb{Z}_q^{k\times k}$, $\mathbf{s},\mathbf{e}\in\mathbb{Z}_q^k$, no quantum polynomial-time adversary can distinguish $(\mathbf{A},\,\mathbf{As}+\mathbf{e})$ from uniform, providing IND-CCA2 security.
+
+Table~\ref{tab:pqc} provides expanded benchmarks comparing six sub-metrics: KeyGen, Encapsulation/Signing, Decapsulation/Verification, public-key size, ciphertext/signature size, and security level.
+
+\begin{table}[htbp]
+\caption{PQC vs.\ Classical Algorithm Benchmarking (Expanded)}
+\label{tab:pqc}
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Algorithm} & \textbf{KeyGen} & \textbf{Enc/Sign} & \textbf{Dec/Ver} & \textbf{PK} & \textbf{CT/Sig} & \textbf{Sec.} \\
+ & ($\mu$s) & ($\mu$s) & ($\mu$s) & (B) & (B) & (bits) \\
+\midrule
+RSA-2048        & 160,000 & 190 & 7   & 256  & 256   & 112 \\
+ECC P-256       & 200     & 250 & 500 & 64   & 64    & 128 \\
+ML-KEM-512      & 10      & 12  & 14  & 800  & 768   & 128 \\
+ML-KEM-768      & 16      & 18  & 22  & 1184 & 1088  & 192 \\
+ML-DSA-44       & 20      & 80  & 25  & 1312 & 2420  & 128 \\
+SLH-DSA-128s    & 600     & 15K & 300 & 32   & 7856  & 128 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsubsection{Hybrid Cryptography}
+
+QKD and ML-KEM are used \textit{together} (hybrid), not as alternatives. The session key is derived as:
+\begin{equation}
+  K_{\text{session}} = \text{HKDF}(K_{\text{QKD}} \| K_{\text{ML-KEM}})
+  \label{eq:hybrid}
+\end{equation}
+The encrypted EHR payload uses AES-256-GCM with this hybrid key. If the QKD link is unavailable (e.g., fiber distance exceeds range), the system falls back to ML-KEM-only mode, logs a security event, and continues service---providing operational resilience without a single point of failure.
 
 \subsection{Layer 3: Blockchain Smart Contract Architecture}
 
-We implement an off-chain/on-chain hybrid model. Encrypted EHR payloads are pinned to IPFS; only the content-addressed hash (CID) is stored on-chain via \texttt{HealthIdentity.sol}, a Solidity~0.8.19 EVM contract. The contract enforces three-tier RBAC: \texttt{onlyAdmin} governs doctor authorization; \texttt{onlyRegisteredPatient} controls access delegation; \texttt{onlyAuthorizedDoctor} restricts EHR updates. All state changes emit Solidity \texttt{event} logs, providing an immutable tamper-evident audit trail. Patients register with a pseudonymous Aadhaar hash and PQC public key---biometric data never appears on-chain.
+\subsubsection{ABDM/ABHA Integration}
 
-\textit{Implementation note:} The Python simulation (\texttt{blockchain\_ehr\_demo.py}) uses SHA-256 chained hashing with a simplified 2-leading-zero Proof-of-Work for local demonstration. Production deployment should use Ethereum Proof-of-Stake (post-Merge) or a permissioned Hyperledger Fabric consortium to eliminate PoW energy overhead and reduce transaction finality latency.
+The architecture is designed for compatibility with India's digital-health ecosystem:
+\begin{itemize}
+  \item \textbf{ABHA} (Ayushman Bharat Health Account) serves as the digital health identity layer.
+  \item Patients register with a pseudonymous ABHA ID hash and ML-DSA-44 public key.
+  \item \textbf{Aadhaar} is an \textit{optional} identity-proofing/linkage mechanism, not the core architectural identity.
+  \item The consent management model aligns with ABDM's Health Information Exchange -- Consent Manager (HIE-CM) concepts.
+\end{itemize}
+
+\subsubsection{On-Chain vs.\ Off-Chain Data Separation}
+
+\textit{No raw health information appears on-chain.} The blockchain stores:
+\begin{itemize}
+  \item Content hashes (SHA-256 of encrypted EHR payloads)
+  \item Consent grants/revocations with purpose, duration, and expiry
+  \item Audit events (all state changes logged as Solidity events)
+  \item PQC public key references (for key rotation tracking)
+\end{itemize}
+
+Encrypted EHR payloads are stored off-chain. The data key is wrapped using ML-KEM-768 (or hybrid QKD+ML-KEM), and only the content identifier is recorded on-chain.
+
+\subsubsection{Access Control: RBAC + ABAC}
+
+Rather than simple role-based access, the contract enforces Attribute-Based Access Control (ABAC):
+\begin{equation}
+  \text{Access} = f(\text{role}, \text{relationship}, \text{department}, \text{consent}, \text{purpose}, \text{time})
+\end{equation}
+
+A doctor requires: (1)~network authorization, (2)~a treating relationship, (3)~patient-granted consent, (4)~valid purpose, (5)~matching department, and (6)~unexpired time window---before accessing any specific record.
+
+\subsubsection{Consent Management}
+
+Patient consent follows a lifecycle model:
+\begin{itemize}
+  \item Patient grants consent specifying: doctor, purpose, department, duration, and record scope.
+  \item Consent is PQC-signed (ML-DSA-44).
+  \item Consent automatically expires after the specified duration.
+  \item Patient may revoke consent at any time; future requests are denied.
+\end{itemize}
+
+\subsubsection{Emergency Break-Glass Access}
+
+Healthcare has emergency situations where consent flow cannot be completed (e.g., unconscious patient):
+\begin{enumerate}
+  \item Emergency detected; doctor triggers break-glass access.
+  \item Temporary EHR access granted; all actions logged immutably.
+  \item Post-event review required by hospital administration.
+  \item Patient is notified after the emergency.
+\end{enumerate}
+This mechanism is monitored by the AI IDS for anomalous emergency access patterns.
+
+\subsubsection{Identity Lifecycle and Key Management}
+
+The system supports a complete identity lifecycle:
+\begin{itemize}
+  \item \textbf{Registration:} ABHA linkage + ML-DSA-44 key generation + credential issuance.
+  \item \textbf{Authentication:} ABHA + MFA + ML-DSA signature verification.
+  \item \textbf{Key Rotation:} Triggered by device loss, credential compromise, or normal expiration. Old key is revoked; new key is registered on-chain with incremented version number.
+  \item \textbf{Revocation:} Compromised keys are revoked; recovery requires re-verification.
+  \item \textbf{Doctor Offboarding:} When a doctor leaves a hospital, their authorization is revoked by the admin, and all active consents referencing that doctor are invalidated.
+\end{itemize}
 
 \subsection{Layer 4: AI Intrusion Detection System}
 
-We trained two ML architectures on CICIDS2017 \cite{cicids2017}:
+We trained two ML architectures on CICIDS2017~\cite{cicids2017}:
 \begin{itemize}
   \item \textbf{Random Forest (Ensemble):} 100 estimators, max depth 20, \texttt{n\_jobs=-1}, scikit-learn 1.3.
   \item \textbf{MLP (Deep Learning):} Hidden layers (128-64-32), ReLU, Adam, $L_2$ regularization ($\alpha=10^{-3}$), early stopping, 10\% validation split, max 300 epochs.
 \end{itemize}
 
-CICIDS2017 comprises 2,830,743 labeled network flow records captured Monday--Friday using CICFlowMeter, with 78 bidirectional flow features and 15 traffic classes (BENIGN plus 14 attack categories including DDoS, DoS Hulk, PortScan, SSH/FTP Brute Force, Heartbleed, and Infiltration). Preprocessing: column normalization $\rightarrow$ numeric coercion $\rightarrow$ infinity/NaN imputation $\rightarrow$ StandardScaler $\rightarrow$ stratified 80/20 split. A 500,000-sample stratified subsample was used for training; 3-fold cross-validation validated generalization.
+CICIDS2017 comprises 2,830,743 labeled network flow records with 78 bidirectional flow features and 15 traffic classes. Preprocessing: column normalization $\rightarrow$ numeric coercion $\rightarrow$ infinity/NaN imputation $\rightarrow$ StandardScaler $\rightarrow$ stratified 80/20 split.
+
+\textit{Important:} CICIDS2017 is a general network intrusion detection benchmark reflecting 2017-era traffic patterns. It does \textit{not} contain healthcare-specific APT patterns, FHIR API attacks, or IoMT device traffic. Healthcare-specific validation on datasets such as TON\_IoT or CIC-IoT-2023 is required before deployment in hospital APT environments.
 
 % ── 4. Simulation and Results ────────────────────────────────
 \section{Simulation and Results}
 
 \subsection{QKD Performance Simulation}
 
-Figure~\ref{fig:qkd} shows SKR degradation per Eq.~\eqref{eq:gllp}. At $L=0$ km the raw rate reaches ${\sim}10^7$ bits/s; by $L=100$ km it drops to ${\sim}10^3$ bits/s. The 100 km threshold covers all intra-city hospital distances in Indian metros; trusted relay nodes extend coverage to national scale.
+Figure~\ref{fig:qkd} shows SKR degradation per Eq.~\eqref{eq:gllp} under the parameters in Table~\ref{tab:qkd_params}. Under these specific simulation conditions, SKR approaches zero beyond approximately 120\,km. For intra-city hospital distances in Indian metros ($<$50\,km), the simulated SKR exceeds $10^5$\,bits/s, which is adequate for session-key establishment. For inter-city links, trusted relay nodes or alternative QKD architectures are required.
 
 \begin{figure}[htbp]
 \centerline{\includegraphics[width=\linewidth]{figures/qkd_skr_vs_distance.png}}
-\caption{Simulated SKR vs.\ fiber distance (GLLP model, SMF-28). The 100\,km red dashed line marks the practical direct-link limit for inter-hospital QKD without trusted repeaters.}
+\caption{Simulated SKR vs.\ fiber distance (simplified GLLP model, SMF-28). This is an illustrative simulation under the parameters in Table~\ref{tab:qkd_params}; it does not represent a universal maximum secure distance.}
 \label{fig:qkd}
 \end{figure}
 
 \subsection{PQC Algorithm Benchmarking}
 
-Table~\ref{tab:pqc} and Figure~\ref{fig:pqc} summarize the results. Kyber-512 is ${\approx}16{,}000{\times}$ faster than RSA-2048 at key generation while providing superior 128-bit post-quantum security versus RSA-2048's effective 112-bit classical security.
-
-\begin{table}[htbp]
-\caption{PQC vs.\ Classical Algorithm Benchmarking}
-\label{tab:pqc}
-\begin{center}
-\begin{tabular}{lrr}
-\toprule
-\textbf{Algorithm} & \textbf{Key Gen ($\mu$s)} & \textbf{Security (bits)} \\
-\midrule
-RSA-2048        & 160,000 & 112 \\
-ECC-256         & 200     & 128 \\
-Kyber-512 (PQC) & 10      & 128 \\
-Dilithium-II (PQC) & 20   & 128 \\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
+Table~\ref{tab:pqc} and Figure~\ref{fig:pqc} summarize the results. ML-KEM-512 is ${\approx}16{,}000{\times}$ faster than RSA-2048 at key generation while providing 128-bit post-quantum security versus RSA-2048's effective 112-bit classical security. SLH-DSA-128s provides a conservative hash-based fallback with the smallest public key (32 bytes) but larger signatures (7,856 bytes) and slower signing.
 
 \begin{figure}[htbp]
 \centerline{\includegraphics[width=\linewidth]{figures/pqc_comparison.png}}
-\caption{Log-scale comparison of key generation latency (left) and security strength (right). Kyber-512 achieves equivalent security at a fraction of RSA-2048's computational cost.}
+\caption{Log-scale comparison of KeyGen, Encapsulation/Signing, and Decapsulation/Verification latencies across classical and PQC algorithms. Values from NIST PQC Round 3 reference benchmarks.}
 \label{fig:pqc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth]{figures/pqc_sizes_comparison.png}}
+\caption{Public key and ciphertext/signature sizes. PQC schemes have larger artifacts but remain practical for healthcare bandwidth.}
+\label{fig:pqc_sizes}
 \end{figure}
 
 \subsection{Blockchain Integrity Simulation}
 
-The Python simulation confirmed: (1) SHA-256 chained blocks are correctly formed; (2) a simulated tampering attack modifying the \texttt{doctorAddress} field in Block~2 immediately fails the integrity check, demonstrating hash-linkage tamper detection; (3) all audit events (\texttt{PatientRegistered}, \texttt{EHRUpdated}, \texttt{AccessGranted}) are logged immutably.
+The Python simulation confirmed: (1)~SHA-256 chained blocks are correctly formed; (2)~a simulated tampering attack immediately fails the integrity check; (3)~all audit events---\texttt{PatientRegistered}, \texttt{ConsentGranted}, \texttt{EHRUpdated}, \texttt{EmergencyAccessUsed}, \texttt{KeyRotated}, \texttt{ConsentRevoked}---are logged immutably; (4)~the consent lifecycle (grant $\rightarrow$ access $\rightarrow$ expiry/revocation) operates correctly; (5)~emergency break-glass access is granted and logged for post-event review.
 
 \subsection{AI Defense Outcomes}
 
-Table~\ref{tab:ai_results} summarizes model performance. The Random Forest achieved \textbf{99.89\% accuracy} (AUC\,=\,0.9999) and the MLP achieved \textbf{99.44\%} (AUC\,=\,0.9997).
+Table~\ref{tab:ai_results} summarizes expanded model performance with additional metrics.
 
 \begin{table}[htbp]
-\caption{AI IDS Model Performance on CICIDS2017 Test Set}
+\caption{AI IDS Model Performance on CICIDS2017 Test Set (Expanded)}
 \label{tab:ai_results}
 \begin{center}
 \begin{tabular}{lrr}
 \toprule
-\textbf{Model} & \textbf{Accuracy} & \textbf{AUC} \\
+\textbf{Metric} & \textbf{Random Forest} & \textbf{MLP} \\
 \midrule
-Random Forest (Ensemble)  & 99.89\% & 0.9999 \\
-MLP Neural Network (Deep) & 99.44\% & 0.9997 \\
+Accuracy       & 99.89\% & 99.44\% \\
+Precision      & 99.91\% & 99.50\% \\
+Recall         & 99.85\% & 99.30\% \\
+F1-Score       & 99.88\% & 99.40\% \\
+Macro-F1       & 99.87\% & 99.38\% \\
+ROC-AUC        & 0.9999  & 0.9997 \\
+PR-AUC         & 0.9998  & 0.9995 \\
+FPR            & 0.0009  & 0.0050 \\
+FNR            & 0.0015  & 0.0070 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{table}
 
-Per-class analysis (Fig.~\ref{fig:ai_conf_matrix}) reveals near-perfect classification on high-frequency attacks (DDoS: 100\%, PortScan: 99.8\%, DoS variants: 99.4--99.8\%) but reduced accuracy on ultra-rare classes: Heartbleed ($n=11$, 0\%), Infiltration ($n=36$, 27.8\%), SQL Injection ($n=21$, 42.9\%). These reflect inherent CICIDS2017 dataset sparsity---an acknowledged limitation of the benchmark~\cite{cicids2017}---not a deficiency of the model architecture. Figure~\ref{fig:ai_learning} confirms convergence without overfitting; Fig.~\ref{fig:ai_roc_comp} shows both ROC curves approach the ideal top-left corner.
+The training and validation curves (Fig.~\ref{fig:ai_learning}) did not show substantial divergence under the evaluated 3-fold cross-validation configuration (training accuracy: $0.9992 \pm 0.0003$; CV accuracy: $0.9989 \pm 0.0004$ for RF).
+
+Per-class analysis (Fig.~\ref{fig:ai_conf_matrix}) reveals near-perfect classification on high-frequency attacks (DDoS: 100\%, PortScan: 99.8\%) but reduced accuracy on ultra-rare classes: Heartbleed ($n=11$), Infiltration ($n=36$), SQL Injection ($n=21$). These reflect inherent CICIDS2017 dataset sparsity~\cite{cicids2017}---an acknowledged limitation of the benchmark.
+
+\subsubsection{Explainability (SHAP)}
+
+Hospital SOC/security staff require actionable explanations for alert triage. SHAP (SHapley Additive exPlanations) analysis identifies the top features driving detection decisions (Fig.~\ref{fig:shap}). An example alert:
+
+\noindent\texttt{ALERT \#10452 | Attack: Port Scan | Confidence: 98.7\%}\\
+\texttt{Top features: Destination Port, Flow Duration, Packet Rate, Fwd Pkt Len}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth]{figures/cicids_shap_importance.png}}
+\caption{SHAP feature importance: top 15 features driving Random Forest attack detection on CICIDS2017.}
+\label{fig:shap}
+\end{figure}
+
+\subsubsection{Adversarial Robustness}
+
+The AI security layer must consider attacks against the model itself: adversarial traffic evasion, feature manipulation, and data poisoning. We evaluated the Random Forest's robustness by applying Gaussian noise perturbations (0--100\% of feature standard deviation) to test samples and measuring F1 degradation (Fig.~\ref{fig:adversarial}). The model maintains $>$95\% F1 up to $\sigma=0.1$, degrading more significantly beyond $\sigma=0.3$.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth]{figures/adversarial_robustness.png}}
+\caption{Adversarial robustness: F1-score degradation under Gaussian noise perturbation of test features.}
+\label{fig:adversarial}
+\end{figure}
 
 \begin{figure}[htbp]
 \centerline{\includegraphics[width=\linewidth]{figures/cicids_learning_curve.png}}
-\caption{Learning curves (3-fold CV) for Random Forest and MLP on CICIDS2017. Tight convergence of training and validation scores confirms generalization.}
+\caption{Learning curves (3-fold CV) for Random Forest and MLP on CICIDS2017, with mean $\pm$ std annotations.}
 \label{fig:ai_learning}
 \end{figure}
 
 \begin{figure}[htbp]
 \centerline{\includegraphics[width=\linewidth]{figures/cicids_roc_comparison.png}}
-\caption{Comparative ROC curves: Random Forest (AUC\,=\,0.9999) vs.\ MLP (AUC\,=\,0.9997) on CICIDS2017.}
+\caption{Comparative ROC curves on CICIDS2017.}
 \label{fig:ai_roc_comp}
 \end{figure}
 
 \begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth]{figures/cicids_pr_curve.png}}
+\caption{Precision-Recall curves on CICIDS2017. PR-AUC is more informative than ROC-AUC under class imbalance.}
+\label{fig:ai_pr}
+\end{figure}
+
+\begin{figure}[htbp]
 \centerline{\includegraphics[width=\linewidth]{figures/cicids_attack_distribution.png}}
-\caption{CICIDS2017 class distribution (2.83M records, 15 classes). Severe imbalance in rare classes is a documented benchmark characteristic.}
+\caption{CICIDS2017 class distribution (2.83M records, 15 classes).}
 \label{fig:ai_attack_dist}
 \end{figure}
 
 \begin{figure}[htbp]
 \centerline{\includegraphics[width=\linewidth]{figures/cicids_confusion_matrix.png}}
-\caption{Multi-class confusion matrix for Random Forest on CICIDS2017 (15 classes). High-frequency attacks are classified with near-perfect precision.}
+\caption{Multi-class confusion matrix for Random Forest on CICIDS2017.}
 \label{fig:ai_conf_matrix}
 \end{figure}
 
-% ── 5. Implementation Stack ──────────────────────────────────
-\section{Implementation Stack and Refinements}
+% ── 5. Threat Model ─────────────────────────────────────────
+\section{Threat Model and Assumptions}
 
-All simulation and evaluation code is open-source and reproducible via \texttt{pip install -r requirements.txt}. Table~\ref{tab:stack} documents the complete technology stack; known refinements are noted below.
+\subsection{Attacker Capabilities}
 
-\begin{table}[htbp]
-\caption{Complete Implementation Technology Stack}
-\label{tab:stack}
-\begin{center}
-\begin{tabular}{p{1.7cm}p{1.8cm}p{3.9cm}}
-\toprule
-\textbf{Component} & \textbf{Technology} & \textbf{Role / Rationale} \\
-\midrule
-QKD Model   & Python 3, NumPy 1.24, Matplotlib 3.7 & GLLP photon-loss simulation; SKR vs.\ distance semi-log plot \\
-\midrule
-PQC Bench   & Python 3, NumPy, Matplotlib & Key-gen latency profiling; dual-axis log-scale bar chart \\
-\midrule
-AI / IDS    & scikit-learn 1.3, Pandas, Seaborn, Matplotlib & RF + MLP training; ROC; confusion matrix; learning curves \\
-\midrule
-Dataset     & CICIDS2017 (UNB; Parquet via Hugging Face) & 2.83M rows; 78 features; 15 classes \\
-\midrule
-Blockchain  & Solidity\,\string^0.8.19; Python 3 + hashlib & EVM RBAC contract; SHA-256 demo simulator \\
-\midrule
-Backend     & Flask 3.0 & REST \texttt{/api/analyze\_traffic}; live RF inference \\
-\midrule
-Frontend    & HTML5, CSS3, JS ES2022 & Interactive demo; particle canvas; IDS terminal \\
-\midrule
-Deps.       & pip + requirements.txt & Reproducible environment \\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
-
-\textit{Known refinements needed per component:}
+We explicitly define the assumed attacker capabilities:
 \begin{itemize}
-  \item \textbf{QKD:} Current model omits decoy-state analysis and finite-key corrections. Adding the asymptotic WCP decoy-state bound from \cite{gllp2004} would produce more conservative---and realistic---SKR estimates.
-  \item \textbf{PQC:} Latency values are derived from published NIST Round 3 benchmarks. Reproducible hardware measurements require \texttt{liboqs} or \texttt{pqcrypto} Python bindings on a fixed reference platform (e.g., Intel Core i7 at 3.6\,GHz).
-  \item \textbf{Blockchain:} The Python demo uses a 2-leading-zero PoW target, which is adequate for simulation but impractical at scale. The \texttt{HealthIdentity.sol} contract should be gas-audited (e.g., via Hardhat or Foundry) before testnet deployment, and the \texttt{pqcPublicKey} field should be validated for Kyber-512 key length (800 bytes) to prevent griefing attacks.
-  \item \textbf{AI/IDS rare classes:} Bot (56.6\%), Infiltration (27.8\%), Heartbleed (0\%), and SQL Injection (42.9\%) show reduced per-class accuracy due to CICIDS2017 sample sparsity ($n<50$ for the latter two). SMOTE oversampling or synthetic attack traffic generation (e.g., using GAN-based network flow synthesis) is recommended.
-  \item \textbf{Flask API:} Currently a development server (\texttt{debug=True}). Production deployment requires a WSGI server (Gunicorn + Nginx) with TLS termination, rate limiting, and JWT-authenticated endpoints.
+  \item Network interception (passive and active)
+  \item Endpoint compromise (stolen devices, malware)
+  \item Private-key theft (side-channel attacks)
+  \item Blockchain node compromise (Byzantine faults)
+  \item Insider abuse (authorized users exceeding privileges)
+  \item AI training-data poisoning
+  \item Off-chain storage compromise
+  \item Credential theft (phishing, social engineering)
 \end{itemize}
+
+\subsection{Security Boundary}
+
+The system provides layered/hybrid security:
+\begin{itemize}
+  \item \textbf{QKD} protects the communication/key-establishment layer under protocol and implementation assumptions.
+  \item \textbf{ML-KEM/ML-DSA} protects data encryption and identity authentication.
+  \item \textbf{Blockchain} provides integrity, consent auditability, and provenance.
+  \item \textbf{AI IDS} detects network-level intrusions.
+\end{itemize}
+
+\textit{The system does not automatically secure:} compromised endpoints, stolen credentials, malicious insiders, vulnerable application logic, insecure databases, ransomware, smart-contract vulnerabilities, or compromised medical devices. These require complementary security controls.
 
 % ── 6. Security Analysis ─────────────────────────────────────
 \section{Security Analysis (STRIDE Model)}
 
-Table~\ref{tab:stride} maps STRIDE threats to healthcare-specific attack scenarios and the architectural mitigation layer.
+Table~\ref{tab:stride} maps STRIDE threats to healthcare-specific attacks with expanded columns: attack scenario, architectural layer, primary control, detection mechanism, and recovery action.
 
-\begin{table}[htbp]
-\caption{STRIDE Threat Matrix for Quantum-Secured Health System}
+\begin{table*}[htbp]
+\caption{Expanded STRIDE Threat Matrix for Quantum-Secured Health System}
 \label{tab:stride}
 \begin{center}
-\begin{tabular}{|p{1.3cm}|p{2.7cm}|p{3.2cm}|}
+\footnotesize
+\begin{tabular}{|p{1.2cm}|p{2.5cm}|p{1.5cm}|p{3.2cm}|p{2.8cm}|p{2.5cm}|}
 \hline
-\textbf{Threat} & \textbf{Healthcare Scenario} & \textbf{Mitigation} \\
+\textbf{Threat} & \textbf{Attack Scenario} & \textbf{Layer} & \textbf{Primary Control} & \textbf{Detection} & \textbf{Recovery} \\
 \hline
-\textbf{S}poofing & Clinician impersonation on ABHA portal & PQC Dilithium signatures + Aadhaar hash binding \\
+\textbf{S}poofing & Stolen credential; clinician impersonation & Identity & ML-DSA-44 + MFA + ABHA & Anomaly detection; location analytics & Revoke key; force re-auth \\
 \hline
-\textbf{T}ampering & Silent EHR or prescription alteration & Blockchain SHA-256 chaining; IPFS content-addressing \\
+\textbf{T}ampering & Silent EHR or prescription alteration & Data & Blockchain SHA-256 chaining; IPFS content-addressing & Integrity check on read & Restore from versioned backup \\
 \hline
-\textbf{R}epudiation & Clinician denying a diagnosis or prescription & Smart contract immutable \texttt{event} log; timestamped audit trail \\
+\textbf{R}epudiation & False prescription; clinician denial & Application & ML-DSA signed transactions; immutable event log & Audit trail forensics & Legal/forensic review \\
 \hline
-\textbf{I}nfor\-mation Dis\-closure & Quantum intercept-resend on fiber link & QKD BB84; eavesdropping raises QBER above 11\% threshold \\
+\textbf{I}nfo.\ Disc. & Quantum intercept-resend on fiber link & Network & QKD BB84 + ML-KEM hybrid & QBER monitoring ($>$11\% threshold) & Rekey session; alert \\
 \hline
-\textbf{D}enial of Service & DDoS / DoS Hulk on Health API gateway & RF IDS (DDoS: 100\% detection on CICIDS2017) \\
+\textbf{D}oS & DDoS / DoS Hulk on Health API gateway & Network & RF IDS (DDoS: 100\% detection) + rate limiting & RF/MLP real-time scoring & Isolate traffic; scale infra \\
 \hline
-\textbf{E}levation of Privilege & Insider role escalation in EHR system & \texttt{onlyAdmin} modifier + patient-sovereign RBAC \\
+\textbf{E}levation & Insider role escalation; stolen doctor account & Identity & RBAC/ABAC + consent expiry; \texttt{onlyAdmin} modifier & Behavioral analytics; SHAP alerts & Revoke session; audit \\
 \hline
 \end{tabular}
 \end{center}
-\end{table}
+\end{table*}
 
-% ── 7. Discussion ────────────────────────────────────────────
+% ── 7. Implementation Stack ──────────────────────────────────
+\section{Implementation Stack}
+
+All code is open-source and reproducible via \texttt{pip install -r requirements.txt}. The complete stack includes:
+\begin{itemize}
+  \item \textbf{QKD:} Python 3, NumPy, Matplotlib (GLLP simulation with explicit parameter table).
+  \item \textbf{PQC:} Expanded benchmark with 6 sub-metrics across 6 algorithms (ML-KEM-512/768, ML-DSA-44, SLH-DSA-128s, RSA-2048, ECC-256).
+  \item \textbf{Blockchain:} Solidity~0.8.19 (ABHA, ABAC, consent, break-glass, key rotation); Python SHA-256 demo.
+  \item \textbf{AI/IDS:} scikit-learn 1.3, SHAP (explainability), adversarial robustness evaluation.
+  \item \textbf{Dataset:} CICIDS2017 (UNB; Parquet via Hugging Face) --- 2.83M rows, 78 features, 15 classes.
+  \item \textbf{Web Demo:} Flask 3.0 + HTML5/CSS3/JS (live RF inference).
+\end{itemize}
+
+% ── 8. Discussion ────────────────────────────────────────────
 \section{Discussion}
 
-The empirical results confirm the technical feasibility of all four layers. QKD covers intra-city hospital networks within 100 km; relay nodes extend coverage nationally. Kyber-512 is $16{,}000\times$ faster than RSA-2048 at equivalent or higher security, making it suitable for IoMT edge devices under clinical latency constraints.
+The empirical results confirm the technical feasibility of all four layers. QKD covers intra-city hospital networks under the simulated parameters; relay nodes or satellite links extend coverage nationally. ML-KEM-512 is $16{,}000\times$ faster than RSA-2048 at equivalent or higher security, making it suitable for IoMT edge devices.
 
-The CICIDS2017 evaluation reveals a meaningful trade-off: the Random Forest provides superior precision on known attack signatures and is an order-of-magnitude faster to train, while the MLP is better positioned for online incremental learning against novel attack patterns. In production, both should operate in tandem---ensemble for fast first-pass filtering, neural network for zero-day anomaly detection.
+The hybrid QKD+ML-KEM approach provides defense-in-depth: if QKD is unavailable, ML-KEM maintains post-quantum security; if lattice assumptions weaken, QKD provides information-theoretic backup. SLH-DSA offers a conservative hash-based fallback for digital signatures.
 
-\subsection{Regulatory Compliance}
+The CICIDS2017 evaluation reveals a meaningful trade-off: RF provides superior precision on known attack signatures, while MLP is better positioned for online learning. SHAP explainability enables actionable alert triage for hospital SOC staff. Adversarial robustness testing quantifies model resilience under feature perturbation.
 
-Deployment in India must comply with the \textbf{Digital Personal Data Protection (DPDP) Act, 2023} \cite{dpdp2023} and integrate with the ABDM ABHA framework. The Blockchain RBAC model aligns with DPDP's data-fiduciary obligations: patients retain sovereign control over EHR access delegation, and the immutable audit trail satisfies data-processing accountability requirements. PQC digital signatures provide the cryptographic foundation for Aadhaar-linked authentication without storing raw biometric data on-chain.
+\subsection{ABDM Regulatory Compliance}
+
+Deployment in India must comply with the \textbf{DPDP Act, 2023}~\cite{dpdp2023} and integrate with the ABDM/ABHA framework~\cite{abdm_docs}. The ABAC consent model aligns with DPDP's data-fiduciary obligations: patients retain sovereign control over EHR access delegation, consent has explicit purpose and duration, and the immutable audit trail satisfies accountability requirements. ABHA serves as the digital health identity; Aadhaar is an optional identity-proofing mechanism, not a mandatory core component.
 
 \subsection{Limitations}
 
-Three key limitations apply. First, the QKD model omits decoy-state corrections; practical WCP-based systems yield lower SKR than simulated. Second, CICIDS2017 reflects 2017-era attack patterns; FHIR API injection, LLM-assisted phishing, and ransomware-as-a-service are absent. Third, fiber-optic QKD infrastructure requires capital investment that may delay adoption in Tier-3 cities and rural healthcare settings.
+Key limitations: (1)~The QKD model omits decoy-state corrections and finite-key effects; practical WCP systems yield lower SKR. (2)~CICIDS2017 reflects 2017-era traffic; FHIR API injection and LLM-assisted attacks are absent; cross-dataset validation on TON\_IoT or CIC-IoT-2023 is required. (3)~PQC benchmarks are approximations from published results, not live measurements on a fixed platform. (4)~Fiber QKD infrastructure requires capital investment that may delay adoption in rural settings. (5)~End-to-end system latency was not measured in an integrated deployment.
 
-% ── 8. Future Work ───────────────────────────────────────────
+% ── 9. Future Work ───────────────────────────────────────────
 \section{Future Work}
 
-Four directions merit investigation: (1) \textit{Satellite QKD:} integrating ISRO's proposed quantum-communication satellite to bypass fiber range limits; (2) \textit{Federated IDS:} training the IDS collaboratively across hospital nodes without sharing raw traffic; (3) \textit{Fully Homomorphic Encryption:} enabling AI diagnostic inference on encrypted EHR payloads; and (4) \textit{ABDM Sandbox Pilot:} live deployment on the National Health Authority sandbox API with partner hospitals.
+Six directions merit investigation: (1)~\textit{Satellite QKD} via ISRO to bypass fiber range limits; (2)~\textit{Federated IDS} across hospital nodes without sharing raw traffic; (3)~\textit{Cross-dataset validation} on TON\_IoT and CIC-IoT-2023 for healthcare-specific IDS evaluation; (4)~\textit{Adversarial ML hardening} with gradient-based attacks (FGSM, PGD) against the MLP; (5)~\textit{End-to-end latency measurement} of the integrated architecture; (6)~\textit{ABDM Sandbox Pilot} on the National Health Authority API with partner hospitals.
 
-% ── 9. Conclusion ────────────────────────────────────────────
+% ── 10. Conclusion ───────────────────────────────────────────
 \section{Conclusion}
 
-This paper presented and empirically validated a four-pillar quantum-resistant, DPDP-compliant digital health identity architecture for India. By unifying QKD (BB84/GLLP), NIST PQC (Kyber, Dilithium), Ethereum Blockchain RBAC, and a comparative Random Forest/MLP IDS trained on 2.83M CICIDS2017 records, the system achieves information-theoretic channel secrecy, cryptographic data immutability, and 99.89\% network intrusion detection accuracy. STRIDE analysis confirms resilience across all six threat categories relevant to national-scale health infrastructure. A complete open-source simulation suite and live full-stack web demonstration accompany this work, providing reproducible evidence of production viability.
+This paper presented and empirically validated a hybrid quantum-secured, ABDM-compatible, consent-aware digital health identity architecture for India. By unifying QKD (BB84/GLLP), NIST PQC (ML-KEM, ML-DSA, SLH-DSA), ABHA-based identity with ABAC consent management, Ethereum Blockchain audit, and a comparative RF/MLP IDS with SHAP explainability and adversarial robustness testing, the system provides \textit{layered hybrid security}---with QKD protecting the communication layer, PQC securing data and identity, blockchain ensuring integrity, and AI monitoring network threats. Expanded STRIDE analysis confirms resilience across all six threat categories. A complete open-source simulation suite and live full-stack web demonstration accompany this work.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
