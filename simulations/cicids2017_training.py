@@ -460,9 +460,11 @@ try:
     explainer = shap.TreeExplainer(rf_trained)
     shap_values = explainer.shap_values(X_shap)
 
-    # For binary classification, shap_values may be a list [class_0, class_1]
+    # For binary classification, shap_values may be a list [class_0, class_1] or a 3D array
     if isinstance(shap_values, list):
         shap_vals = shap_values[1]  # Attack class
+    elif hasattr(shap_values, 'shape') and len(shap_values.shape) == 3:
+        shap_vals = shap_values[:, :, 1]  # Attack class
     else:
         shap_vals = shap_values
 

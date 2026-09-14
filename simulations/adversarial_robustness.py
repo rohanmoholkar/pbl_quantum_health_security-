@@ -42,8 +42,7 @@ try:
     scaler = joblib.load(os.path.join(MODEL_DIR, 'cicids_scaler.pkl'))
     X_test = np.load(os.path.join(DATA_DIR, 'X_test_sample.npy'))
     y_test = np.load(os.path.join(DATA_DIR, 'y_test_sample.npy'))
-    y_labels = np.load(os.path.join(DATA_DIR, 'y_test_labels.npy'), allow_pickle=True)
-    y_binary = np.where(y_labels == 'BENIGN', 0, 1)
+    y_binary = y_test
     print(f"  ✓ Model loaded, {len(X_test):,} test samples")
 except FileNotFoundError as e:
     print(f"  ✗ ERROR: {e}")
