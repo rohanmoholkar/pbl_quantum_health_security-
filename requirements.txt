@@ -1,0 +1,32 @@
+# ============================================================
+# Quantum-Secured Digital Health Identity System
+# PBL-3 — Manipal University Jaipur
+# Author: Rohan Sanjeev Moholkar
+# ============================================================
+# Install all dependencies with:
+#   pip install -r requirements.txt
+
+# --- Core Scientific Stack ---
+numpy>=1.24.0
+scipy>=1.10.0
+
+# --- Machine Learning ---
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# --- Data Handling ---
+pandas>=2.0.0
+
+# --- Visualisation ---
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# --- Web Backend (Live Demo) ---
+flask>=3.0.0
+
+# --- Cryptography Benchmarking (pqc_compare.py) ---
+# pycryptodome provides RSA/ECC timing reference
+pycryptodome>=3.18.0
+
+# --- Optional: Jupyter for exploratory notebooks ---
+# jupyter>=1.0.0

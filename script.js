@@ -116,11 +116,34 @@
     let sessionCorrect = 0;
     let confidenceSum = 0;
 
-    function addLine(text, cls) {
+    // Severity → CSS class mapping
+    const SEVERITY_CLASS = {
+        safe:     'success',
+        medium:   'warning',
+        high:     'error',
+        critical: 'danger',
+        unknown:  'muted'
+    };
+
+    function addLine(text, cls, color) {
         const div = document.createElement('div');
         div.className = 'term-line ' + (cls || '');
         div.textContent = text;
+        if (color) div.style.color = color;
         termBody.appendChild(div);
+        termBody.scrollTop = termBody.scrollHeight;
+    }
+
+    function addConfidenceBar(confidence, color) {
+        const wrap = document.createElement('div');
+        wrap.className = 'term-line conf-bar-wrap';
+        wrap.innerHTML = `
+          <span class="conf-label">Confidence</span>
+          <div class="conf-track">
+            <div class="conf-fill" style="width:${confidence.toFixed(1)}%;background:${color}"></div>
+          </div>
+          <span class="conf-pct">${confidence.toFixed(1)}%</span>`;
+        termBody.appendChild(wrap);
         termBody.scrollTop = termBody.scrollHeight;
     }
 
@@ -128,7 +151,7 @@
         sessionTotal++;
         if (data.is_attack_prediction) sessionAttacks++;
         else sessionSafe++;
-        if (data.is_attack_prediction === data.is_actual_attack) sessionCorrect++;
+        if (data.correct_prediction) sessionCorrect++;
         confidenceSum += data.confidence;
 
         statTotal.textContent = sessionTotal;
@@ -142,33 +165,58 @@
     }
 
     async function analyzeOne() {
-        addLine('> Capturing TCP packet on Health API port 443…', 'muted');
+        const ts = new Date().toLocaleTimeString('en-GB', {hour12: false});
+        addLine(`[${ts}] Intercepting network flow on Health-API :443 …`, 'muted');
 
         try {
             const res = await fetch('/api/analyze_traffic');
-            if (!res.ok) throw new Error('Backend offline');
-            const data = await res.json();
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.message || `HTTP ${res.status}`);
+            }
+            const d = await res.json();
 
-            // Show telemetry
+            // ── Telemetry line ────────────────────────────────────
             addLine(
-                `  Telemetry → Duration: ${data.telemetry['Flow Duration']}s  FwdPkts: ${data.telemetry['Total Fwd Packets']}  BwdPkts: ${data.telemetry['Total Bwd Packets']}  Bytes/s: ${data.telemetry['Flow Bytes/s']}`,
+                `  Flow → Dur:${d.telemetry['Flow Duration']}  ` +
+                `Fwd:${d.telemetry['Total Fwd Packets']}  ` +
+                `Bwd:${d.telemetry['Total Bwd Packets']}  ` +
+                `Bytes/s:${d.telemetry['Flow Bytes/s']}  ` +
+                `Pkts/s:${d.telemetry['Flow Packets/s']}`,
                 'data'
             );
 
-            // Show ground truth vs prediction
-            const truthTag = data.is_actual_attack ? 'ATTACK' : 'NORMAL';
+            // ── Ground-truth label ────────────────────────────────
+            const icon     = d.threat_icon  || '?';
+            const color    = d.threat_color || '#94a3b8';
+            const severity = (d.severity    || 'unknown').toUpperCase();
+            const trueLabel = d.true_label  || 'UNKNOWN';
 
-            if (data.is_attack_prediction) {
-                addLine(`✗ [BLOCKED] Intrusion Detected — Confidence ${data.confidence.toFixed(1)}% (Ground Truth: ${truthTag})`, 'error');
-                addLine(`→ Connection dropped. Source IP blacklisted.`, 'warning');
+            addLine(`  Ground Truth: ${icon} ${trueLabel}  [${severity}]`, SEVERITY_CLASS[d.severity] || 'muted', color);
+
+            // ── Model prediction ──────────────────────────────────
+            if (d.is_attack_prediction) {
+                addLine(`  ✗ [BLOCKED] INTRUSION DETECTED — Source blacklisted`, 'danger');
+                addLine(`    → Quantum firewall rule injected. EHR access revoked.`, 'error');
             } else {
-                addLine(`✓ [PASSED] Normal Traffic — Confidence ${data.confidence.toFixed(1)}% (Ground Truth: ${truthTag})`, 'success');
+                addLine(`  ✓ [PASSED]  Benign traffic — forwarded to health API`, 'success');
             }
 
-            addLine('─'.repeat(60), 'sep');
-            updateStats(data);
+            // ── Confidence bar ────────────────────────────────────
+            addConfidenceBar(d.confidence, color);
+
+            // ── Correct / incorrect ───────────────────────────────
+            const verdict = d.correct_prediction
+                ? '  ✔ Prediction CORRECT'
+                : '  ✘ Prediction WRONG  (false ' + (d.is_attack_prediction ? 'positive' : 'negative') + ')';
+            addLine(verdict, d.correct_prediction ? 'success' : 'warning');
+
+            addLine('─'.repeat(64), 'sep');
+            updateStats(d);
+
         } catch (err) {
-            addLine('[ERROR] Could not reach Flask backend. Is app.py running on port 5001?', 'danger');
+            addLine('[ERROR] ' + err.message, 'danger');
+            addLine('  → Is app.py running on port 5001?', 'muted');
         }
     }
 
@@ -183,9 +231,9 @@
     autoBtn.addEventListener('click', async () => {
         analyzeBtn.disabled = true;
         autoBtn.disabled = true;
-        addLine('[AUTO] Streaming 5 consecutive packets…', 'sys');
-        for (let i = 0; i < 5; i++) {
-            await new Promise((r) => setTimeout(r, 700));
+        addLine('[AUTO] Streaming 10 consecutive flows from CICIDS2017 test set…', 'sys');
+        for (let i = 0; i < 10; i++) {
+            await new Promise((r) => setTimeout(r, 600));
             await analyzeOne();
         }
         addLine('[AUTO] Stream complete.', 'sys');
