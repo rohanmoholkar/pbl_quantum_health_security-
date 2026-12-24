@@ -62,5 +62,5 @@ for seed in seeds:
             r = binary_metrics(yb, score("XGBoost", fit_bin("XGBoost", seed, Xa[:, keep], y), Xb[:, keep]), .5, w)
             abl.append(dict(dropped=g, seed=seed, n_features=len(keep), f1=r["f1"], recall=r["recall"], fpr=r["fpr"]))
     print(protocol, "seed", seed, "done", flush=True)
-os.makedirs(f"{ROOT}/results/ids/parts", exist_ok=True)
-json.dump(dict(unseen=rows, poisoning=poi, ablation=abl), open(f"{ROOT}/results/ids/parts/unseen_{protocol}_{'_'.join(map(str, seeds))}.json", "w"), default=float)
+os.makedirs(f"{RESULTS}/ids/parts", exist_ok=True)
+json.dump(dict(unseen=rows, poisoning=poi, ablation=abl), open(f"{RESULTS}/ids/parts/unseen_{protocol}_{'_'.join(map(str, seeds))}.json", "w"), default=float)

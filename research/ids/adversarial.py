@@ -40,5 +40,5 @@ for seed in seeds:
                 if name == "MLP":
                     for eps in (0, .05, .1, .2, .5): pgd.append(dict(eps=eps, seed=seed, recall=float((pgd_mlp(m, Xm, eps, ctrl) >= .5).mean())))
     print("seed", seed, "done", flush=True)
-os.makedirs(f"{ROOT}/results/ids/parts", exist_ok=True)
-json.dump(dict(rows=rows, clean=clean, noise=noise, pgd=pgd, fam=fam), open(f"{ROOT}/results/ids/parts/adv_{'_'.join(map(str, seeds))}.json", "w"), default=float)
+os.makedirs(f"{RESULTS}/ids/parts", exist_ok=True)
+json.dump(dict(rows=rows, clean=clean, noise=noise, pgd=pgd, fam=fam), open(f"{RESULTS}/ids/parts/adv_{'_'.join(map(str, seeds))}.json", "w"), default=float)

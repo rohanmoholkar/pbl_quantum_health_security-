@@ -15,7 +15,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RESULTS = f"{ROOT}/results"
 which = sys.argv[1]
 files = sorted(glob.glob(f"{ROOT}/datasets/cicids2017/machine_learning/*.parquet"))
 df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
@@ -48,6 +48,6 @@ out = dict(model=which, n_train=len(ytr), n_test=len(yte), tn=tn, fp=fp, fn=fn, 
            fpr=fp/(fp+tn), fnr=fn/(fn+tp),
            test_rows_with_exact_duplicate_in_train=leak,
            test_attack_rows_with_exact_duplicate_in_train=leak_attack, fit_seconds=fit_s)
-os.makedirs(f"{ROOT}/results/legacy", exist_ok=True)
-json.dump(out, open(f"{ROOT}/results/legacy/{which}.json", "w"), indent=2)
+os.makedirs(f"{RESULTS}/legacy", exist_ok=True)
+json.dump(out, open(f"{RESULTS}/legacy/{which}.json", "w"), indent=2)
 print(json.dumps(out, indent=2))

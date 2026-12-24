@@ -2,7 +2,7 @@
 import csv, datetime, hashlib, json, os, platform, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RESULTS = os.path.join(ROOT, "results")
+RESULTS = os.environ.get("RESULTS_DIR") or os.path.join(ROOT, "results")   # verify.py redirects re-runs to a temporary copy
 CONFIG_PATH = os.path.join(ROOT, "research", "config.json")
 CFG = json.load(open(CONFIG_PATH))
 

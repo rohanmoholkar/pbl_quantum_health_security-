@@ -25,5 +25,5 @@ for name in ("RandomForest", "XGBoost", "MLP"):
             out.append(dict(model=name, defence=d, level=lvl, seed=seed, f1_clean=r["f1"], fpr_clean=float((prob(name, m, Xn) >= .5).mean()),
                             fpr_benign_with_action=float((prob(name, m, act(Xn, *draw(rng, len(Xn), lvl))) >= .5).mean()),
                             evasion_rate=float((s[det] < .5).mean())))
-os.makedirs(f"{ROOT}/results/ids/parts", exist_ok=True)
-json.dump(out, open(f"{ROOT}/results/ids/parts/ctl_{seed}.json", "w"), default=float)
+os.makedirs(f"{RESULTS}/ids/parts", exist_ok=True)
+json.dump(out, open(f"{RESULTS}/ids/parts/ctl_{seed}.json", "w"), default=float)

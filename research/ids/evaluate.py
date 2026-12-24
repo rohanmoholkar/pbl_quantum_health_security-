@@ -69,6 +69,6 @@ summary = {m: {c: dict(mean=float(g[c].mean()), ci95=float(tc * g[c].std(ddof=1)
 pc = pd.DataFrame(perclass).groupby(["model", "cls"]).agg(n_test=("n_test", "first"), precision=("precision", "mean"),
      recall=("recall", "mean"), f1=("f1", "mean"), detected_as_attack=("detected_as_attack", "mean"),
      detected_sd=("detected_as_attack", "std")).reset_index()
-R.to_csv(f"{ROOT}/results/ids/runs_{protocol}.csv", index=False)
-pc.to_csv(f"{ROOT}/results/ids/perclass_{protocol}.csv", index=False)
+R.to_csv(f"{RESULTS}/ids/runs_{protocol}.csv", index=False)
+pc.to_csv(f"{RESULTS}/ids/perclass_{protocol}.csv", index=False)
 save_json(f"ids/eval_{protocol}.json", dict(info=info, summary=summary, curves=curves, confusion=cms))

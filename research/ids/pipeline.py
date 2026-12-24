@@ -22,7 +22,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import CFG, ROOT
+from common import CFG, RESULTS, ROOT
 warnings.filterwarnings("ignore")
 
 CACHE = f"{ROOT}/datasets/cache"
