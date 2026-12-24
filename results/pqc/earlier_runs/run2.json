@@ -1,0 +1,863 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:50:29+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "matplotlib": "3.11.2",
+      "cryptography": "51.0.1"
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "5b78e40a0b88b4510f6260e64d3c10cf67d07cb588d8c37d779f906c3e377caf"
+  },
+  "library": "OpenSSL 4.1.1 1 Dec 2026",
+  "load_average_at_start": 4.03076171875,
+  "settings": {
+    "batches": 30,
+    "min_batch_seconds": 0.01,
+    "warmup_seconds": 0.1,
+    "bootstrap": 2000,
+    "message_bytes": 1024
+  },
+  "timings": [
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-2048 (RSASVE)",
+      "op": "keygen",
+      "batches": 90,
+      "median_us": 25254.854,
+      "mean_us": 25844.431518888887,
+      "sd_us": 15394.096872401728,
+      "ci95_lo_us": 20141.584300000002,
+      "ci95_hi_us": 28091.374799999998,
+      "peak_heap_bytes": 33008
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-2048 (RSASVE)",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 9.6297,
+      "mean_us": 9.632906666666665,
+      "sd_us": 0.01803251724415975,
+      "ci95_lo_us": 9.62325,
+      "ci95_hi_us": 9.642900000000001,
+      "peak_heap_bytes": 2640
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-2048 (RSASVE)",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 324.95165,
+      "mean_us": 324.75986,
+      "sd_us": 1.261263507593165,
+      "ci95_lo_us": 324.47145874999995,
+      "ci95_hi_us": 325.11965,
+      "peak_heap_bytes": 12112
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-3072 (RSASVE)",
+      "op": "keygen",
+      "batches": 90,
+      "median_us": 72701.04115,
+      "mean_us": 90073.16803666667,
+      "sd_us": 61646.896012341014,
+      "ci95_lo_us": 62528.042349999996,
+      "ci95_hi_us": 86512.4995,
+      "peak_heap_bytes": 45616
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-3072 (RSASVE)",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 19.3851,
+      "mean_us": 19.400869999999998,
+      "sd_us": 0.06646892532968157,
+      "ci95_lo_us": 19.3617,
+      "ci95_hi_us": 19.422800000000002,
+      "peak_heap_bytes": 3536
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-3072 (RSASVE)",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 925.4508000000001,
+      "mean_us": 935.3763966666668,
+      "sd_us": 15.261837257354971,
+      "ci95_lo_us": 924.5341000000001,
+      "ci95_hi_us": 943.73485,
+      "peak_heap_bytes": 16720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ECDH P-256 (DHKEM)",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 7.6865000000000006,
+      "mean_us": 7.68262,
+      "sd_us": 0.04861504946498313,
+      "ci95_lo_us": 7.65705,
+      "ci95_hi_us": 7.690849999999999,
+      "peak_heap_bytes": 3792
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ECDH P-256 (DHKEM)",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 40.30195,
+      "mean_us": 40.33676333333334,
+      "sd_us": 0.1027751797600595,
+      "ci95_lo_us": 40.27485,
+      "ci95_hi_us": 40.3939,
+      "peak_heap_bytes": 5216
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ECDH P-256 (DHKEM)",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 30.800800000000002,
+      "mean_us": 30.83693,
+      "sd_us": 0.08445220296834685,
+      "ci95_lo_us": 30.7865,
+      "ci95_hi_us": 30.844,
+      "peak_heap_bytes": 5152
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519 (DHKEM)",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 15.81185,
+      "mean_us": 15.836916666666665,
+      "sd_us": 0.08558305134873942,
+      "ci95_lo_us": 15.78545,
+      "ci95_hi_us": 15.858600000000001,
+      "peak_heap_bytes": 880
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519 (DHKEM)",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 36.7088,
+      "mean_us": 36.73265666666667,
+      "sd_us": 0.10456335048365678,
+      "ci95_lo_us": 36.661049999999996,
+      "ci95_hi_us": 36.745400000000004,
+      "peak_heap_bytes": 1408
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519 (DHKEM)",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 19.85035,
+      "mean_us": 19.850350000000002,
+      "sd_us": 0.049986727548765236,
+      "ci95_lo_us": 19.811534999999996,
+      "ci95_hi_us": 19.8793,
+      "peak_heap_bytes": 1376
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-512",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 14.458299999999998,
+      "mean_us": 14.50581333333333,
+      "sd_us": 0.17330713763149797,
+      "ci95_lo_us": 14.42971625,
+      "ci95_hi_us": 14.482700000000001,
+      "peak_heap_bytes": 5680
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-512",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 10.851099999999999,
+      "mean_us": 12.131296666666666,
+      "sd_us": 3.4575771574389593,
+      "ci95_lo_us": 10.829799999999999,
+      "ci95_hi_us": 10.872,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-512",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 17.066000000000003,
+      "mean_us": 17.085356666666662,
+      "sd_us": 0.08739652278782224,
+      "ci95_lo_us": 17.0485,
+      "ci95_hi_us": 17.084799999999998,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-768",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 23.3402,
+      "mean_us": 23.35284,
+      "sd_us": 0.0754409501896502,
+      "ci95_lo_us": 23.3035,
+      "ci95_hi_us": 23.4011,
+      "peak_heap_bytes": 9264
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-768",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 15.49095,
+      "mean_us": 15.498853333333333,
+      "sd_us": 0.03838635473557071,
+      "ci95_lo_us": 15.482299999999999,
+      "ci95_hi_us": 15.50845,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-768",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 24.159100000000002,
+      "mean_us": 24.2031,
+      "sd_us": 0.15321291023301206,
+      "ci95_lo_us": 24.1447,
+      "ci95_hi_us": 24.20535375,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-1024",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 35.12705,
+      "mean_us": 35.25537333333333,
+      "sd_us": 0.33645180106039285,
+      "ci95_lo_us": 35.06635,
+      "ci95_hi_us": 35.22895,
+      "peak_heap_bytes": 14128
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-1024",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 21.13515,
+      "mean_us": 21.140056666666666,
+      "sd_us": 0.16664734121291438,
+      "ci95_lo_us": 21.1032,
+      "ci95_hi_us": 21.1641,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-1024",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 32.28789999999999,
+      "mean_us": 32.301066666666664,
+      "sd_us": 0.15866918596473922,
+      "ci95_lo_us": 32.2491,
+      "ci95_hi_us": 32.3374,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519MLKEM768 (hybrid)",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 39.9145,
+      "mean_us": 39.95782666666666,
+      "sd_us": 0.2162056523126863,
+      "ci95_lo_us": 39.8189,
+      "ci95_hi_us": 40.0312,
+      "peak_heap_bytes": 10032
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519MLKEM768 (hybrid)",
+      "op": "encaps",
+      "batches": 30,
+      "median_us": 50.5977,
+      "mean_us": 50.71763333333333,
+      "sd_us": 0.5063139412720501,
+      "ci95_lo_us": 50.4951875,
+      "ci95_hi_us": 50.7532,
+      "peak_heap_bytes": 1072
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519MLKEM768 (hybrid)",
+      "op": "decaps",
+      "batches": 30,
+      "median_us": 43.4731,
+      "mean_us": 43.50238333333334,
+      "sd_us": 0.1131137422162354,
+      "ci95_lo_us": 43.44175,
+      "ci95_hi_us": 43.5252,
+      "peak_heap_bytes": 1040
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-2048 (PSS)",
+      "op": "keygen",
+      "batches": 90,
+      "median_us": 19546.916449999997,
+      "mean_us": 24386.60045111111,
+      "sd_us": 17160.96513453984,
+      "ci95_lo_us": 15519.416,
+      "ci95_hi_us": 22350.812299999998,
+      "peak_heap_bytes": 33008
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-2048 (PSS)",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 327.21975,
+      "mean_us": 327.23682333333335,
+      "sd_us": 1.3407535384313207,
+      "ci95_lo_us": 326.84675000000004,
+      "ci95_hi_us": 327.6082,
+      "peak_heap_bytes": 13312
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-2048 (PSS)",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 10.4153,
+      "mean_us": 10.420099999999998,
+      "sd_us": 0.026512950641604287,
+      "ci95_lo_us": 10.4026,
+      "ci95_hi_us": 10.4238,
+      "peak_heap_bytes": 4096
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-3072 (PSS)",
+      "op": "keygen",
+      "batches": 90,
+      "median_us": 83383.08335,
+      "mean_us": 95540.31571,
+      "sd_us": 58804.4524536366,
+      "ci95_lo_us": 69227.79119999999,
+      "ci95_hi_us": 106710.9588,
+      "peak_heap_bytes": 45616
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-3072 (PSS)",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 930.35605,
+      "mean_us": 939.0619999999999,
+      "sd_us": 14.735388375865305,
+      "ci95_lo_us": 929.1533999999999,
+      "ci95_hi_us": 949.6875,
+      "peak_heap_bytes": 18048
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-3072 (PSS)",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 20.0806,
+      "mean_us": 20.06634,
+      "sd_us": 0.060863491123366475,
+      "ci95_lo_us": 20.035,
+      "ci95_hi_us": 20.0903,
+      "peak_heap_bytes": 5248
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ECDSA P-256",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 7.8637999999999995,
+      "mean_us": 7.872853333333334,
+      "sd_us": 0.06294046849772122,
+      "ci95_lo_us": 7.8266,
+      "ci95_hi_us": 7.9132,
+      "peak_heap_bytes": 3792
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ECDSA P-256",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 12.2059,
+      "mean_us": 12.215943333333334,
+      "sd_us": 0.05051392217333091,
+      "ci95_lo_us": 12.18185,
+      "ci95_hi_us": 12.2393,
+      "peak_heap_bytes": 3008
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ECDSA P-256",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 34.110600000000005,
+      "mean_us": 34.12492333333333,
+      "sd_us": 0.09900195986681841,
+      "ci95_lo_us": 34.0733,
+      "ci95_hi_us": 34.1529,
+      "peak_heap_bytes": 5984
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "Ed25519",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 15.9653,
+      "mean_us": 16.107256666666665,
+      "sd_us": 0.31389571481880607,
+      "ci95_lo_us": 15.92695,
+      "ci95_hi_us": 16.23265,
+      "peak_heap_bytes": 1008
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "Ed25519",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 17.432199999999998,
+      "mean_us": 17.42440333333333,
+      "sd_us": 0.10846432587955207,
+      "ci95_lo_us": 17.412168750000003,
+      "ci95_hi_us": 17.45965,
+      "peak_heap_bytes": 1120
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "Ed25519",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 39.6475,
+      "mean_us": 39.91853999999999,
+      "sd_us": 0.6494840661155052,
+      "ci95_lo_us": 39.596599999999995,
+      "ci95_hi_us": 39.9016,
+      "peak_heap_bytes": 1120
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-44",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 39.192750000000004,
+      "mean_us": 39.315106666666665,
+      "sd_us": 0.4000473436924716,
+      "ci95_lo_us": 39.10745,
+      "ci95_hi_us": 39.35785,
+      "peak_heap_bytes": 42352
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-44",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 202.1915,
+      "mean_us": 205.2743266666667,
+      "sd_us": 21.898862761118416,
+      "ci95_lo_us": 196.26954999999998,
+      "ci95_hi_us": 210.1893,
+      "peak_heap_bytes": 68192
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-44",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 41.45095,
+      "mean_us": 41.57611666666667,
+      "sd_us": 0.49666458471753705,
+      "ci95_lo_us": 41.3984,
+      "ci95_hi_us": 41.49905,
+      "peak_heap_bytes": 51808
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-65",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 74.85945000000001,
+      "mean_us": 74.86962666666668,
+      "sd_us": 0.18926821496332197,
+      "ci95_lo_us": 74.75345,
+      "ci95_hi_us": 74.95675,
+      "peak_heap_bytes": 77168
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-65",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 327.1368,
+      "mean_us": 336.54055000000005,
+      "sd_us": 48.44461215201477,
+      "ci95_lo_us": 314.0375,
+      "ci95_hi_us": 360.41665,
+      "peak_heap_bytes": 100960
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-65",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 63.8198,
+      "mean_us": 63.84246333333332,
+      "sd_us": 0.15363326795648463,
+      "ci95_lo_us": 63.7573,
+      "ci95_hi_us": 63.9237,
+      "peak_heap_bytes": 68192
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-87",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 99.33335000000001,
+      "mean_us": 99.29037999999997,
+      "sd_us": 0.17842523286838616,
+      "ci95_lo_us": 99.24667000000001,
+      "ci95_hi_us": 99.368,
+      "peak_heap_bytes": 116080
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-87",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 383.06635,
+      "mean_us": 384.2692366666667,
+      "sd_us": 37.476926442025935,
+      "ci95_lo_us": 367.05015000000003,
+      "ci95_hi_us": 398.1574,
+      "peak_heap_bytes": 150368
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-87",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 101.149,
+      "mean_us": 101.23027000000002,
+      "sd_us": 0.2593880120458614,
+      "ci95_lo_us": 101.07316625,
+      "ci95_hi_us": 101.31545,
+      "peak_heap_bytes": 101216
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 8424.333299999998,
+      "mean_us": 8451.479146666667,
+      "sd_us": 80.47343954394462,
+      "ci95_lo_us": 8411.8126,
+      "ci95_hi_us": 8434.4584,
+      "peak_heap_bytes": 1664
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 64384.958,
+      "mean_us": 64574.73478333334,
+      "sd_us": 394.2532555533528,
+      "ci95_lo_us": 64336.603950000004,
+      "ci95_hi_us": 64569.0423,
+      "peak_heap_bytes": 3456
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 65.3861,
+      "mean_us": 65.72280666666667,
+      "sd_us": 1.0472069877184904,
+      "ci95_lo_us": 65.13380000000001,
+      "ci95_hi_us": 65.56989999999999,
+      "peak_heap_bytes": 3056
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 137.2675,
+      "mean_us": 150.88340000000002,
+      "sd_us": 37.669152801756354,
+      "ci95_lo_us": 135.97915,
+      "ci95_hi_us": 138.07585,
+      "peak_heap_bytes": 1664
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 3111.5365,
+      "mean_us": 3123.9392366666666,
+      "sd_us": 35.27925665176388,
+      "ci95_lo_us": 3096.26045,
+      "ci95_hi_us": 3141.64585,
+      "peak_heap_bytes": 3456
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 191.32864999999998,
+      "mean_us": 191.5251366666666,
+      "sd_us": 0.6314701180487509,
+      "ci95_lo_us": 191.24095,
+      "ci95_hi_us": 191.6686,
+      "peak_heap_bytes": 3056
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "op": "keygen",
+      "batches": 30,
+      "median_us": 8648.770700000001,
+      "mean_us": 8662.722960000001,
+      "sd_us": 48.13510296806925,
+      "ci95_lo_us": 8640.0104,
+      "ci95_hi_us": 8656.95835,
+      "peak_heap_bytes": 1664
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "op": "sign",
+      "batches": 30,
+      "median_us": 145079.91635,
+      "mean_us": 146605.74874666668,
+      "sd_us": 4281.965328113571,
+      "ci95_lo_us": 144133.8756,
+      "ci95_hi_us": 146200.12459999998,
+      "peak_heap_bytes": 3920
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "op": "verify",
+      "batches": 30,
+      "median_us": 195.0731,
+      "mean_us": 195.13804333333331,
+      "sd_us": 0.4534132139012168,
+      "ci95_lo_us": 194.81455,
+      "ci95_hi_us": 195.26185,
+      "peak_heap_bytes": 3168
+    }
+  ],
+  "sizes": {
+    "RSA-2048 (RSASVE)": {
+      "ciphertext": 256,
+      "shared_secret": 256,
+      "public_key_spki_der": 294
+    },
+    "RSA-3072 (RSASVE)": {
+      "ciphertext": 384,
+      "shared_secret": 384,
+      "public_key_spki_der": 422
+    },
+    "ECDH P-256 (DHKEM)": {
+      "ciphertext": 65,
+      "shared_secret": 32,
+      "public_key": 65,
+      "private_key": 32,
+      "public_key_spki_der": 91
+    },
+    "X25519 (DHKEM)": {
+      "ciphertext": 32,
+      "shared_secret": 32,
+      "public_key": 32,
+      "private_key": 32,
+      "public_key_spki_der": 44
+    },
+    "ML-KEM-512": {
+      "ciphertext": 768,
+      "shared_secret": 32,
+      "public_key": 800,
+      "private_key": 1632,
+      "public_key_spki_der": 822
+    },
+    "ML-KEM-768": {
+      "ciphertext": 1088,
+      "shared_secret": 32,
+      "public_key": 1184,
+      "private_key": 2400,
+      "public_key_spki_der": 1206
+    },
+    "ML-KEM-1024": {
+      "ciphertext": 1568,
+      "shared_secret": 32,
+      "public_key": 1568,
+      "private_key": 3168,
+      "public_key_spki_der": 1590
+    },
+    "X25519MLKEM768 (hybrid)": {
+      "ciphertext": 1120,
+      "shared_secret": 64,
+      "private_key": 2432
+    },
+    "RSA-2048 (PSS)": {
+      "signature": 256,
+      "public_key_spki_der": 294
+    },
+    "RSA-3072 (PSS)": {
+      "signature": 384,
+      "public_key_spki_der": 422
+    },
+    "ECDSA P-256": {
+      "signature": 70,
+      "public_key": 65,
+      "private_key": 32,
+      "public_key_spki_der": 91
+    },
+    "Ed25519": {
+      "signature": 64,
+      "public_key": 32,
+      "private_key": 32,
+      "public_key_spki_der": 44
+    },
+    "ML-DSA-44": {
+      "signature": 2420,
+      "public_key": 1312,
+      "private_key": 2560,
+      "public_key_spki_der": 1334
+    },
+    "ML-DSA-65": {
+      "signature": 3309,
+      "public_key": 1952,
+      "private_key": 4032,
+      "public_key_spki_der": 1974
+    },
+    "ML-DSA-87": {
+      "signature": 4627,
+      "public_key": 2592,
+      "private_key": 4896,
+      "public_key_spki_der": 2614
+    },
+    "SLH-DSA-SHA2-128s": {
+      "signature": 7856,
+      "public_key": 32,
+      "private_key": 64,
+      "public_key_spki_der": 50
+    },
+    "SLH-DSA-SHA2-128f": {
+      "signature": 17088,
+      "public_key": 32,
+      "private_key": 64,
+      "public_key_spki_der": 50
+    },
+    "SLH-DSA-SHA2-256s": {
+      "signature": 29792,
+      "public_key": 64,
+      "private_key": 128,
+      "public_key_spki_der": 82
+    }
+  },
+  "fips_check": {
+    "ML-KEM-512": {
+      "standard": "FIPS 203",
+      "category": 1,
+      "public_key": 800,
+      "private_key": 1632,
+      "ciphertext_or_signature": 768,
+      "library_matches": true
+    },
+    "ML-KEM-768": {
+      "standard": "FIPS 203",
+      "category": 3,
+      "public_key": 1184,
+      "private_key": 2400,
+      "ciphertext_or_signature": 1088,
+      "library_matches": true
+    },
+    "ML-KEM-1024": {
+      "standard": "FIPS 203",
+      "category": 5,
+      "public_key": 1568,
+      "private_key": 3168,
+      "ciphertext_or_signature": 1568,
+      "library_matches": true
+    },
+    "ML-DSA-44": {
+      "standard": "FIPS 204",
+      "category": 2,
+      "public_key": 1312,
+      "private_key": 2560,
+      "ciphertext_or_signature": 2420,
+      "library_matches": true
+    },
+    "ML-DSA-65": {
+      "standard": "FIPS 204",
+      "category": 3,
+      "public_key": 1952,
+      "private_key": 4032,
+      "ciphertext_or_signature": 3309,
+      "library_matches": true
+    },
+    "ML-DSA-87": {
+      "standard": "FIPS 204",
+      "category": 5,
+      "public_key": 2592,
+      "private_key": 4896,
+      "ciphertext_or_signature": 4627,
+      "library_matches": true
+    },
+    "SLH-DSA-SHA2-128s": {
+      "standard": "FIPS 205",
+      "category": 1,
+      "public_key": 32,
+      "private_key": 64,
+      "ciphertext_or_signature": 7856,
+      "library_matches": true
+    },
+    "SLH-DSA-SHA2-128f": {
+      "standard": "FIPS 205",
+      "category": 1,
+      "public_key": 32,
+      "private_key": 64,
+      "ciphertext_or_signature": 17088,
+      "library_matches": true
+    },
+    "SLH-DSA-SHA2-256s": {
+      "standard": "FIPS 205",
+      "category": 5,
+      "public_key": 64,
+      "private_key": 128,
+      "ciphertext_or_signature": 29792,
+      "library_matches": true
+    }
+  }
+}
