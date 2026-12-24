@@ -1,133 +1,144 @@
-# Quantum-Secured ABDM-Compatible Digital Health Identity System (PBL-3)
+<div align="center">
 
-A research prototype of a consent-aware health-record exchange for India that combines post-quantum cryptography (ML-KEM, ML-DSA), simulated quantum key distribution (QKD), a consent ledger and machine-learning intrusion detection.
+# Quantum-Secured Digital Health Identity
 
-> **Status.** Prototype for research. It is not connected to ABDM, not certified, uses no patient data and no QKD hardware. QKD results are simulated; cryptography, protocol, contracts and detectors are measured on one computer.
+**Hybrid quantum and post-quantum key exchange for health records: what helps, and what does not**
 
-## Main results
+![Status](https://img.shields.io/badge/status-research%20prototype-f2a600)
+![Python](https://img.shields.io/badge/python-3.12-257de0)
+![Solidity](https://img.shields.io/badge/solidity-0.8.28-6a4ce2)
+![Post-quantum](https://img.shields.io/badge/NIST-ML--KEM%20%7C%20ML--DSA-00a888)
+![References](https://img.shields.io/badge/references-71%20verified-0aac23)
+
+[**Full paper**](ieee_paper_latex/main.pdf) · [**5-page paper**](ieee_paper_latex/short.pdf) · [**Audit**](docs/RESEARCH_AUDIT.md) · [**Quick start**](#quick-start) · [**Demo**](#web-demo)
+
+</div>
+
+Health records stay sensitive for decades, so traffic recorded today could be decrypted by a future quantum computer. This project studies how a record exchange modelled on India's Ayushman Bharat Digital Mission (ABDM) could combine post-quantum cryptography with scarce keys from quantum key distribution (QKD). It also tests how far intrusion-detection scores can be trusted.
+
+> [!IMPORTANT]
+> This is a research prototype. It is not connected to or certified by ABDM, and it uses no patient data and no QKD hardware. The papers have not been submitted or peer reviewed.
+
+## Key findings
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/assets/key_reservation_dark.svg">
+<img alt="Line chart. When demand is twice the supply, 98 percent of sensitive sessions get a QKD key if 90 percent of the store is reserved, and 48 percent if keys are served in order of arrival." src="docs/assets/key_reservation_light.svg">
+</picture>
+<br><b>Reserve scarce keys.</b> When demand is twice the supply of a 100 km link, reserving QKD keys raises coverage of sensitive sessions from 48% to 98%. A fixed 90% reserve protects them as well as an adaptive one. Up to 75 km keys are plentiful and the reserve makes little difference.
+</td>
+<td width="50%" valign="top">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/assets/unseen_attacks_dark.svg">
+<img alt="Dot chart of attack families. Detection is near 100 percent for most families seen in training but falls below 6 percent for six families when they are withheld." src="docs/assets/unseen_attacks_light.svg">
+</picture>
+<br><b>High scores hide blind spots.</b> The five supervised models score F1 above 0.99 on known attacks. Yet XGBoost finds under 6% of the flows in six of eleven attack families when a family is absent from training.
+</td>
+</tr>
+</table>
 
 | Question | Result | Kind |
 |---|---|---|
-| Who should get scarce QKD keys? | At twice the supply of a 100 km link, reserving keys raises coverage of sensitive sessions from 48.1% to 98.3%. A large fixed reserve is as good as an adaptive one for them | Simulated |
-| What does the hybrid cost? | 727 µs and 9,083 bytes per session, against 675 µs and 8,988 bytes for post-quantum only | Measured |
-| How far does QKD reach? | 158 km with decoy states for our parameters, 108–258 km depending on dark counts | Simulated |
-| How good is intrusion detection? | F1 above 0.99 on known attacks, but recall as low as 0% on attack families missing from training | Measured |
+| What does the hybrid cost? | 727 µs of processor time and 9,083 bytes per session, against 675 µs and 8,988 bytes for post-quantum only | Measured |
+| What if the quantum link fails? | New sessions use ML-KEM and X25519 only, at 717 µs instead of 727 µs | Measured |
+| How far does QKD reach? | 158 km for our parameters; 108 to 258 km depending on detector dark counts | Simulated |
+| Does adversarial training help? | Only with a control: models trained on modified attacks alone flag 41–90% of harmlessly modified normal traffic | Measured |
 
-Reproduce with `make setup`, `make data`, `make research`; check with `make verify` (about 30 s).
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph HIU["Requesting hospital (HIU)"]
+        IDS["Intrusion detection<br/>(advisory only)"]
+        G1["Gateway"]
+    end
+    CM["Consent manager"]
+    Q["QKD link and key stores<br/>+ reservation policy<br/>(simulated)"]
+    subgraph HIP["Hospital holding the record (HIP)"]
+        G2["Gateway"]
+        R[("Encrypted records<br/>AES-256-GCM")]
+    end
+    L["Consent ledger<br/>(salted commitments only)"]
+    IDS --- G1
+    G1 -- "consent request" --> CM
+    CM -- "signed consent" --> G2
+    G1 <== "ML-KEM-768 + X25519,<br/>plus QKD key if granted" ==> G2
+    G1 -.- Q
+    Q -.- G2
+    G2 --- R
+    G2 --> L
+    style Q stroke-dasharray: 5 5
+```
+
+Every session uses post-quantum and classical keys. The policy decides which sessions also receive a QKD key. Dashed parts are simulated.
+
+| Layer | Built with | Role |
+|---|---|---|
+| **Post-quantum** | ML-KEM-768, ML-DSA-65, X25519 | Protects every session |
+| **Quantum keys** | Decoy-state BB84 with finite-key limits (simulated) | Extra key for emergency and long-lived records |
+| **Consent ledger** | Solidity, [`HealthIdentityV2.sol`](blockchain/HealthIdentityV2.sol) | Purpose, scope, department, expiry, emergency access |
+| **Detection** | Six models on corrected CICIDS2017 and CICIoMT2024 | Alerts for staff; blocks nothing |
+
+## Quick start
+
+You need Python 3.12, a C compiler, OpenSSL 3.5 or later, and [tectonic](https://tectonic-typesetting.github.io) for the papers.
+
+```bash
+git clone https://github.com/rohanmoholkar/pbl_quantum_health_security-.git
+cd pbl_quantum_health_security-
+make setup        # create both Python environments
+make data         # download and verify the datasets (about 600 MB)
+make verify       # check papers against results and repeat seeded experiments
+```
+
+| Command | What it does |
+|---|---|
+| `make research` | Runs every experiment, then rebuilds tables, figures and papers |
+| `make paper` | Rebuilds numbers, figures and both PDFs from stored results |
+| `make references` | Checks every reference against Crossref, DataCite or its web page |
+| `make demo` | Starts the web demo |
+
+## Web demo
+
+`make demo`, then open <http://localhost:5001>. It replays recorded network flows through a random forest and shows the prediction next to the true label.
+
+<img alt="Web demo: a terminal shows replayed network flows with true label, prediction and confidence" src="docs/assets/demo.png" width="100%">
+
+If the model does not load, run `.venv/bin/python research/build_demo.py --write`.
+
+## Repository
+
+```text
+├── research/            experiments, paper generation and checks
+├── results/             every stored result, with environment and logs
+├── ieee_paper_latex/    main.tex (12 pages), short.tex (5 pages), figures
+├── docs/                audit, literature review, methods, limitations, reviews
+├── blockchain/          original and revised consent contracts
+├── app.py, web/         web demo
+├── datasets/, models/   CICIDS2017 and the demo model
+├── simulations/         original scripts, kept for history
+├── scripts/             original report generators, kept for history
+└── notebooks/           third-party notebook
+```
+
+## Documentation
 
 | Document | Content |
 |---|---|
-| [Research audit](docs/RESEARCH_AUDIT.md) | Every original claim checked, old and new values, contribution, ABDM review |
-| [Literature review](docs/LITERATURE_REVIEW.md) | 71 verified sources |
+| [Research audit](docs/RESEARCH_AUDIT.md) | Every original claim checked, old and new values, ABDM review |
+| [Literature review](docs/LITERATURE_REVIEW.md) | 71 sources, each marked with how much of it was read |
 | [Methodology](docs/EXPERIMENTAL_METHODOLOGY.md) | How to repeat everything |
 | [Validation](docs/RESULTS_VALIDATION.md) | What was repeated and how closely it agreed |
 | [Limitations](docs/RESEARCH_LIMITATIONS.md) | What the results do not show |
-| [Review](docs/FINAL_REVIEW.md) | Three critical reviews of the current paper |
+| [Reviews](docs/FINAL_REVIEW.md) | Critical self-review in the style of three referees, not peer review |
 
-## Architecture (design)
+## About
 
-```
-PATIENT / ABHA ID
-  → CONSENT MANAGER (purpose + dept + duration + record scope)
-    → Hospital APIs (RBAC + ABAC + Zero Trust)
-      → Hybrid Crypto Layer (QKD BB84 + ML-KEM-768)
-        → AES-256-GCM encrypted EHR
-          → Off-chain encrypted storage (IPFS)
-          → Blockchain audit / hash / consent layer
-      → AI Security (RF + MLP + SHAP explainability)
-        → Adversarial robustness evaluation
+PBL-3 project, *Quantum-Secured ABDM-Compatible Digital Health Identity System for India*, by **Rohan Sanjeev Moholkar**, Department of Information Technology, Manipal University Jaipur. To cite it, use **Cite this repository** in the sidebar.
 
-+ Key rotation / revocation lifecycle
-+ QKD outage → ML-KEM fallback
-+ Emergency break-glass access
-```
+**Data and credits.** CICIDS2017 (Sharafaldin et al.), its [corrected version](https://intrusion-detection.distrinet-research.be/CNS2022/) (Liu et al.) and the [rebuilt CICIoMT2024](https://zenodo.org/records/24382005) (Noura and Salman). The notebook in `notebooks/third_party/` is by William Bridges and Koorosh Aslansefat ([SafeML](https://github.com/ISorokos/SafeML)).
 
-## Four Security Layers
-
-| Layer | Technology | Role |
-|---|---|---|
-| 1. QKD | Decoy-state BB84, finite key (simulated) | Extra key for sensitive sessions |
-| 2. PQC | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) | Key establishment and signatures in every session |
-| 3. Ledger | Solidity (`HealthIdentityV2.sol`) | Consent rules, emergency access, key rotation, audit events; salted commitments only |
-| 4. Intrusion detection | Six models; corrected CICIDS2017 and CICIoMT2024 | Advisory alerts, SHAP analysis |
-
-## Installation
-
-```bash
-pip install -r requirements.txt
-```
-
-## Original scripts (kept for history)
-
-The scripts in `simulations/` are the first version of the project. Several contain errors that the audit describes; their results are **not** used in the paper. Use `research/` instead.
-
-### 1. QKD Feasibility Model
-Superseded by `research/qkd/`. Assumes a constant error rate:
-```bash
-python simulations/qkd_model.py
-```
-
-### 2. PQC Benchmark (Expanded)
-Superseded by `research/pqc/`. Plots typed-in constants, not measurements:
-```bash
-python simulations/pqc_compare.py
-```
-
-### 3. CICIDS2017 Training Pipeline (Expanded Metrics)
-Superseded by `research/ids/`. Uses a random split with duplicates; still the source of the demo model:
-```bash
-python simulations/cicids2017_training.py
-```
-
-### 4. Adversarial Robustness Evaluation
-Superseded by `research/ids/evasion.py`. Adds unconstrained noise:
-```bash
-python simulations/adversarial_robustness.py
-```
-
-### 5. Blockchain EHR Demo (ABDM-Compatible)
-In-memory illustration without signatures. Contract tests are in `research/chain/`:
-```bash
-python simulations/blockchain_ehr_demo.py
-```
-
-### 6. Hybrid QKD + ML-KEM Demo
-Illustration only. The working protocol is `research/adaptive/protocol.py`:
-```bash
-python simulations/hybrid_crypto_demo.py
-```
-
-## Full-Stack Live Web Demo
-
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Start the AI server:
-   ```bash
-   python app.py
-   ```
-3. Open `http://localhost:5001`
-4. Use the **Live AI Demo** section to replay recorded CICIDS2017 flows through the random forest. The demo blocks nothing. If the model does not load, run `python research/build_demo.py --write`.
-
-## IEEE Paper
-
-The LaTeX paper is in `ieee_paper_latex/`. To compile:
-```bash
-cd ieee_paper_latex
-tectonic -X compile main.tex      # or pdflatex, bibtex, pdflatex, pdflatex
-```
-
-`main.tex` is the full paper (12 pages) and `short.tex` a 5-page version. Every number, table and figure in both is generated from `results/`. `make verify` fails if they differ. The draft has not been submitted or peer reviewed.
-
-The notebook `cicids2017-safeml.ipynb` is third-party work by William Bridges, edited by Koorosh Aslansefat (SafeML), and is not part of this project's contribution.
-
-## Author
-
-**Rohan Sanjeev Moholkar**  
-Department of IT, Manipal University Jaipur  
-PBL-3: Quantum-Secured ABDM-Compatible Digital Health Identity System for India
-
-## License
-
-This project is part of academic coursework for PBL-3 at Manipal University Jaipur.
+**License.** Academic coursework. No open-source license has been chosen yet, so please ask before reusing the code.

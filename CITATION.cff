@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Hybrid QKD and Post-Quantum Key Establishment for ABDM-Oriented Health-Record Exchange"
+abstract: "Research prototype: finite-key QKD simulation, measured post-quantum protocol, consent contract and leakage-controlled intrusion detection."
+authors:
+  - family-names: Moholkar
+    given-names: "Rohan Sanjeev"
+    affiliation: "Department of Information Technology, Manipal University Jaipur"
+repository-code: "https://github.com/rohanmoholkar/pbl_quantum_health_security-"
+keywords:
+  - quantum key distribution
+  - post-quantum cryptography
+  - electronic health records
+  - intrusion detection
