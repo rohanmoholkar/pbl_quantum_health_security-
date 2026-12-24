@@ -83,7 +83,7 @@ Evidence is in `results/`; every script named here can be run again (see `EXPERI
 | “Formally analysed”, “empirically validated” | UNSUPPORTED | No formal analysis or validation existed |
 | “Zero fraud”, “guaranteed”, “securing data for the next century” (`docs/full_report.txt`) | UNSUPPORTED | Promotional; not testable |
 | Four references | INCORRECT | Three DOIs are not registered, one belongs to an unrelated paper. See `LITERATURE_REVIEW.md` |
-| `cicids2017-safeml.ipynb` as project work | INCORRECT | Third-party notebook by William Bridges, edited by Koorosh Aslansefat (SafeML) |
+| `notebooks/third_party/cicids2017-safeml.ipynb` as project work | INCORRECT | Third-party notebook by William Bridges, edited by Koorosh Aslansefat (SafeML) |
 
 ### Web demo
 

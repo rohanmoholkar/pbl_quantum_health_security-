@@ -1,0 +1,7 @@
+# Keep GitHub's language bar and diffs about the project's own code
+notebooks/third_party/**              linguist-vendored
+results/**                            linguist-generated
+ieee_paper_latex/generated/**         linguist-generated
+*.parquet                             binary
+*.npy                                 binary
+*.pkl                                 binary

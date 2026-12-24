@@ -43,6 +43,7 @@ venv.bak/
 datasets/raw/
 datasets/cache/
 node_modules/
+.ipynb_checkpoints/
 research/pqc/bench
 .venv-chain/
 # per-seed partial results (merged into results/ids/*.json|csv)
