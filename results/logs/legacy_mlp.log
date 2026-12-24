@@ -1,0 +1,21 @@
+{
+  "model": "mlp",
+  "n_train": 400000,
+  "n_test": 100000,
+  "tn": 79942,
+  "fp": 358,
+  "fn": 206,
+  "tp": 19494,
+  "accuracy": 0.99436,
+  "precision": 0.9819665524884142,
+  "recall": 0.9895431472081219,
+  "f1": 0.9857402912621359,
+  "macro_f1": 0.9911125668516503,
+  "roc_auc": 0.9996822094809439,
+  "pr_auc": 0.9986945248791043,
+  "fpr": 0.004458281444582815,
+  "fnr": 0.010456852791878173,
+  "test_rows_with_exact_duplicate_in_train": 0.07409,
+  "test_attack_rows_with_exact_duplicate_in_train": 0.16807106598984772,
+  "fit_seconds": 87.7540020942688
+}

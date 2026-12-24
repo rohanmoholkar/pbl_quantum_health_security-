@@ -1,0 +1,32 @@
+{
+  "_comment": "Single source of truth for every parameter used by research/. Edit here, then run `make research` in the repository root.",
+  "seed": 42,
+  "seeds": [11, 22, 33, 44, 55],
+  "qkd": {
+    "source": "Decoy-state BB84 model of Ma, Qi, Zhao, Lo, Phys. Rev. A 72, 012326 (2005); finite-key bounds of Lim et al., Phys. Rev. A 89, 022307 (2014).",
+    "gys": {
+      "_comment": "Published GYS experiment parameters (Gobby, Yuan, Shields 2004) as tabulated by Ma et al. 2005. Used ONLY to validate the code against the published figure.",
+      "alpha_db_per_km": 0.21, "eta_bob": 0.045, "Y0": 1.7e-6, "e_det": 0.033, "e0": 0.5, "f_ec": 1.22, "q": 0.5, "mu": 0.48
+    },
+    "baseline": {
+      "_comment": "Engineering assumptions for a metropolitan hospital link. alpha/eta/p_dark retained from the original repository so old and new results are comparable; e_det is a misalignment error, not a fixed QBER.",
+      "alpha_db_per_km": 0.20, "eta_det": 0.10, "loss_bob_db": 3.0, "p_dark_per_gate": 1e-6, "n_detectors": 2,
+      "e_det": 0.015, "e0": 0.5, "f_ec": 1.16, "pulse_rate_hz": 1e9, "mu": 0.5, "nu1": 0.1, "nu2": 0.0
+    },
+    "finite": {"eps_sec": 1e-9, "eps_cor": 1e-15, "block_sizes": [1e5, 1e6, 1e7, 1e8, 1e9]},
+    "sweeps": {
+      "eta_det": [0.10, 0.25, 0.50, 0.85], "alpha_db_per_km": [0.16, 0.20, 0.25, 0.35], "p_dark_per_gate": [1e-8, 1e-7, 1e-6, 1e-5]
+    }
+  },
+  "pqc": {"processes": 5, "batches": 10, "min_batch_seconds": 0.01, "warmup_seconds": 0.05, "message_bytes": 1024},
+  "ids": {
+    "_comment": "Caps are rows per class sampled from each partition; test metrics are re-weighted by the inverse sampling fraction. evasion_levels: max pad bytes per packet, max slow-down factor, max dummy packets.",
+    "cap_train": {"benign": 40000, "attack": 4000}, "cap_test": {"benign": 60000, "attack": 6000}, "threshold_fpr": 0.001,
+    "evasion_queries": 40, "evasion_levels": {"small": [16, 1.1, 1], "medium": [64, 1.5, 3], "large": [256, 3.0, 10], "very large": [1024, 10.0, 50]}
+  },
+  "adaptive": {
+    "_comment": "Assumptions of the key-reservation simulation; none is measured in a hospital.",
+    "dt_s": 20, "days": 7, "reps": 30, "key_bits": 256, "store_keys": 100000, "share_emergency": 0.02, "share_long": 0.18, "diurnal": 0.6, "static_fraction": 0.5,
+    "mtbf_h": 72.0, "mttr_h": 2.0, "t_cover_h": 4.0, "ewma_h": 1.0, "block": 1e7
+  }
+}

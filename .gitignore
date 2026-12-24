@@ -38,3 +38,16 @@ venv.bak/
 # *.png
 # *.jpg
 # Note: Uncomment above if you don't want to track figures
+
+# Large third-party downloads and caches (re-created by research/ids/prepare_data.py)
+datasets/raw/
+datasets/cache/
+node_modules/
+research/pqc/bench
+.venv-chain/
+# per-seed partial results (merged into results/ids/*.json|csv)
+results/ids/parts/
+# run logs are evidence: keep them although *.log is ignored above
+!results/logs/*.log
+# LaTeX by-products
+ieee_paper_latex/main.blg
