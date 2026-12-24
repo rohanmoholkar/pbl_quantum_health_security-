@@ -75,6 +75,13 @@ TAB["arch"] = [row("Establishment CPU ($\\mu$s)", "M", *cell(lambda r: n(r["esta
     row("Max.\\ keyed sessions/s, 50 / 100 / 150\\,km", "S", *cell(lambda r: " / ".join(n(r["max_sessions_per_s_at_km"][k], 0 if r["max_sessions_per_s_at_km"][k] > 10 else 1) for k in ("50", "100", "150")) if r["max_sessions_per_s_at_km"] else "--"))]
 V["arch.avail"] = pc(J["a"]["qkd_only_availability"]["link_availability"])
 V["tls.slow.ratio"] = f"{J['t']['rows'][4]['model_ms']['50 km, 2 Mbit/s'] / J['t']['rows'][0]['model_ms']['50 km, 2 Mbit/s']:.0f}"
+for r in J["s"]["adaptivity"]:
+    k = f"ad.{r['store_keys'] // 1000}k.{r['load']:.1f}."
+    for m, t in (("cov_HE", "HE"), ("cov_R", "R"), ("cov_HE_outage", "out")): V[k + t], V[k + t + ".ci"] = pc(r["diff_" + m]), pc(r["diff_" + m + "_ci"])
+V["ad.maxOut"] = f"{100 * max(-r['diff_cov_HE_outage'] for r in J['s']['adaptivity']):.1f}"
+V["ad.maxR"], V["ad.maxHE"] = pc(max(r["diff_cov_R"] for r in J["s"]["adaptivity"])), f"{100 * max(abs(r['diff_cov_HE']) for r in J['s']['adaptivity']):.1f}"
+sens_share = J["s"]["parameters"]["share_emergency"] + J["s"]["parameters"]["share_long"]
+for x in (2, 5): V[f"fluid.greedy.{x}"], V[f"fluid.res.{x}"] = f"{min(100, 100 / x):.0f}", f"{min(100, 100 / (sens_share * x)):.0f}"
 TAB["tls"] = [row(r["group"], r["auth"].replace("SHA2-", ""), n(r["cpu_median_us"]), n(r["client_bytes"]), n(r["server_bytes"]), f"{r['model_ms']['50 km, 100 Mbit/s']:.2f}", f"{r['model_ms']['50 km, 2 Mbit/s']:.1f}") for r in J["t"]["rows"]]
 # ---------------------------------------------------------------- key reservation
 S = pd.DataFrame(J["s"]["load_sweep"]); g = lambda l, p: S[(S.load.round(2) == l) & (S.policy == p)].iloc[0]

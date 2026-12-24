@@ -125,6 +125,18 @@ L 150 lam 20 load 18.65 greedy HE 0.056 all 0.056
 L 150 lam 20 load 18.65 adaptive HE 0.273 all 0.056
 L 150 lam 100 load 93.24 greedy HE 0.011 all 0.011
 L 150 lam 100 load 93.24 adaptive HE 0.057 all 0.011
+store 25000 load 0.3 threshold 0.90 | adaptive - fixed 90%: HE +0.00±0.00  R +0.00±0.00  outage HE +0.00±0.00
+store 25000 load 0.8 threshold 0.90 | adaptive - fixed 90%: HE +0.00±0.00  R +0.00±0.00  outage HE +0.00±0.00
+store 25000 load 2.0 threshold 0.90 | adaptive - fixed 90%: HE +0.00±0.00  R +0.00±0.00  outage HE +0.00±0.00
+store 100000 load 0.3 threshold 0.90 | adaptive - fixed 90%: HE -0.03±0.03  R +0.11±0.05  outage HE -1.22±1.38
+store 100000 load 0.8 threshold 0.90 | adaptive - fixed 90%: HE +0.00±0.00  R +0.00±0.00  outage HE +0.00±0.00
+store 100000 load 2.0 threshold 0.90 | adaptive - fixed 90%: HE +0.00±0.00  R +0.00±0.00  outage HE +0.00±0.00
+store 400000 load 0.3 threshold 0.25 | adaptive - fixed 90%: HE -0.09±0.18  R +1.29±0.33  outage HE -1.43±2.92
+store 400000 load 0.8 threshold 0.67 | adaptive - fixed 90%: HE -0.07±0.09  R +0.46±0.11  outage HE -1.39±1.90
+store 400000 load 2.0 threshold 0.90 | adaptive - fixed 90%: HE -0.02±0.02  R +0.01±0.01  outage HE -0.55±0.61
+store 1600000 load 0.3 threshold 0.06 | adaptive - fixed 90%: HE +0.00±0.00  R +1.53±0.54  outage HE +0.00±0.00
+store 1600000 load 0.8 threshold 0.17 | adaptive - fixed 90%: HE -0.00±0.00  R +9.93±0.48  outage HE -0.03±0.07
+store 1600000 load 2.0 threshold 0.42 | adaptive - fixed 90%: HE -0.24±0.24  R +1.41±0.05  outage HE -3.90±3.54
 t_cover_h 1 0.8 greedy 0.913 0.913
 t_cover_h 1 0.8 exclusive 0.992 0.0
 t_cover_h 1 0.8 adaptive 0.99 0.87

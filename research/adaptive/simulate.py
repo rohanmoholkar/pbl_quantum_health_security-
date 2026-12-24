@@ -11,6 +11,7 @@ Policies  greedy      any session takes a key while the store is non-empty (what
 All policies see identical arrivals and outages (common random numbers).
 """
 import os, sys
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import CFG, load_json, save_csv, save_json
@@ -73,21 +74,38 @@ def table(cfgs, res, **extra):
     return out
 
 
+def job(a): return run(a[0], a[1])
+
+
 if __name__ == "__main__":
     L0 = 100.0; R0 = supply(L0)[0]
     loads = [.1, .3, .5, .8, 1, 1.25, 1.5, 2, 3, 5, 8]
-    a = [(L0, x * R0 / 256) for x in loads]; load_rows = table(a, run(a))
-    # does adaptation help, or only the size of the reserve? same arrivals and outages, fixed reserve of 90%
-    fixed90 = [dict(r, policy="static90") for r in table(a, run(a, {**P, "static_fraction": 0.9})) if r["policy"] == "static"]; load_rows += fixed90
+    a = [(L0, x * R0 / 256) for x in loads]
     grid = [(L, lam) for L in (25, 50, 75, 100, 110, 120, 130, 140, 150) for lam in (1, 5, 20, 100)]
-    grid_rows = table(grid, run(grid, {**P, "reps": 10}))
-    sens = []
     b = [(L0, x * R0 / 256) for x in (.8, 2)]
-    for name, vals in dict(t_cover_h=(1, 2, 4, 8), mttr_h=(1, 2, 8), store_keys=(25_000, 100_000, 400_000), share_long=(.05, .18, .4)).items():
-        for v in vals: sens += [r for r in table(b, run(b, {**P, name: v, "reps": 10}), parameter=name, value=v) if r["policy"] in ("greedy", "adaptive", "exclusive")]
+    sweep = [(n, v) for n, vals in dict(t_cover_h=(1, 2, 4, 8), mttr_h=(1, 2, 8), store_keys=(25_000, 100_000, 400_000), share_long=(.05, .18, .4)).items() for v in vals]
+    d = [(L0, x * R0 / 256) for x in (.3, .8, 2)]; stores = (25_000, 100_000, 400_000, 1_600_000); f90 = {"static_fraction": 0.9}
+    jobs = [(a, P), (a, {**P, **f90}), (grid, {**P, "reps": 10})] + [(b, {**P, n: v, "reps": 10}) for n, v in sweep] + [(d, {**P, "store_keys": C, **o}) for C in stores for o in ({}, f90)]
+    with ProcessPoolExecutor(5) as ex: out = list(ex.map(job, jobs))      # every run has its own seeded generator, so the order does not matter
+    load_rows = table(a, out[0])
+    # does adaptation help, or only the size of the reserve? same arrivals and outages, fixed reserve of 90%
+    load_rows += [dict(r, policy="static90") for r in table(a, out[1]) if r["policy"] == "static"]
+    grid_rows = table(grid, out[2])
+    sens = [r for (n, v), o in zip(sweep, out[3:]) for r in table(b, o, parameter=n, value=v) if r["policy"] in ("greedy", "adaptive", "exclusive")]
+    # is there "no gain from adapting" only where the threshold hits its 90% cap? repeat with other store sizes, paired by repetition
+    adapt = []; o = out[3 + len(sweep):]
+    for C, x, y in zip(stores, o[0::2], o[1::2]):
+        for i, (_, lam) in enumerate(d):
+            need = lam * (P["share_emergency"] + P["share_long"]) * P["t_cover_h"] * 3600
+            r = dict(store_keys=C, load=float(x["rho"][3, i, 0]), mean_threshold_fraction=min(.9, need / C))
+            for k in ("cov_HE", "cov_R", "cov_HE_outage"):
+                r["adaptive_" + k], r["static90_" + k] = ci(x[k][3, i])[0], ci(y[k][2, i])[0]; r["diff_" + k], r["diff_" + k + "_ci"] = ci(x[k][3, i] - y[k][2, i])
+            adapt.append(r)
+    save_csv("adaptive/adaptivity.csv", adapt)
     save_csv("adaptive/load_sweep.csv", load_rows); save_csv("adaptive/distance_grid.csv", grid_rows); save_csv("adaptive/sensitivity.csv", sens)
-    save_json("adaptive/simulation.json", dict(kind="SIMULATED", parameters=P, supply_bps_at_100km=R0, load_sweep=load_rows, distance_grid=grid_rows, sensitivity=sens))
+    save_json("adaptive/simulation.json", dict(kind="SIMULATED", parameters=P, supply_bps_at_100km=R0, load_sweep=load_rows, distance_grid=grid_rows, sensitivity=sens, adaptivity=adapt))
     for r in load_rows: print(f"load {r['load']:.2f} {r['policy']:<10} HE {r['cov_HE']:.3f}±{r['cov_HE_ci']:.3f} R {r['cov_R']:.3f} use {r['used_of_supply']:.3f} outageHE {r['cov_HE_outage']:.3f} gain {r['gain_HE_vs_greedy']:+.3f}±{r['gain_HE_vs_greedy_ci']:.3f}")
     for r in grid_rows:
         if r["policy"] in ("greedy", "adaptive"): print(f"L {r['distance_km']} lam {r['sessions_per_s']} load {r['load']:.2f} {r['policy']} HE {r['cov_HE']:.3f} all {r['cov_all']:.3f}")
+    for r in adapt: print(f"store {r['store_keys']} load {r['load']:.1f} threshold {r['mean_threshold_fraction']:.2f} | adaptive - fixed 90%: HE {100 * r['diff_cov_HE']:+.2f}±{100 * r['diff_cov_HE_ci']:.2f}  R {100 * r['diff_cov_R']:+.2f}±{100 * r['diff_cov_R_ci']:.2f}  outage HE {100 * r['diff_cov_HE_outage']:+.2f}±{100 * r['diff_cov_HE_outage_ci']:.2f}")
     for r in sens: print(r["parameter"], r["value"], round(r["load"], 2), r["policy"], round(r["cov_HE"], 3), round(r["cov_R"], 3))

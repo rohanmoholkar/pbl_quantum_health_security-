@@ -21,7 +21,7 @@
 \makeatother
 \begin{document}
 
-\title{Hybrid QKD and Post-Quantum Key Establishment for ABDM-Compatible Health-Record Exchange: Key Reservation, Measured Costs and Leakage-Controlled Intrusion Detection}
+\title{Hybrid QKD and Post-Quantum Key Establishment for ABDM-Oriented Health-Record Exchange: Key Reservation, Measured Costs and Leakage-Controlled Intrusion Detection}
 
 \author{
 \IEEEauthorblockN{Rohan Sanjeev Moholkar}
@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Health records stay sensitive for decades, so traffic recorded today is exposed to future quantum computers. Quantum key distribution (QKD) and post-quantum cryptography (PQC) can be combined against this risk, but QKD keys are scarce and the cost of combining them is rarely measured for health-record exchange. We study a design for India's Ayushman Bharat Digital Mission (ABDM) in which every session runs ML-KEM-768 and X25519, and a policy decides which sessions also receive a QKD key. QKD supply is simulated with a finite-key decoy-state BB84 model checked against published results; cryptography, protocol and consent contracts are measured on real implementations. When demand is twice the supply of a 100\,km link, serving requests as they come gives a QKD key to \val{res.greedy.2.cov_HE}\% of emergency and long-retention sessions, and reserving keys for them raises this to \val{res.adaptive.2.cov_HE}\%. A fixed reserve performs as well as an adaptive one. Falling back to PQC causes no measurable delay. For intrusion detection we compare six models on corrected CICIDS2017 and on medical-device traffic (CICIoMT2024), split in time order. Supervised models exceed an F1 of 0.99 on known attacks, but recall on attack families absent from training falls to \val{uns.ui.BruteForce.XGBoost.half}\% in the worst case. Adversarial training looked successful until a control experiment showed that it flags \val{ctl.ao.lo}--\val{ctl.ao.hi}\% of harmlessly modified benign flows. The system is a research prototype and is not connected to ABDM.
+Health records stay sensitive for decades, so traffic recorded today is exposed to future quantum computers. Quantum key distribution (QKD) and post-quantum cryptography (PQC) can be combined against this risk, but QKD keys are scarce and the cost of combining them is rarely measured for health-record exchange. We study a design for India's Ayushman Bharat Digital Mission (ABDM) in which every session runs ML-KEM-768 and X25519, and a policy decides which sessions also receive a QKD key. QKD supply is simulated with a finite-key decoy-state BB84 model checked against published results; cryptography, protocol and consent contracts are measured on real implementations. When demand is twice the supply of a 100\,km link, serving requests as they come gives a QKD key to \val{res.greedy.2.cov_HE}\% of emergency and long-retention sessions, and reserving keys for them raises this to \val{res.adaptive.2.cov_HE}\%. A fixed 90\% reserve covers them as well as an adaptive one, which only helps routine sessions when the key store is large. Falling back to PQC causes no measurable delay. For intrusion detection we compare six models on corrected CICIDS2017 and on medical-device traffic (CICIoMT2024), split in time order. Supervised models exceed an F1 of 0.99 on known attacks, but recall on attack families absent from training falls to \val{uns.ui.BruteForce.XGBoost.half}\% in the worst case. Adversarial training looked successful until a control experiment showed that it flags \val{ctl.ao.lo}--\val{ctl.ao.hi}\% of harmlessly modified benign flows. The system is a research prototype and is not connected to ABDM.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -93,7 +93,7 @@ Table~\ref{tab:related} shows that each ingredient exists. We found no study tha
 \section{Contributions}
 \begin{enumerate}
 \item A session protocol that mixes QKD, ML-KEM-768 and X25519 keys, signs the mode and sensitivity class so that a forced downgrade is detected, and continues without QKD at the same cost (Sections~\ref{sec:arch},~\ref{sec:res-arch}).
-\item An evaluation of key-allocation policies under finite-key supply, outages and day--night demand. Reserving keys for sensitive sessions helps greatly under scarcity; adapting the reserve to demand gives nothing that a fixed reserve does not (Section~\ref{sec:res-policy}).
+\item An evaluation of key-allocation policies under finite-key supply, outages and day--night demand. Reserving keys for sensitive sessions helps greatly under scarcity; adapting the reserve to demand does not cover them better than a large fixed reserve (Section~\ref{sec:res-policy}).
 \item A consent contract that enforces purpose, scope, department and expiry, with a test suite and gas costs, and an analysis of why hashed ABHA numbers are not anonymous (Section~\ref{sec:res-chain}).
 \item An intrusion-detection evaluation with time-ordered splits, unseen attack families, constrained evasion and a control experiment for adversarial training (Section~\ref{sec:res-ids}).
 \end{enumerate}
@@ -130,7 +130,7 @@ Evasion / IDS & Attacker pads or slows its flows & Augmentation of attacks \emph
 
 \section{Proposed Architecture}
 \label{sec:arch}
-Fig.~\ref{fig:arch} shows the design. It is compatible with ABDM concepts, not certified by or connected to ABDM.
+Fig.~\ref{fig:arch} shows the design. It follows ABDM concepts but has not been tested against, certified by or connected to ABDM.
 
 \begin{figure}[t]
 \centering
@@ -223,7 +223,7 @@ where $\hat\lambda_{EH}$ is a running estimate of the sensitive-session rate and
 
 \textbf{Traffic data.} CICIDS2017 has \val{data.do.rows} flows, of which \val{data.do.duplicate_rows_float64_incl_label} are exact duplicates. The corrected version~\cite{liu2022} has \val{data.di.rows} flows; the rebuilt CICIoMT2024~\cite{iotprism} has \val{data.dm.rows} records with \val{data.dm.features} features from medical-device protocols and attacks. Archive checksums are recorded. Models are logistic regression, random forest~\cite{breiman2001}, extra trees, XGBoost~\cite{xgboost2016}, a multilayer perceptron (MLP) and isolation forest~\cite{iforest2008}. Classes are capped (40{,}000 benign and 4{,}000 per attack for training), and test metrics are re-weighted to the full test partition.
 
-\textbf{Evasion.} The attacker controls only its own packets: it may pad them, slow the flow, or add packets. Dependent statistics are recomputed, and the null action reproduces every record. Up to 40 score queries per flow are allowed. The four budgets range from 16\,B padding, 1.1$\times$ slow-down and one extra packet (small) to 1024\,B, 10$\times$ and 50 packets (very large).
+\textbf{Evasion.} The attacker controls only its own packets: it may pad them, slow the flow, or add packets. Dependent statistics are recomputed, and the null action reproduces every record. Up to 40 score queries per flow are allowed. These models are trained on smaller samples (30{,}000 benign and 2{,}500 per attack). The four budgets range from 16\,B padding, 1.1$\times$ slow-down and one extra packet (small) to 1024\,B, 10$\times$ and 50 packets (very large).
 
 \section{Results and Evaluation}
 \subsection{QKD supply (simulated)}
@@ -362,7 +362,9 @@ Load & Policy & Sensitive & Routine & Sens., link down & used \\
 
 Table~\ref{tab:policy} and Fig.~\ref{fig:policy} answer RQ1. At twice the supply, giving keys to whoever asks covers \val{res.greedy.2.cov_HE}\% of sensitive sessions and the adaptive reserve \val{res.adaptive.2.cov_HE}\%, a paired gain of \val{res.gain2}$\pm$\val{res.gain2.ci} points. Even at a load of 0.3 the reserve matters during link failures: \val{res.adaptive.0.3.cov_HE_outage}\% against \val{res.greedy.0.3.cov_HE_outage}\%.
 
-Three findings limit the claim. First, adaptation is unnecessary. The fixed 50\% reserve reaches \val{res.static.2.cov_HE}\% at twice the supply. It is weaker while the link is down (\val{res.static.2.cov_HE_outage}\% against \val{res.adaptive.2.cov_HE_outage}\%), but a fixed 90\% reserve gives the same values as the adaptive rule. Under our assumptions the adaptive threshold sits at its upper limit, so the size of the reserve matters and the demand estimate does not. Second, the sensitive-only policy covers sensitive sessions as well but uses only \val{res.exclusive.2.used_of_supply}\% of the supply. Third, scarcity is a corner case. Up to 75\,km and 20 sessions/s the load never exceeds \val{res.metro.maxload}, and any policy works. The policy matters near the cut-off distance, on shared links and after outages. With a store of only 25{,}000 keys and a load of \val{res.small.load}, the adaptive rule leaves routine sessions with \val{res.small.R}\% coverage. They remain protected by ML-KEM and X25519.
+The size of this gain is mostly arithmetic. Ignoring outages and daily peaks, coverage is $1/\rho$ without a reserve and $\min\{1,1/(s\rho)\}$ with one, where $\rho$ is the load and $s=0.2$ the share of sensitive sessions: \val{fluid.greedy.2}\% and \val{fluid.res.2}\% at $\rho=2$. The simulation adds the losses from outages and peaks, which grow with the load: at $\rho=5$ the reserve reaches \val{res.adaptive.5.cov_HE}\% instead of \val{fluid.res.5}\%.
+
+Three findings limit the claim. First, adapting the reserve does not protect sensitive sessions better. The fixed 50\% reserve reaches \val{res.static.2.cov_HE}\% at twice the supply. It is weaker while the link is down (\val{res.static.2.cov_HE_outage}\% against \val{res.adaptive.2.cov_HE_outage}\%), but a fixed 90\% reserve gives the same values as the adaptive rule. The adaptive threshold sits at its upper limit there, so we repeated the comparison with stores of 25{,}000 to 1.6~million keys. Coverage of sensitive sessions never differs by more than \val{ad.maxHE} points. With the largest store, adapting frees keys for routine sessions (up to \val{ad.maxR} points more), at the price of up to \val{ad.maxOut} points less sensitive coverage during outages. Second, the sensitive-only policy covers sensitive sessions as well but uses only \val{res.exclusive.2.used_of_supply}\% of the supply. Third, scarcity is a corner case. Up to 75\,km and 20 sessions/s the load never exceeds \val{res.metro.maxload}, and any policy works. The policy matters near the cut-off distance, on shared links and after outages. With a store of only 25{,}000 keys and a load of \val{res.small.load}, the adaptive rule leaves routine sessions with \val{res.small.R}\% coverage. They remain protected by ML-KEM and X25519.
 
 \subsection{Consent contract (measured)}
 \label{sec:res-chain}
@@ -465,7 +467,7 @@ Held-out family & flows & XGB & RF & XGB & RF & MLP & IF \\
 \label{fig:unseen}
 \end{figure}
 
-\textbf{Unseen attacks.} Withholding one family from training shows the main limitation (Table~\ref{tab:unseen}, Fig.~\ref{fig:unseen}). At the default threshold XGBoost finds \val{uns.ui.BruteForce.XGBoost.half}\% of brute-force, \val{uns.ui.PortScan.XGBoost.half}\% of port-scan and \val{uns.um.MQTT.XGBoost.half}\% of MQTT attack flows. A lower threshold recovers some families, and isolation forest detects \val{uns.um.MQTT.IsolationForest.one}\% of MQTT attacks without having seen any attack. DoS and DDoS remain detectable when withheld from CICIoMT2024 because each resembles the other. Accuracy on known families therefore says nothing about new ones.
+\textbf{Unseen attacks.} Withholding one family from training shows the main limitation (Table~\ref{tab:unseen}, Fig.~\ref{fig:unseen}). At the default threshold XGBoost finds \val{uns.ui.BruteForce.XGBoost.half}\% of brute-force, \val{uns.ui.PortScan.XGBoost.half}\% of port-scan and \val{uns.um.MQTT.XGBoost.half}\% of MQTT attack flows. A lower threshold recovers some families, and isolation forest detects \val{uns.um.MQTT.IsolationForest.one}\% of MQTT attacks without having seen any attack. DoS and DDoS remain detectable when withheld from CICIoMT2024 because each resembles the other. Accuracy on known families therefore says little about new ones.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\linewidth]{ids_adversarial}
@@ -486,6 +488,7 @@ Model & Augmentation & F1 & large & very large & large & very large \\
 \tablebody{control}
 \bottomrule
 \end{tabular}
+\par\vspace{2pt}{\scriptsize The control draws its own test sample, so evasion without augmentation differs slightly from Fig.~\ref{fig:adv}a.}
 \end{table*}
 
 \textbf{Evasion.} With the largest budget, \val{adv.XGBoost.very large}\% of detected attack flows evade XGBoost, \val{adv.RandomForest.very large}\% the random forest and \val{adv.MLP.very large}\% the MLP (Fig.~\ref{fig:adv}a). Quiet attacks benefit most: at the large budget \val{adv.fam2.ev}\% of detected \val{adv.fam2} flows evade the random forest. White-box gradient attacks on the MLP reduce recall to \val{pgd.0.2}\% at a perturbation of 0.2 standard deviations, although such perturbations need not correspond to real packets. Unconstrained Gaussian noise is a poor test: 1\% noise lowers XGBoost's F1 to \val{noise.XGBoost.0.01} by creating impossible records.
@@ -519,7 +522,7 @@ Our measurements support the hybrid for few, fixed, high-value links such as a h
 The most useful next steps are to replay modified packets through a real flow exporter; to collect consented, de-identified traffic and session statistics from a partner hospital; to verify the protocol symbolically; to run it on an ETSI-compatible QKD key-management system; to test the gateway in the ABDM sandbox; and to measure ML-KEM and ML-DSA on medical-device processors.
 
 \section{Conclusion}
-A health-record exchange can add QKD to post-quantum key establishment without risking availability, and losing the quantum link then costs no measurable delay. When keys are scarce, reserving them for sensitive sessions raises their coverage from \val{res.greedy.2.cov_HE}\% to \val{res.adaptive.2.cov_HE}\% in our simulation, and a fixed reserve suffices. On metropolitan links there is no scarcity, and for most participants PQC alone is adequate. The intrusion-detection results are a caution: near-perfect scores on known attacks coexist with near-zero recall on some unseen families, and a robust-looking defence can be an artefact of its own test. These findings come from simulation and laboratory measurement and need confirmation in a hospital setting.
+A health-record exchange can add QKD to post-quantum key establishment without risking availability, and losing the quantum link then costs no measurable delay. When keys are scarce, reserving them for sensitive sessions raises their coverage from \val{res.greedy.2.cov_HE}\% to \val{res.adaptive.2.cov_HE}\% in our simulation, and a large fixed reserve protects them as well as an adaptive one. On metropolitan links there is no scarcity, and for most participants PQC alone is adequate. The intrusion-detection results are a caution: near-perfect scores on known attacks coexist with near-zero recall on some unseen families, and a robust-looking defence can be an artefact of its own test. These findings come from simulation and laboratory measurement and need confirmation in a hospital setting.
 
 \section*{Reproducibility}
 Code, configuration, raw results and scripts that check every number in this paper against the result files are in the project repository. Datasets are downloaded from their publishers and verified by checksum.
