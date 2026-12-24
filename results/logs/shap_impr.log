@@ -1,0 +1,11 @@
+impr_time {'protocol': 'impr_time', 'spearman_between_seeds': 0.8785659704720038, 'top10_jaccard': 0.543956043956044, 'drop_top10': {'f1_full': 0.9946206513536818, 'f1_without_top10': 0.9942703058613283, 'recall_without_top10': 0.9970821412123134}}
+   {'feature': np.str_('Bwd Packet Length Min'), 'mean_abs_shap': 1.63605535030365, 'sd': 0.4187973439693451, 'collinear_with': ['Protocol']}
+   {'feature': np.str_('Bwd Init Win Bytes'), 'mean_abs_shap': 1.3995680809020996, 'sd': 0.1445920318365097, 'collinear_with': []}
+   {'feature': np.str_('Packet Length Min'), 'mean_abs_shap': 0.6269059777259827, 'sd': 0.3069218099117279, 'collinear_with': ['Fwd Packet Length Min', 'Protocol']}
+   {'feature': np.str_('Bwd Packet Length Std'), 'mean_abs_shap': 0.5186384320259094, 'sd': 0.048567995429039, 'collinear_with': []}
+   {'feature': np.str_('Bwd Packet Length Mean'), 'mean_abs_shap': 0.3991073668003082, 'sd': 0.116692915558815, 'collinear_with': ['Bwd Segment Size Avg', 'Subflow Bwd Bytes']}
+   {'feature': np.str_('Fwd Seg Size Min'), 'mean_abs_shap': 0.3616331219673157, 'sd': 0.03785140439867973, 'collinear_with': []}
+   {'feature': np.str_('Protocol'), 'mean_abs_shap': 0.3511965870857239, 'sd': 0.20260898768901825, 'collinear_with': ['Packet Length Min', 'Bwd Packet Length Min']}
+   {'feature': np.str_('Active Min'), 'mean_abs_shap': 0.338199645280838, 'sd': 0.04471273720264435, 'collinear_with': ['Active Mean', 'Active Max']}
+   {'feature': np.str_('FIN Flag Count'), 'mean_abs_shap': 0.27172747254371643, 'sd': 0.07131689786911011, 'collinear_with': []}
+   {'feature': np.str_('Fwd Packet Length Min'), 'mean_abs_shap': 0.2576982378959656, 'sd': 0.23671403527259827, 'collinear_with': ['Packet Length Min']}

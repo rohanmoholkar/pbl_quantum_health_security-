@@ -1,3 +1,5 @@
+> **Superseded (December 2026).** Kept for history. Several statements below are wrong or unsupported, including the module descriptions, detection rates and distances. See [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md).
+
 # Integration Summary: Python Research Models → Website
 
 ## ✅ Completed Tasks

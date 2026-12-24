@@ -1,3 +1,5 @@
+# NOTE (2026-12 audit): superseded, kept for history. The text this script writes contains wrong and invented
+# figures (e.g. detection rates, residual-risk percentages). Do not use its output. See docs/RESEARCH_AUDIT.md.
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH

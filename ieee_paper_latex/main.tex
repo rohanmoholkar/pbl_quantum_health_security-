@@ -1,21 +1,27 @@
 \documentclass[conference]{IEEEtran}
-% ── Packages ────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage{array}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{multirow}
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\graphicspath{{figures/}}
+% Every experimental number is generated from results/ by research/paper_numbers.py.
+\input{generated/numbers.tex}
+\makeatletter
+\newcommand{\val}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else\@latex@error{Unknown result key '#1'}\@ehc\fi}
+% \tablebody avoids the "Misplaced \noalign" problem of \input inside tabular
+\newcommand{\tablebody}[1]{\@@input generated/tab_#1.tex }
+\makeatother
 \begin{document}
 
-\title{Quantum-Secured Digital Health Identity System for India:\\
-A Hybrid QKD + NIST PQC + Consent-Aware ABDM-Compatible\\
-Identity Architecture with AI-Driven Intrusion Detection}
+\title{Hybrid QKD and Post-Quantum Key Establishment for ABDM-Oriented Health-Record Exchange: Key Reservation, Measured Costs and Leakage-Controlled Intrusion Detection}
 
 \author{
 \IEEEauthorblockN{Rohan Sanjeev Moholkar}
@@ -30,412 +36,497 @@ Identity Architecture with AI-Driven Intrusion Detection}
 \maketitle
 
 \begin{abstract}
-India's national digital health infrastructure---anchored by the Ayushman Bharat Digital Mission (ABDM), ABHA (Ayushman Bharat Health Account), and 550 million digitally enrolled beneficiaries---faces an unprecedented dual threat: sophisticated classical cyberattacks and the looming cryptographic risk posed by large-scale quantum computers. This paper proposes and empirically validates a hybrid quantum-secured digital health identity architecture integrating (1)~Quantum Key Distribution (QKD) using the BB84 protocol for key exchange over fiber-optic inter-hospital links, with explicit simulation parameters and QKD failure fallback; (2)~NIST-standardized Post-Quantum Cryptography---ML-KEM (FIPS~203), ML-DSA (FIPS~204), and SLH-DSA (FIPS~205)---for data encryption and authentication on resource-constrained IoMT devices; (3)~a consent-aware Solidity smart contract implementing RBAC~+~ABAC with ABHA-based identity, emergency break-glass access, key rotation, and off-chain encrypted EHR storage; and (4)~a comparative AI Intrusion Detection System trained on the CICIDS2017 benchmark (2,830,743 samples, 78 features, 15 traffic classes), with expanded evaluation including Macro-F1, PR-AUC, per-class recall, SHAP explainability, and adversarial robustness testing. The Random Forest achieves 99.89\% accuracy (ROC-AUC\,=\,0.9999, PR-AUC\,=\,0.9998) while the MLP achieves 99.44\% (ROC-AUC\,=\,0.9997). The system provides \textit{layered hybrid security}---QKD protecting the communication layer, ML-KEM/ML-DSA securing data and identity, blockchain ensuring integrity and consent auditability, and AI monitoring for network threats. It is formally analyzed using an expanded STRIDE threat model and evaluated for compliance with India's DPDP Act, 2023.
+Health records stay sensitive for decades, so traffic recorded today is exposed to future quantum computers. Quantum key distribution (QKD) and post-quantum cryptography (PQC) can be combined against this risk, but QKD keys are scarce and the cost of combining them is rarely measured for health-record exchange. We study a design for India's Ayushman Bharat Digital Mission (ABDM) in which every session runs ML-KEM-768 and X25519, and a policy decides which sessions also receive a QKD key. QKD supply is simulated with a finite-key decoy-state BB84 model checked against published results; cryptography, protocol and consent contracts are measured on real implementations. When demand is twice the supply of a 100\,km link, serving requests as they come gives a QKD key to \val{res.greedy.2.cov_HE}\% of emergency and long-retention sessions, and reserving keys for them raises this to \val{res.adaptive.2.cov_HE}\%. A fixed 90\% reserve covers them as well as an adaptive one, which only helps routine sessions when the key store is large. Falling back to PQC causes no measurable delay. For intrusion detection we compare six models on corrected CICIDS2017 and on medical-device traffic (CICIoMT2024), split in time order. Supervised models exceed an F1 of 0.99 on known attacks, but recall on attack families absent from training falls to \val{uns.ui.BruteForce.XGBoost.half}\% in the worst case. Adversarial training looked successful until a control experiment showed that it flags \val{ctl.ao.lo}--\val{ctl.ao.hi}\% of harmlessly modified benign flows. The system is a research prototype and is not connected to ABDM.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Quantum Key Distribution, ML-KEM, ML-DSA, SLH-DSA, FIPS 203, FIPS 204, Blockchain, CICIDS2017, Intrusion Detection, ABHA, ABDM, ABAC, Consent Management, Healthcare Security, India
+Quantum key distribution, post-quantum cryptography, ML-KEM, ML-DSA, hybrid key establishment, electronic health records, ABDM, consent management, intrusion detection, adversarial machine learning
 \end{IEEEkeywords}
 
-% ── 1. Introduction ──────────────────────────────────────────
 \section{Introduction}
+India's Ayushman Bharat Digital Mission (ABDM)~\cite{abdm} links health records held by hospitals, laboratories and insurers through a consent manager. By August 2026 the government reported more than 960 million Ayushman Bharat Health Account (ABHA) numbers and over 1.1 billion linked records~\cite{pibabha2026}. Public implementations of ABDM's record-exchange encryption derive an AES-GCM key from an elliptic-curve Diffie--Hellman exchange on Curve25519~\cite{fidelius}. Shor's algorithm breaks such exchanges on a sufficiently large quantum computer~\cite{shor1997}. None exists today, but the estimated resources for breaking RSA-2048 have fallen from 20~million noisy qubits~\cite{gidney2021} to under one million~\cite{gidney2025}. The risk to health data is nevertheless present now, because ciphertext can be recorded and decrypted later.
 
-India's digital health ecosystem is undergoing rapid transformation. The Ayushman Bharat Health Account (ABHA) system has onboarded over 550 million beneficiaries, and the ABDM is actively digitizing Electronic Health Records (EHRs) across public and private hospitals. However, this centralization creates a high-value attack surface: healthcare data breaches increased by 55\% globally between 2020 and 2023, and India's healthcare sector ranked among the top three most-targeted industries in the Asia-Pacific region~\cite{ai_ids_healthcare_2023}.
+NIST standardised ML-KEM, ML-DSA and SLH-DSA in 2024~\cite{fips203,fips204,fips205} and plans to disallow quantum-vulnerable public-key algorithms after 2035~\cite{ir8547}. QKD offers a second, physically different protection~\cite{bb84}, but it needs dedicated optical links, produces keys at a limited rate, and still needs authentication. European security agencies regard it as suited to niche uses and give priority to PQC~\cite{bsiqkd2024}.
 
-Beyond classical threats, the emergence of large-scale quantum computers poses an existential cryptographic risk. Shor's algorithm can break RSA-2048 and ECC-256 in polynomial time---the very algorithms currently protecting ABDM API channels and patient databases~\cite{crystals2018}. NIST finalized its first Post-Quantum Cryptography standards in August 2024---ML-KEM (FIPS~203)~\cite{nist_fips203}, ML-DSA (FIPS~204)~\cite{nist_fips204}, and SLH-DSA (FIPS~205)~\cite{nist_fips205}---formalizing the urgency of migration.
+We ask three questions. \textbf{RQ1:} If QKD keys are too few for all sessions, how should an exchange spend them, and does the choice matter? \textbf{RQ2:} What do classical, PQC-only, QKD-only and hybrid designs cost when measured on the same machine? \textbf{RQ3:} How far can published intrusion-detection accuracy be trusted for a hospital network once data leakage, unseen attacks and adaptive evasion are controlled?
 
-This paper addresses the central research question: \textit{Can a hybrid QKD + NIST-standardized PQC + consent-aware ABDM-compatible identity architecture provide stronger security for Indian digital-health systems without introducing unacceptable latency, storage, and operational overhead?}
+Throughout, \emph{measured} means timed or counted on a real implementation, \emph{simulated} means produced by a model with stated assumptions, and \emph{calculated} means arithmetic on measured values.
 
-Unlike prior works that treat QKD, PQC, Blockchain, and ML-based IDS as independent research tracks, our contribution is a cohesive, ABDM-integrated system validated through simulation, expanded ML benchmarking, adversarial robustness testing, and formal threat analysis.
+\section{Motivation and Problem Statement}
+A discharge summary or genomic report can be sensitive for the lifetime of the patient, whereas a bed-availability query is not. A hybrid exchange that treats all sessions alike spends QKD keys on both. On short links this does not matter, because the supply exceeds any plausible demand. It matters when the link is long, when several hospitals share it, or while the key store refills after an outage.
 
-% ── 2. Related Work ──────────────────────────────────────────
+Formally, a store of capacity $C$ keys receives a random supply and serves sessions of three classes: emergency ($E$), long-retention ($H$) and routine ($R$). No session may be refused or delayed, because an unavailable record can harm the patient. The policy therefore decides only whether a session gets a QKD key \emph{in addition to} its post-quantum key. The objective is to maximise the share of $E$ and $H$ sessions that get one, without wasting supply.
+
 \section{Related Work}
+\textbf{QKD security and rates.} The security of BB84 with imperfect devices was established in~\cite{gllp2004}. Decoy states~\cite{hwang2003,lo2005,ma2005} remove most of the penalty caused by multi-photon pulses, and~\cite{lim2014} gives finite-key bounds. Rates without repeaters are bounded by the channel~\cite{plob2017}; twin-field QKD~\cite{pittaluga2021} and trusted-relay networks~\cite{chen2021} go further under other assumptions. Reviews cover implementation security~\cite{xu2020} and networks~\cite{mehic2020,cao2022}.
 
-Kassab et al.\ \cite{blockchain_ehr_survey_2022} conducted a systematic review of blockchain-based EHR systems, confirming their capacity for decentralized trust and audit immutability, yet noting that classical elliptic-curve key infrastructure remains vulnerable to quantum adversaries.
+\textbf{Hybrid key establishment.} KEM combiners~\cite{giacon2018} and hybrid authenticated key exchange~\cite{bindel2019} keep a session key secure if one component survives. Muckle~\cite{muckle2020} proves this for classical, post-quantum and QKD inputs, and Garms et al.~\cite{garms2024} implement such a protocol with QKD hardware. Other prototypes combine QKD with the NIST algorithms~\cite{raj2025,chenhybrid2025}. Internet standards provide the hooks: pre-shared keys in IKEv2~\cite{rfc8784}, multiple key exchanges~\cite{rfc9370}, and X25519MLKEM768 for TLS~1.3~\cite{rfc10024}. The cost of PQC in TLS was studied in~\cite{sikeridis2020,paquin2020}.
 
-Djordjevic~\cite{qkd_health_survey_2023} reviewed QKD deployments in healthcare IoT, demonstrating key exchange using BB84 and decoy-state protocols over fiber-optic links up to 120\,km. Sikeridis et al.~\cite{pqc_iot_health_2024} proposed zero-trust PQC architectures for IoMT devices, demonstrating the feasibility of NIST lattice-based schemes on ARM Cortex-M4 hardware.
+\textbf{Allocating scarce QKD keys.} Service classes for QKD keys, with reservation for the highest class, were proposed in 2011~\cite{cheng2011}. Later work ranks requests by priority~\cite{ddka2022,aprqkdn2022} or protects a floor in each buffer~\cite{lauterbach2026}; surveys are given in~\cite{dervisevic2025,cvitic2025}. These studies treat a missing key as a failed or delayed request. In our setting it is a session that continues with post-quantum protection only.
 
-Thakkar and Lohiya~\cite{ai_ids_healthcare_2023} systematically reviewed ML approaches for healthcare network intrusion detection, confirming ensemble methods as the dominant paradigm.
+\textbf{Health records.} Dosan et al.~\cite{dosan2026} connected a rural health kiosk to a university hospital with QKD and PQC over 140\,km of installed fibre and ran it for 22 days. Fujiwara et al.~\cite{fujiwara2022} built long-term secret-shared storage on a QKD network. Albalwy~\cite{albalwy2026} studied the release of record keys during PQC migration. MedRec~\cite{medrec2016} introduced blockchain-based access to medical records; \cite{kassab2019} reviews the field, and~\cite{fernandez2020} reviews quantum threats to blockchains.
 
-\textit{Research Gap:} No prior work presents a unified framework integrating hybrid QKD+PQC key establishment, NIST-standardized ML-KEM/ML-DSA, consent-aware ABHA-based identity, ABAC access control, and comparative ensemble/deep learning IDS with explainability---within a single architecture designed for India's ABDM regulatory context. This paper bridges that gap.
+\textbf{Intrusion detection.} CICIDS2017~\cite{cicids2017} is widely used, but labelling and feature-extraction errors were found~\cite{engelen2021,lanvin2023} and corrected~\cite{liu2022}. CICIoMT2024~\cite{dadkhah2024} contains attacks on medical devices and was rebuilt with corrected labels and time-blocked splits~\cite{prismpaper}. The gap between laboratory accuracy and operational use has been described for years~\cite{sommer2010,arp2022,thakkar2023}. Realistic evasion must respect what an attacker can change~\cite{apruzzese2022,pierazzi2020}.
 
-% ── 3. System Architecture ───────────────────────────────────
-\section{System Architecture}
-
-The proposed system is organized into four orthogonal security layers, unified through an ABDM-compatible identity architecture centered on ABHA.
-
-\subsection{Layer 1: Quantum Key Distribution (QKD)}
-
-We model the BB84 QKD protocol~\cite{gllp2004} over standard SMF-28 single-mode fiber. The Secure Key Rate (SKR) $R$ is bounded by the GLLP equation:
-\begin{equation}
-  R \ge q \left\{ Q_\mu \bigl[1 - H_2(e_1)\bigr] - Q_\mu f(e_d) H_2(e_d) \right\}
-  \label{eq:gllp}
-\end{equation}
-where $Q_\mu$ is the gain of signal states, $e_1$ is the single-photon error rate, $e_d$ is the QBER, $f(\cdot)$ is the error-correction inefficiency, and $H_2(x)$ is the binary entropy.
-
-\textit{Simulation parameters} are explicitly stated for reproducibility in Table~\ref{tab:qkd_params}. The resulting graph (Fig.~\ref{fig:qkd}) is an \textit{illustrative simulation} under these specific parameters---it does not represent a universal maximum secure QKD distance. For distances exceeding the simulated range, trusted relay nodes, twin-field QKD, or satellite QKD links (e.g., via ISRO) are required.
-
-\begin{table}[htbp]
-\caption{QKD Simulation Parameters}
-\label{tab:qkd_params}
-\begin{center}
-\begin{tabular}{lr}
+\begin{table}[t]
+\caption{Position relative to the closest work (as reported in each paper; ``--'' = not reported)}
+\label{tab:related}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Parameter} & \textbf{Value} \\
+Work & \shortstack{QKD+\\PQC} & \shortstack{QKD\\hardware} & \shortstack{Class-based\\key policy} & \shortstack{Health\\records} & IDS \\
 \midrule
-Fiber type & SMF-28 (ITU-T G.652) \\
-Wavelength & 1550\,nm \\
-Fiber attenuation ($\alpha$) & 0.2\,dB/km \\
-Detector efficiency ($\eta$) & 0.10 (InGaAs APD) \\
-Dark count probability ($p_d$) & $10^{-6}$ per pulse \\
-Mean photon number ($\mu$) & 0.5 (WCP source) \\
-QBER ($e_d$) & 3\% \\
-Error-correction efficiency ($f$) & 1.16 (CASCADE) \\
-Pulse rate ($f_s$) & 1\,GHz \\
-Distance range & 0--150\,km \\
-Decoy-state analysis & Not included \\
-Finite-key corrections & Not included \\
+Cheng 2011~\cite{cheng2011} & -- & -- & yes & -- & -- \\
+Muckle 2020~\cite{muckle2020} & proof & -- & -- & -- & -- \\
+Garms 2024~\cite{garms2024} & yes & yes & -- & -- & -- \\
+Lauterbach 2026~\cite{lauterbach2026} & -- & -- & yes & -- & -- \\
+Dosan 2026~\cite{dosan2026} & yes & yes & -- & yes & -- \\
+Albalwy 2026~\cite{albalwy2026} & PQC only & -- & -- & yes & -- \\
+This work & yes & \textbf{no} & yes & yes & yes \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{table}
 
-\subsection{Layer 2: Post-Quantum Cryptography (PQC)}
+\section{Research Gap}
+Table~\ref{tab:related} shows that each ingredient exists. We found no study that (i) evaluates class-based QKD allocation when post-quantum protection is always present, so that shortage lowers protection instead of availability; (ii) feeds that evaluation with finite-key rates instead of an assumed constant rate; and (iii) reports measured costs of all four architectures on one platform for health-record exchange. Our search covered the sources cited here and is not a systematic review, so we claim an unaddressed combination and not a first.
 
-We evaluate the NIST-standardized PQC algorithms:
-\begin{itemize}
-  \item \textbf{ML-KEM} (formerly CRYSTALS-Kyber, FIPS~203~\cite{nist_fips203}): Key Encapsulation Mechanism based on Module-LWE.
-  \item \textbf{ML-DSA} (formerly CRYSTALS-Dilithium, FIPS~204~\cite{nist_fips204}): Digital signature scheme based on Module-LWE/SIS.
-  \item \textbf{SLH-DSA} (FIPS~205~\cite{nist_fips205}): Stateless hash-based digital signature; a conservative fallback if lattice assumptions weaken.
-\end{itemize}
-
-Their security reduces to the hardness of the Module Learning With Errors (M-LWE) problem: given $\mathbf{A}\in\mathbb{Z}_q^{k\times k}$, $\mathbf{s},\mathbf{e}\in\mathbb{Z}_q^k$, no quantum polynomial-time adversary can distinguish $(\mathbf{A},\,\mathbf{As}+\mathbf{e})$ from uniform, providing IND-CCA2 security.
-
-Table~\ref{tab:pqc} provides expanded benchmarks comparing six sub-metrics: KeyGen, Encapsulation/Signing, Decapsulation/Verification, public-key size, ciphertext/signature size, and security level.
-
-\begin{table}[htbp]
-\caption{PQC vs.\ Classical Algorithm Benchmarking (Expanded)}
-\label{tab:pqc}
-\begin{center}
-\footnotesize
-\begin{tabular}{lrrrrrr}
-\toprule
-\textbf{Algorithm} & \textbf{KeyGen} & \textbf{Enc/Sign} & \textbf{Dec/Ver} & \textbf{PK} & \textbf{CT/Sig} & \textbf{Sec.} \\
- & ($\mu$s) & ($\mu$s) & ($\mu$s) & (B) & (B) & (bits) \\
-\midrule
-RSA-2048        & 160,000 & 190 & 7   & 256  & 256   & 112 \\
-ECC P-256       & 200     & 250 & 500 & 64   & 64    & 128 \\
-ML-KEM-512      & 10      & 12  & 14  & 800  & 768   & 128 \\
-ML-KEM-768      & 16      & 18  & 22  & 1184 & 1088  & 192 \\
-ML-DSA-44       & 20      & 80  & 25  & 1312 & 2420  & 128 \\
-SLH-DSA-128s    & 600     & 15K & 300 & 32   & 7856  & 128 \\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
-
-\subsubsection{Hybrid Cryptography}
-
-QKD and ML-KEM are used \textit{together} (hybrid), not as alternatives. The session key is derived as:
-\begin{equation}
-  K_{\text{session}} = \text{HKDF}(K_{\text{QKD}} \| K_{\text{ML-KEM}})
-  \label{eq:hybrid}
-\end{equation}
-The encrypted EHR payload uses AES-256-GCM with this hybrid key. If the QKD link is unavailable (e.g., fiber distance exceeds range), the system falls back to ML-KEM-only mode, logs a security event, and continues service---providing operational resilience without a single point of failure.
-
-\subsection{Layer 3: Blockchain Smart Contract Architecture}
-
-\subsubsection{ABDM/ABHA Integration}
-
-The architecture is designed for compatibility with India's digital-health ecosystem:
-\begin{itemize}
-  \item \textbf{ABHA} (Ayushman Bharat Health Account) serves as the digital health identity layer.
-  \item Patients register with a pseudonymous ABHA ID hash and ML-DSA-44 public key.
-  \item \textbf{Aadhaar} is an \textit{optional} identity-proofing/linkage mechanism, not the core architectural identity.
-  \item The consent management model aligns with ABDM's Health Information Exchange -- Consent Manager (HIE-CM) concepts.
-\end{itemize}
-
-\subsubsection{On-Chain vs.\ Off-Chain Data Separation}
-
-\textit{No raw health information appears on-chain.} The blockchain stores:
-\begin{itemize}
-  \item Content hashes (SHA-256 of encrypted EHR payloads)
-  \item Consent grants/revocations with purpose, duration, and expiry
-  \item Audit events (all state changes logged as Solidity events)
-  \item PQC public key references (for key rotation tracking)
-\end{itemize}
-
-Encrypted EHR payloads are stored off-chain. The data key is wrapped using ML-KEM-768 (or hybrid QKD+ML-KEM), and only the content identifier is recorded on-chain.
-
-\subsubsection{Access Control: RBAC + ABAC}
-
-Rather than simple role-based access, the contract enforces Attribute-Based Access Control (ABAC):
-\begin{equation}
-  \text{Access} = f(\text{role}, \text{relationship}, \text{department}, \text{consent}, \text{purpose}, \text{time})
-\end{equation}
-
-A doctor requires: (1)~network authorization, (2)~a treating relationship, (3)~patient-granted consent, (4)~valid purpose, (5)~matching department, and (6)~unexpired time window---before accessing any specific record.
-
-\subsubsection{Consent Management}
-
-Patient consent follows a lifecycle model:
-\begin{itemize}
-  \item Patient grants consent specifying: doctor, purpose, department, duration, and record scope.
-  \item Consent is PQC-signed (ML-DSA-44).
-  \item Consent automatically expires after the specified duration.
-  \item Patient may revoke consent at any time; future requests are denied.
-\end{itemize}
-
-\subsubsection{Emergency Break-Glass Access}
-
-Healthcare has emergency situations where consent flow cannot be completed (e.g., unconscious patient):
+\section{Contributions}
 \begin{enumerate}
-  \item Emergency detected; doctor triggers break-glass access.
-  \item Temporary EHR access granted; all actions logged immutably.
-  \item Post-event review required by hospital administration.
-  \item Patient is notified after the emergency.
+\item A session protocol that mixes QKD, ML-KEM-768 and X25519 keys, signs the mode and sensitivity class so that a forced downgrade is detected, and continues without QKD at the same cost (Sections~\ref{sec:arch},~\ref{sec:res-arch}).
+\item An evaluation of key-allocation policies under finite-key supply, outages and day--night demand. Reserving keys for sensitive sessions helps greatly under scarcity; adapting the reserve to demand does not cover them better than a large fixed reserve (Section~\ref{sec:res-policy}).
+\item A consent contract that enforces purpose, scope, department and expiry, with a test suite and gas costs, and an analysis of why hashed ABHA numbers are not anonymous (Section~\ref{sec:res-chain}).
+\item An intrusion-detection evaluation with time-ordered splits, unseen attack families, constrained evasion and a control experiment for adversarial training (Section~\ref{sec:res-ids}).
 \end{enumerate}
-This mechanism is monitored by the AI IDS for anomalous emergency access patterns.
+Reserving capacity for priority traffic is an established technique. What is new here is its evaluation in this setting, including the negative result on adaptivity.
 
-\subsubsection{Identity Lifecycle and Key Management}
+\section{Threat Model and Security Requirements}
+\label{sec:threat}
+We consider six adversaries: \textbf{A1} records traffic and later obtains a quantum computer; \textbf{A2} modifies traffic on the network; \textbf{A3} is an insider with valid credentials; \textbf{A4} reads all ledger state; \textbf{A5} adapts attack traffic to evade the detector; \textbf{A6} cuts or disturbs the quantum link. We assume correct implementations, honest end points during a session, and characterised QKD devices. With trusted relays, every relay must also be honest. Compromised end points, stolen credentials used within their rights, and side channels are out of scope.
 
-The system supports a complete identity lifecycle:
-\begin{itemize}
-  \item \textbf{Registration:} ABHA linkage + ML-DSA-44 key generation + credential issuance.
-  \item \textbf{Authentication:} ABHA + MFA + ML-DSA signature verification.
-  \item \textbf{Key Rotation:} Triggered by device loss, credential compromise, or normal expiration. Old key is revoked; new key is registered on-chain with incremented version number.
-  \item \textbf{Revocation:} Compromised keys are revoked; recovery requires re-verification.
-  \item \textbf{Doctor Offboarding:} When a doctor leaves a hospital, their authorization is revoked by the admin, and all active consents referencing that doctor are invalidated.
-\end{itemize}
+The requirements are: \textbf{R1} confidentiality against A1 if either ML-KEM or QKD holds; \textbf{R2} mutual authentication and downgrade detection against A2; \textbf{R3} access only with matching, unexpired consent, or through a logged emergency path; \textbf{R4} no health information and no guessable identifiers on the ledger; \textbf{R5} availability of records when the quantum link is down; \textbf{R6} known detection limits. Table~\ref{tab:stride} applies STRIDE to each layer and names the residual risk.
 
-\subsection{Layer 4: AI Intrusion Detection System}
+\begin{table*}[t]
+\caption{STRIDE analysis by layer. ``Tested'' refers to checks executed in this work; other controls are design requirements.}
+\label{tab:stride}
+\centering\footnotesize
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{2.2cm}L{3.6cm}L{4.7cm}L{2.2cm}L{3.6cm}@{}}
+\toprule
+Threat / layer & Healthcare scenario & Control & Evidence & Residual risk \\
+\midrule
+Spoofing / identity & Stolen clinician credential requests records & Multi-factor login; ML-DSA-65 signed sessions; clinician status checked at each access & Contract tested; login not implemented & Valid credential misused until revoked \\
+Tampering / protocol & Attacker removes the QKD component from the offer & Mode and class are inside the signed transcript & Tested & Compromised signing key \\
+Tampering / storage & Stored record silently altered & AES-256-GCM; hash of the ciphertext anchored on the ledger & Contract tested & Deletion is detected, not prevented \\
+Repudiation / consent & Clinician denies an access & Signed consent; append-only events; emergency access needs review & Contract tested & Off-ledger use after decryption \\
+Disclosure / network & Recorded traffic decrypted in future & ML-KEM-768 + X25519, plus QKD for sensitive classes & Measured, simulated & Both ML-KEM and QKD fail; relays compromised \\
+Disclosure / ledger & ABHA number recovered from its hash & Salted commitments; codes in place of free text & Tested & Linkage through transaction patterns \\
+Denial / quantum link & Fibre cut stops QKD & Fallback to ML-KEM + X25519; reserve for sensitive classes & Measured, simulated & Lower protection during the outage \\
+Denial / API & Flooding of the exchange gateway & Rate limiting; flow-based detection & Detection evaluated & Unseen attack families \\
+Elevation / access & Consent for one record used for another & Purpose, scope, department and time enforced & Tested & Gateway must honour the decision \\
+Evasion / IDS & Attacker pads or slows its flows & Augmentation of attacks \emph{and} benign flows & Evaluated & Actions outside those trained on \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-We trained two ML architectures on CICIDS2017~\cite{cicids2017}:
-\begin{itemize}
-  \item \textbf{Random Forest (Ensemble):} 100 estimators, max depth 20, \texttt{n\_jobs=-1}, scikit-learn 1.3.
-  \item \textbf{MLP (Deep Learning):} Hidden layers (128-64-32), ReLU, Adam, $L_2$ regularization ($\alpha=10^{-3}$), early stopping, 10\% validation split, max 300 epochs.
-\end{itemize}
+\section{Proposed Architecture}
+\label{sec:arch}
+Fig.~\ref{fig:arch} shows the design. It follows ABDM concepts but has not been tested against, certified by or connected to ABDM.
 
-CICIDS2017 comprises 2,830,743 labeled network flow records with 78 bidirectional flow features and 15 traffic classes. Preprocessing: column normalization $\rightarrow$ numeric coercion $\rightarrow$ infinity/NaN imputation $\rightarrow$ StandardScaler $\rightarrow$ stratified 80/20 split.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>=Latex,
+ b/.style={draw,rounded corners=1pt,align=center,minimum height=8mm,inner sep=2pt,text width=21mm},
+ o/.style={b,densely dashed}]
+\node[b] (hiu) {HIU gateway\\(requests records)};
+\node[b,right=16mm of hiu] (hip) {HIP gateway\\(holds records)};
+\node[b,above=7mm of hiu,xshift=18.5mm] (cm) {Consent manager\\(HIE-CM)};
+\node[o,below=7mm of hiu] (ka) {QKD key store\\+ class policy};
+\node[o,below=7mm of hip] (kb) {QKD key store\\+ class policy};
+\node[b,below=6mm of ka] (ids) {Flow sensor\\and IDS};
+\node[b,below=6mm of kb] (led) {Permissioned ledger\\(commitments)};
+\draw[->] (hiu) -- node[left,align=right]{consent\\request} (cm);
+\draw[->] (cm) -- node[right,align=left]{signed\\artefact} (hip);
+\draw[<->,thick] (hiu) -- node[above]{session} node[below,align=center]{encrypted\\FHIR} (hip);
+\draw[->] (ka) -- (hiu); \draw[->] (kb) -- (hip);
+\draw[<->,densely dashed] (ka) -- node[below]{BB84 link} (kb);
+\draw[->] (hip.east) -- ++(3mm,0) |- (led.east);
+\draw[->] (hiu.west) -- ++(-3mm,0) |- (ids.west);
+\end{tikzpicture}
+\caption{Architecture. Dashed parts are simulated. HIU/HIP: health information user/provider.}
+\label{fig:arch}
+\end{figure}
 
-\textit{Important:} CICIDS2017 is a general network intrusion detection benchmark reflecting 2017-era traffic patterns. It does \textit{not} contain healthcare-specific APT patterns, FHIR API attacks, or IoMT device traffic. Healthcare-specific validation on datasets such as TON\_IoT or CIC-IoT-2023 is required before deployment in hospital APT environments.
+\subsection{Identity and consent}
+The ABHA number identifies a health account. It is not Aadhaar: Aadhaar is one possible means of verification at enrolment and never enters this design. Records follow the ABDM FHIR profiles~\cite{nrcesfhir}. A consent artefact names the patient, requester, purpose, record types, period and expiry, and the consent manager can revoke it. The requesting gateway maps the purpose code and record type to a sensitivity class. We assume a mapping (emergency; long-retention such as genomic, psychiatric or HIV-related records; routine); a real one needs clinical and legal approval.
 
-% ── 4. Simulation and Results ────────────────────────────────
-\section{Simulation and Results}
+\subsection{Session protocol}
+The initiator sends the mode, the class, a nonce, an ephemeral ML-KEM-768 key, an ephemeral X25519 key and, if granted, a QKD key identifier as in ETSI GS QKD 014~\cite{etsi014}. The responder answers with a nonce, the ciphertext and its X25519 key. Both sides sign the transcript with ML-DSA-65. A QKD key is used once and then deleted. If the store has no key for the class, the mode is \emph{fallback} and the event is logged. ML-KEM-768 and ML-DSA-65 (NIST category~3) are used because the data are long-lived. SLH-DSA is reserved for rarely used root keys, where its slow signing is acceptable. Signing keys rotate yearly or on compromise, and record keys are wrapped again without re-encrypting the record~\cite{sp80057}.
 
-\subsection{QKD Performance Simulation}
+\subsection{Records and ledger}
+Records stay with the provider, encrypted with AES-256-GCM under a fresh key each. The ledger holds only salted commitments, hashes of ciphertext, consent state and access events. No record, name, ABHA number or free text is written to it, and a public chain is not suitable. A ledger does not provide privacy: it makes later alteration of the log evident to its members. In a single institution a signed append-only log would serve the same purpose.
 
-Figure~\ref{fig:qkd} shows SKR degradation per Eq.~\eqref{eq:gllp} under the parameters in Table~\ref{tab:qkd_params}. Under these specific simulation conditions, SKR approaches zero beyond approximately 120\,km. For intra-city hospital distances in Indian metros ($<$50\,km), the simulated SKR exceeds $10^5$\,bits/s, which is adequate for session-key establishment. For inter-city links, trusted relay nodes or alternative QKD architectures are required.
+\subsection{Emergency access}
+A clinician may open a record without consent for four hours. The access is logged with a commitment to the reason and flagged for review, and the patient is informed afterwards. The Digital Personal Data Protection (DPDP) Act allows processing for a medical emergency that threatens life~\cite[s.~7(f)]{dpdp2023}.
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/qkd_skr_vs_distance.png}}
-\caption{Simulated SKR vs.\ fiber distance (simplified GLLP model, SMF-28). This is an illustrative simulation under the parameters in Table~\ref{tab:qkd_params}; it does not represent a universal maximum secure distance.}
+\section{Methodology}
+\textbf{QKD.} We compute key rates analytically, check the code against published values, then vary one parameter at a time and all parameters together.
+\textbf{Cryptography.} KEMs and signatures are different operations, so we report them separately. Classical key exchange is measured through KEM interfaces so that rows are comparable.
+\textbf{Policies.} All policies see the same random arrivals and outages, so differences are paired.
+\textbf{Contracts.} Each access rule is a test with an expected result, run against a first string-based prototype (V1) and the revised contract (V2).
+\textbf{Intrusion detection.} Everything that is fitted uses training rows only. Exact duplicates are removed from CICIDS2017 before splitting. The main split is by time: the first 70\% of each day and class trains, the rest tests; CICIoMT2024 uses its published time-blocked split. We also report random splits, to show what common practice hides. Each model is trained with five seeds, and intervals are 95\% $t$-intervals over seeds. They reflect sampling and training variation, not variation between networks.
+
+\section{Mathematical Models}
+\subsection{Decoy-state BB84}
+With fibre loss $\alpha$ (dB/km), length $L$ and receiver efficiency $\eta_B$, the transmittance is $\eta=10^{-\alpha L/10}\eta_B$. For mean photon number $\mu$, background yield $Y_0$, background error $e_0=\tfrac12$ and misalignment $e_d$~\cite{ma2005},
+\begin{align}
+Q_\mu &= Y_0+1-e^{-\eta\mu}, \label{eq:gain}\\
+E_\mu Q_\mu &= e_0Y_0+e_d\,(1-e^{-\eta\mu}). \label{eq:qber}
+\end{align}
+The error rate thus rises with distance as background counts dominate. A vacuum and a weak decoy of intensity $\nu<\mu$ bound the single-photon yield and error:
+\begin{align}
+Y_1^{L} &= \tfrac{\mu}{\mu\nu-\nu^2}\Bigl(Q_\nu e^{\nu}-Q_\mu e^{\mu}\tfrac{\nu^2}{\mu^2}-\tfrac{\mu^2-\nu^2}{\mu^2}Y_0\Bigr),\\
+e_1^{U} &= \bigl(E_\nu Q_\nu e^{\nu}-e_0Y_0\bigr)\big/\bigl(Y_1^{L}\nu\bigr).
+\end{align}
+With $Q_1=Y_1^{L}\mu e^{-\mu}$ and binary entropy $H_2$, the asymptotic rate per pulse is
+\begin{equation}
+R\ge q\bigl\{Q_1[1-H_2(e_1^{U})]-Q_\mu f\,H_2(E_\mu)\bigr\}. \label{eq:gllp}
+\end{equation}
+The first term contains the \emph{single-photon} gain $Q_1$. Using $Q_\mu$ there, or a constant error rate, overestimates the rate. For a sifted block of $n_X$ bits we use the bound of~\cite{lim2014},
+\begin{multline}
+\ell=\Bigl\lfloor s_{X,0}+s_{X,1}\bigl[1-H_2(\phi_X)\bigr]-\lambda_{\mathrm{EC}}\\
+-6\log_2\tfrac{21}{\varepsilon_{\mathrm{sec}}}-\log_2\tfrac{2}{\varepsilon_{\mathrm{cor}}}\Bigr\rfloor,
+\end{multline}
+with $\varepsilon_{\mathrm{sec}}=10^{-9}$ and $\varepsilon_{\mathrm{cor}}=10^{-15}$. Intensities, their probabilities and the basis bias are optimised at each distance.
+
+\subsection{Key combination}
+Let $T$ be the transcript (mode, class, nonces, public values, QKD key identifier) and $\langle x\rangle$ a length-prefixed encoding. The session key is~\cite{rfc5869,sp80056c,sp800227}
+\begin{equation}
+K=\mathrm{HKDF}\bigl(H(T),\langle k_{Q}\rangle\langle k_{M}\rangle\langle k_{X}\rangle,\mathrm{label}\bigr),
+\end{equation}
+where $H$ is SHA-384, also used in HKDF. If HKDF behaves as a dual pseudorandom function, $K$ stays secret while one of $k_Q$, $k_M$, $k_X$ is secret~\cite{giacon2018,bindel2019}. We rely on those results and give no new proof; an information-theoretic claim for the whole system is not possible because HKDF and AES are computational.
+
+\subsection{Reservation policy}
+The store holds $k(t)\le C$ keys. $E$ and $H$ sessions take a key whenever $k(t)>0$. An $R$ session takes one only if $k(t)>\theta(t)$, with
+\begin{equation}
+\theta(t)=\min\bigl(0.9\,C,\;\hat\lambda_{EH}(t)\,T_{\mathrm{cover}}\bigr),
+\end{equation}
+where $\hat\lambda_{EH}$ is a running estimate of the sensitive-session rate and $T_{\mathrm{cover}}$ the outage length to survive. The baselines are \emph{take if available} ($\theta=0$), \emph{fixed reserve} ($\theta=0.5\,C$ or $0.9\,C$) and \emph{sensitive only} ($\theta=\infty$).
+
+\section{Experimental Setup}
+\textbf{Platform.} Apple M4 (10 cores, 16\,GB), macOS, \val{pqc.lib}, Python 3.12, scikit-learn 1.10, XGBoost 3.5, Solidity 0.8.28 on a local Ethereum virtual machine. All settings are in one configuration file. Background load was present, so we report medians.
+
+\textbf{QKD parameters.} $\alpha=0.20$\,dB/km, detector efficiency 10\%, receiver loss 3\,dB, dark counts $10^{-6}$ per gate and detector, two detectors, $e_d=1.5\%$, $f=1.16$, 1\,GHz pulses, $\mu=0.5$, $\nu=0.1$. These are engineering assumptions, not values from an installed link.
+
+\textbf{Cryptographic timing.} Primitives are timed in five separate processes of ten batches each, with a scheduling class that requests performance cores. We report the median of the process medians. An earlier version without this control gave results that differed by a factor of two between runs although each run looked precise, so we also check that the primitives of a classical handshake add up to the separately measured protocol time (ratio \val{pqc.consistency}). Artefact sizes produced by the library were compared with FIPS~203--205.
+
+\textbf{Policy simulation.} Seven days in 20\,s steps, 30 repetitions, 256-bit keys, store of 100{,}000 keys, link failures every 72\,h on average and repairs in 2\,h, $T_{\mathrm{cover}}=4$\,h, 2\% emergency and 18\% long-retention sessions, $\pm60\%$ daily variation. No hospital data were available, so the demand is assumed.
+
+\textbf{Traffic data.} CICIDS2017 has \val{data.do.rows} flows, of which \val{data.do.duplicate_rows_float64_incl_label} are exact duplicates. The corrected version~\cite{liu2022} has \val{data.di.rows} flows; the rebuilt CICIoMT2024~\cite{iotprism} has \val{data.dm.rows} records with \val{data.dm.features} features from medical-device protocols and attacks. Archive checksums are recorded. Models are logistic regression, random forest~\cite{breiman2001}, extra trees, XGBoost~\cite{xgboost2016}, a multilayer perceptron (MLP) and isolation forest~\cite{iforest2008}. Classes are capped (40{,}000 benign and 4{,}000 per attack for training), and test metrics are re-weighted to the full test partition.
+
+\textbf{Evasion.} The attacker controls only its own packets: it may pad them, slow the flow, or add packets. Dependent statistics are recomputed, and the null action reproduces every record. Up to 40 score queries per flow are allowed. These models are trained on smaller samples (30{,}000 benign and 2{,}500 per attack). The four budgets range from 16\,B padding, 1.1$\times$ slow-down and one extra packet (small) to 1024\,B, 10$\times$ and 50 packets (very large).
+
+\section{Results and Evaluation}
+\subsection{QKD supply (simulated)}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{qkd_rate}
+\caption{Simulated secret key rate against fibre length for the stated parameters. The curves describe this configuration, not a general limit of QKD.}
 \label{fig:qkd}
 \end{figure}
 
-\subsection{PQC Algorithm Benchmarking}
-
-Table~\ref{tab:pqc} and Figure~\ref{fig:pqc} summarize the results. ML-KEM-512 is ${\approx}16{,}000{\times}$ faster than RSA-2048 at key generation while providing 128-bit post-quantum security versus RSA-2048's effective 112-bit classical security. SLH-DSA-128s provides a conservative hash-based fallback with the smallest public key (32 bytes) but larger signatures (7,856 bytes) and slower signing.
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/pqc_comparison.png}}
-\caption{Log-scale comparison of KeyGen, Encapsulation/Signing, and Decapsulation/Verification latencies across classical and PQC algorithms. Values from NIST PQC Round 3 reference benchmarks.}
-\label{fig:pqc}
-\end{figure}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/pqc_sizes_comparison.png}}
-\caption{Public key and ciphertext/signature sizes. PQC schemes have larger artifacts but remain practical for healthcare bandwidth.}
-\label{fig:pqc_sizes}
-\end{figure}
-
-\subsection{Blockchain Integrity Simulation}
-
-The Python simulation confirmed: (1)~SHA-256 chained blocks are correctly formed; (2)~a simulated tampering attack immediately fails the integrity check; (3)~all audit events---\texttt{PatientRegistered}, \texttt{ConsentGranted}, \texttt{EHRUpdated}, \texttt{EmergencyAccessUsed}, \texttt{KeyRotated}, \texttt{ConsentRevoked}---are logged immutably; (4)~the consent lifecycle (grant $\rightarrow$ access $\rightarrow$ expiry/revocation) operates correctly; (5)~emergency break-glass access is granted and logged for post-event review.
-
-\subsection{AI Defense Outcomes}
-
-Table~\ref{tab:ai_results} summarizes expanded model performance with additional metrics.
-
-\begin{table}[htbp]
-\caption{AI IDS Model Performance on CICIDS2017 Test Set (Expanded)}
-\label{tab:ai_results}
-\begin{center}
-\begin{tabular}{lrr}
+\begin{table}[t]
+\caption{Simulated BB84 key rates in bit/s (k: $10^3$, M: $10^6$)}
+\label{tab:qkd}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
-\textbf{Metric} & \textbf{Random Forest} & \textbf{MLP} \\
+$L$ & QBER & Asympt. & \multicolumn{3}{c}{Finite key, $n_X=$} & Block & Keys/s \\
+\cmidrule(lr){4-6}
+(km) & (\%) & & $10^5$ & $10^7$ & $10^9$ & (s) & \\
 \midrule
-Accuracy       & 99.89\% & 99.44\% \\
-Precision      & 99.91\% & 99.50\% \\
-Recall         & 99.85\% & 99.30\% \\
-F1-Score       & 99.88\% & 99.40\% \\
-Macro-F1       & 99.87\% & 99.38\% \\
-ROC-AUC        & 0.9999  & 0.9997 \\
-PR-AUC         & 0.9998  & 0.9995 \\
-FPR            & 0.0009  & 0.0050 \\
-FNR            & 0.0015  & 0.0070 \\
+\tablebody{qkd}
 \bottomrule
 \end{tabular}
-\end{center}
+\par\vspace{2pt}\parbox{\linewidth}{\scriptsize Block time and 256-bit keys per second are for $n_X=10^7$. The asymptotic column uses unbiased bases ($q=\tfrac12$); the finite-key columns optimise the basis bias and can therefore be higher.}
 \end{table}
 
-The training and validation curves (Fig.~\ref{fig:ai_learning}) did not show substantial divergence under the evaluated 3-fold cross-validation configuration (training accuracy: $0.9992 \pm 0.0003$; CV accuracy: $0.9989 \pm 0.0004$ for RF).
-
-Per-class analysis (Fig.~\ref{fig:ai_conf_matrix}) reveals near-perfect classification on high-frequency attacks (DDoS: 100\%, PortScan: 99.8\%) but reduced accuracy on ultra-rare classes: Heartbleed ($n=11$), Infiltration ($n=36$), SQL Injection ($n=21$). These reflect inherent CICIDS2017 dataset sparsity~\cite{cicids2017}---an acknowledged limitation of the benchmark.
-
-\subsubsection{Explainability (SHAP)}
-
-Hospital SOC/security staff require actionable explanations for alert triage. SHAP (SHapley Additive exPlanations) analysis identifies the top features driving detection decisions (Fig.~\ref{fig:shap}). An example alert:
-
-\noindent\texttt{ALERT \#10452 | Attack: Port Scan | Confidence: 98.7\%}\\
-\texttt{Top features: Destination Port, Flow Duration, Packet Rate, Fwd Pkt Len}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/cicids_shap_importance.png}}
-\caption{SHAP feature importance: top 15 features driving Random Forest attack detection on CICIDS2017.}
-\label{fig:shap}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{qkd_sensitivity}
+\caption{Sensitivity of the simulated key rate. Each panel varies one parameter.}
+\label{fig:qkdsens}
 \end{figure}
 
-\subsubsection{Adversarial Robustness}
+For the parameters of~\cite{gys2004}, our code gives a maximum distance of \val{qkd.val.ours}\,km against \val{qkd.val.pub}\,km published in~\cite{ma2005}, and \val{qkd.val2.ours} against \val{qkd.val2.pub}\,km with two decoys. Fig.~\ref{fig:qkd} and Table~\ref{tab:qkd} show the main results. With decoy states the key rate vanishes at \val{qkd.cut.vacuum_weak_asymptotic}\,km for our parameters. Without decoys it vanishes at \val{qkd.cut.no_decoy_optimal_mu}\,km even with optimal intensity, and at $\mu=0.5$ no key is provably secure at any distance. A constant 3\% error rate, a common simplification, gives a smooth curve with no cut-off and overestimates the rate.
 
-The AI security layer must consider attacks against the model itself: adversarial traffic evasion, feature manipulation, and data poisoning. We evaluated the Random Forest's robustness by applying Gaussian noise perturbations (0--100\% of feature standard deviation) to test samples and measuring F1 degradation (Fig.~\ref{fig:adversarial}). The model maintains $>$95\% F1 up to $\sigma=0.1$, degrading more significantly beyond $\sigma=0.3$.
+The cut-off is a property of the equipment: it moves from \val{qkd.sweep.p_dark_per_gate.1e-05} to \val{qkd.sweep.p_dark_per_gate.1e-08}\,km across the dark-count range and from \val{qkd.sweep.alpha_db_per_km.0.35} to \val{qkd.sweep.alpha_db_per_km.0.16}\,km across the loss range (Fig.~\ref{fig:qkdsens}). Varying the parameters together at random (loss 0.18--0.25\,dB/km, efficiency 10--25\%, dark counts $10^{-7}$--$10^{-5}$, misalignment 0.5--3\%) gives a median of \val{qkd.mc.p50}\,km with a 5--95\% range of \val{qkd.mc.p5}--\val{qkd.mc.p95}\,km. At short distance detectors saturate: a dead time of 10\,$\mu$s cuts the 10\,km rate from \val{qkd.dead.0}\,Mbit/s to \val{qkd.dead.1e-05}\,kbit/s.
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/adversarial_robustness.png}}
-\caption{Adversarial robustness: F1-score degradation under Gaussian noise perturbation of test features.}
-\label{fig:adversarial}
-\end{figure}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/cicids_learning_curve.png}}
-\caption{Learning curves (3-fold CV) for Random Forest and MLP on CICIDS2017, with mean $\pm$ std annotations.}
-\label{fig:ai_learning}
-\end{figure}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/cicids_roc_comparison.png}}
-\caption{Comparative ROC curves on CICIDS2017.}
-\label{fig:ai_roc_comp}
-\end{figure}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/cicids_pr_curve.png}}
-\caption{Precision-Recall curves on CICIDS2017. PR-AUC is more informative than ROC-AUC under class imbalance.}
-\label{fig:ai_pr}
-\end{figure}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/cicids_attack_distribution.png}}
-\caption{CICIDS2017 class distribution (2.83M records, 15 classes).}
-\label{fig:ai_attack_dist}
-\end{figure}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\linewidth]{figures/cicids_confusion_matrix.png}}
-\caption{Multi-class confusion matrix for Random Forest on CICIDS2017.}
-\label{fig:ai_conf_matrix}
-\end{figure}
-
-% ── 5. Threat Model ─────────────────────────────────────────
-\section{Threat Model and Assumptions}
-
-\subsection{Attacker Capabilities}
-
-We explicitly define the assumed attacker capabilities:
-\begin{itemize}
-  \item Network interception (passive and active)
-  \item Endpoint compromise (stolen devices, malware)
-  \item Private-key theft (side-channel attacks)
-  \item Blockchain node compromise (Byzantine faults)
-  \item Insider abuse (authorized users exceeding privileges)
-  \item AI training-data poisoning
-  \item Off-chain storage compromise
-  \item Credential theft (phishing, social engineering)
-\end{itemize}
-
-\subsection{Security Boundary}
-
-The system provides layered/hybrid security:
-\begin{itemize}
-  \item \textbf{QKD} protects the communication/key-establishment layer under protocol and implementation assumptions.
-  \item \textbf{ML-KEM/ML-DSA} protects data encryption and identity authentication.
-  \item \textbf{Blockchain} provides integrity, consent auditability, and provenance.
-  \item \textbf{AI IDS} detects network-level intrusions.
-\end{itemize}
-
-\textit{The system does not automatically secure:} compromised endpoints, stolen credentials, malicious insiders, vulnerable application logic, insecure databases, ransomware, smart-contract vulnerabilities, or compromised medical devices. These require complementary security controls.
-
-% ── 6. Security Analysis ─────────────────────────────────────
-\section{Security Analysis (STRIDE Model)}
-
-Table~\ref{tab:stride} maps STRIDE threats to healthcare-specific attacks with expanded columns: attack scenario, architectural layer, primary control, detection mechanism, and recovery action.
-
-\begin{table*}[htbp]
-\caption{Expanded STRIDE Threat Matrix for Quantum-Secured Health System}
-\label{tab:stride}
-\begin{center}
-\footnotesize
-\begin{tabular}{|p{1.2cm}|p{2.5cm}|p{1.5cm}|p{3.2cm}|p{2.8cm}|p{2.5cm}|}
-\hline
-\textbf{Threat} & \textbf{Attack Scenario} & \textbf{Layer} & \textbf{Primary Control} & \textbf{Detection} & \textbf{Recovery} \\
-\hline
-\textbf{S}poofing & Stolen credential; clinician impersonation & Identity & ML-DSA-44 + MFA + ABHA & Anomaly detection; location analytics & Revoke key; force re-auth \\
-\hline
-\textbf{T}ampering & Silent EHR or prescription alteration & Data & Blockchain SHA-256 chaining; IPFS content-addressing & Integrity check on read & Restore from versioned backup \\
-\hline
-\textbf{R}epudiation & False prescription; clinician denial & Application & ML-DSA signed transactions; immutable event log & Audit trail forensics & Legal/forensic review \\
-\hline
-\textbf{I}nfo.\ Disc. & Quantum intercept-resend on fiber link & Network & QKD BB84 + ML-KEM hybrid & QBER monitoring ($>$11\% threshold) & Rekey session; alert \\
-\hline
-\textbf{D}oS & DDoS / DoS Hulk on Health API gateway & Network & RF IDS (DDoS: 100\% detection) + rate limiting & RF/MLP real-time scoring & Isolate traffic; scale infra \\
-\hline
-\textbf{E}levation & Insider role escalation; stolen doctor account & Identity & RBAC/ABAC + consent expiry; \texttt{onlyAdmin} modifier & Behavioral analytics; SHAP alerts & Revoke session; audit \\
-\hline
+\subsection{Cryptographic primitives (measured)}
+\begin{table}[t]
+\caption{Measured key-establishment primitives}
+\label{tab:pqc}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Median time ($\mu$s)} & \multicolumn{2}{c}{Size (B)} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Algorithm & Cat. & KeyGen & Encaps & Decaps & key & ct. \\
+\midrule
+\tablebody{kem}
+\bottomrule
 \end{tabular}
-\end{center}
+\par\vspace{2pt}\parbox{\linewidth}{\scriptsize Cat.: NIST post-quantum security category; ``none'': broken by a quantum computer. Key: public key; ct.: ciphertext.}
+\end{table}
+
+\begin{table}[t]
+\caption{Measured signature primitives (1\,kB message)}
+\label{tab:sig}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Median time ($\mu$s)} & \multicolumn{2}{c}{Size (B)} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Algorithm & Cat. & KeyGen & Sign & Verify & key & sig. \\
+\midrule
+\tablebody{sig}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{pqc_latency}
+\caption{Measured median latency of key-establishment and signature operations on one core (log scale).}
+\label{fig:pqc}
+\end{figure*}
+
+Tables~\ref{tab:pqc} and~\ref{tab:sig} and Fig.~\ref{fig:pqc} give the results. A full ephemeral exchange (key generation, encapsulation, decapsulation) takes \val{pqc.sess.mlkem768}\,$\mu$s with ML-KEM-768 and \val{pqc.sess.x25519}\,$\mu$s with X25519, so ML-KEM is not a computational burden; its cost is about 2.3\,kB of traffic. ML-KEM-512 key generation is about \val{pqc.kg.ratio} times faster than RSA-2048 key generation, but that ratio says little about sessions, because RSA keys are generated rarely. ML-DSA-65 signs in \val{pqc.ML-DSA-65.sign}\,$\mu$s. SLH-DSA-SHA2-128s needs \val{pqc.slh.sign.ms}\,ms per signature, which rules it out for interactive use here. All sizes match the FIPS documents.
+
+\subsection{Protocol and four architectures}
+\label{sec:res-arch}
+\begin{table*}[t]
+\caption{Four architectures. Type: M measured, A calculated from measured values with stated network assumptions, S simulated. Both end points run in one process; QKD keys are simulated.}
+\label{tab:arch}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+ & Type & Classical & PQC only & QKD only & Hybrid & Hybrid, fallback \\
+\midrule
+\tablebody{arch}
+\midrule
+Recorded traffic is safe if & -- & never & ML-KEM holds & QKD holds & either holds & ML-KEM holds \\
+If the quantum link is down & -- & no effect & no effect & \textbf{stops}, store empty & uses fallback & -- \\
+\bottomrule
+\end{tabular}
 \end{table*}
 
-% ── 7. Implementation Stack ──────────────────────────────────
-\section{Implementation Stack}
+The implementation passed all nine self-tests: both sides derive the same key in every mode, replacing the hybrid mode by fallback or changing the class in transit is rejected, changing any component changes the key, and a QKD key identifier cannot be reused. Table~\ref{tab:arch} compares the architectures. The hybrid takes \val{proto.hybrid.us}\,$\mu$s of processor time and \val{proto.hybrid.b}\,B, against \val{proto.pqc.us}\,$\mu$s and \val{proto.pqc.b}\,B for PQC only. Most of this is the two ML-DSA signatures. Fallback costs \val{proto.fallback.us}\,$\mu$s, so losing the quantum link does not slow the exchange. Fetching a 200\,kB record is dominated by the network: encryption takes \val{aes.200000}\,$\mu$s.
 
-All code is open-source and reproducible via \texttt{pip install -r requirements.txt}. The complete stack includes:
-\begin{itemize}
-  \item \textbf{QKD:} Python 3, NumPy, Matplotlib (GLLP simulation with explicit parameter table).
-  \item \textbf{PQC:} Expanded benchmark with 6 sub-metrics across 6 algorithms (ML-KEM-512/768, ML-DSA-44, SLH-DSA-128s, RSA-2048, ECC-256).
-  \item \textbf{Blockchain:} Solidity~0.8.19 (ABHA, ABAC, consent, break-glass, key rotation); Python SHA-256 demo.
-  \item \textbf{AI/IDS:} scikit-learn 1.3, SHAP (explainability), adversarial robustness evaluation.
-  \item \textbf{Dataset:} CICIDS2017 (UNB; Parquet via Hugging Face) --- 2.83M rows, 78 features, 15 classes.
-  \item \textbf{Web Demo:} Flask 3.0 + HTML5/CSS3/JS (live RF inference).
-\end{itemize}
+\begin{table}[t]
+\caption{TLS 1.3 handshake: processor time and bytes measured in memory; time at 50\,km calculated}
+\label{tab:tls}
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & CPU & \multicolumn{2}{c}{Bytes sent} & \multicolumn{2}{c}{Total (ms) at} \\
+Key exchange & Certificate & ($\mu$s) & client & server & 100\,Mb/s & 2\,Mb/s \\
+\midrule
+\tablebody{tls}
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\parbox{\linewidth}{\scriptsize One self-signed certificate; a real chain sends more. The model adds TCP and TLS round trips, fibre delay, slow start (ten segments; SLH-DSA needs one extra round trip) and serialisation.}
+\end{table}
 
-% ── 8. Discussion ────────────────────────────────────────────
+Table~\ref{tab:tls} shows the same effect for TLS. Post-quantum signatures are nearly free on a fast link, but on a 2\,Mbit/s rural link ML-DSA-65 raises the calculated handshake time by a factor of about \val{tls.slow.ratio}, because of its size.
+
+\subsection{Who gets the QKD keys (simulated)}
+\label{sec:res-policy}
+\begin{table}[t]
+\caption{Share of sessions with a QKD key (\%) on a 100\,km link}
+\label{tab:policy}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Sessions with a QKD key} & Supply \\
+\cmidrule(lr){3-5}
+Load & Policy & Sensitive & Routine & Sens., link down & used \\
+\midrule
+\tablebody{policy}
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\parbox{\linewidth}{\scriptsize Load: key demand divided by key supply. $\pm$: 95\% interval over 30 repetitions.}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{adaptive_policy}
+\caption{Simulated QKD-key coverage at 100\,km. Three curves almost coincide in (a): fixed, adaptive and sensitive-only. In (b) fixed and adaptive almost coincide, and sensitive-only is zero.}
+\label{fig:policy}
+\end{figure}
+
+Table~\ref{tab:policy} and Fig.~\ref{fig:policy} answer RQ1. At twice the supply, giving keys to whoever asks covers \val{res.greedy.2.cov_HE}\% of sensitive sessions and the adaptive reserve \val{res.adaptive.2.cov_HE}\%, a paired gain of \val{res.gain2}$\pm$\val{res.gain2.ci} points. Even at a load of 0.3 the reserve matters during link failures: \val{res.adaptive.0.3.cov_HE_outage}\% against \val{res.greedy.0.3.cov_HE_outage}\%.
+
+The size of this gain is mostly arithmetic. Ignoring outages and daily peaks, coverage is $1/\rho$ without a reserve and $\min\{1,1/(s\rho)\}$ with one, where $\rho$ is the load and $s=0.2$ the share of sensitive sessions: \val{fluid.greedy.2}\% and \val{fluid.res.2}\% at $\rho=2$. The simulation adds the losses from outages and peaks, which grow with the load: at $\rho=5$ the reserve reaches \val{res.adaptive.5.cov_HE}\% instead of \val{fluid.res.5}\%.
+
+Three findings limit the claim. First, adapting the reserve does not protect sensitive sessions better. The fixed 50\% reserve reaches \val{res.static.2.cov_HE}\% at twice the supply. It is weaker while the link is down (\val{res.static.2.cov_HE_outage}\% against \val{res.adaptive.2.cov_HE_outage}\%), but a fixed 90\% reserve gives the same values as the adaptive rule. The adaptive threshold sits at its upper limit there, so we repeated the comparison with stores of 25{,}000 to 1.6~million keys. Coverage of sensitive sessions never differs by more than \val{ad.maxHE} points. With the largest store, adapting frees keys for routine sessions (up to \val{ad.maxR} points more), at the price of up to \val{ad.maxOut} points less sensitive coverage during outages. Second, the sensitive-only policy covers sensitive sessions as well but uses only \val{res.exclusive.2.used_of_supply}\% of the supply. Third, scarcity is a corner case. Up to 75\,km and 20 sessions/s the load never exceeds \val{res.metro.maxload}, and any policy works. The policy matters near the cut-off distance, on shared links and after outages. With a store of only 25{,}000 keys and a load of \val{res.small.load}, the adaptive rule leaves routine sessions with \val{res.small.R}\% coverage. They remain protected by ML-KEM and X25519.
+
+\subsection{Consent contract (measured)}
+\label{sec:res-chain}
+\begin{table}[t]
+\caption{Gas use of the consent contracts}
+\label{tab:gas}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Operation & V1 (strings) & V2 (commitments) & V2/V1 \\
+\midrule
+\tablebody{gas}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first prototype failed \val{gas.v1.fail} of \val{gas.v1.n} tests: it stored department, purpose and scope without checking them, let a revoked clinician read the record hash, exposed that hash to everyone, and published emergency reasons as text. The revised contract passes all \val{gas.v2.n} tests and uses less gas (Table~\ref{tab:gas}), because it stores fixed-size commitments.
+
+An unsalted hash of an ABHA number is not anonymous. There are at most $10^{14}$ fourteen-digit numbers; one core computes \val{abha.rate} million SHA-256 hashes per second, so it can try all of them in about \val{abha.days} days, and a graphics processor at an assumed $2\times10^{10}$ hashes per second in \val{abha.gpu} hours. The revised contract therefore uses commitments with a 256-bit random salt.
+
+The ledger is not post-quantum. Its transactions are signed with ECDSA on secp256k1, whatever is stored in them. An ML-DSA-65 signature in call data costs \val{gas.sig.mldsa65} gas (\val{gas.sig.ecdsa} for ECDSA) before any verification, so we verify it off the ledger and anchor its hash.
+
+\subsection{Intrusion detection (measured)}
+\label{sec:res-ids}
+\begin{table*}[t]
+\caption{Detection of known attack families with time-ordered splits. Mean over five seeds; $\pm$: 95\% interval. FPR: false-positive rate; FNR: false-negative rate.}
+\label{tab:ids}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & & & & & FPR & FNR & FPR at 0.1\% & Multi-class \\
+Model & F1 & Precision & Recall & MCC & PR-AUC & (\%) & (\%) & target (\%) & macro-F1 \\
+\midrule
+\tablebody{ids}
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize $^{a}$Trained on benign traffic only, threshold at the 99th percentile of benign training scores.}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Effect of the evaluation protocol}
+\label{tab:protocol}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & Dup. & \multicolumn{2}{c}{F1} & FPR & Macro- \\
+\cmidrule(lr){4-5}
+Data & Split & (\%) & XGBoost & Random forest & (\%) & F1 \\
+\midrule
+\tablebody{protocol}
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\parbox{0.9\linewidth}{\scriptsize Dup.: attack test rows with an exact copy in training. FPR: rate obtained by XGBoost when its threshold is set for 0.1\% on held-out training data. Macro-F1: multi-class, XGBoost.}
+\end{table*}
+
+\textbf{Known attacks.} All supervised models reach F1 above 0.99 (Table~\ref{tab:ids}). Removing duplicates and ordering by time changes F1 little (Table~\ref{tab:protocol}); on these benchmarks, binary detection of known families is easy. The time-ordered split reveals other weaknesses. A threshold set for 0.1\% false positives gives \val{ids.impr_time.XGBoost.lowfpr_fpr}\% and \val{ids.iomt_time.XGBoost.lowfpr_fpr}\% on later traffic. On CICIoMT2024 the multi-class macro-F1 drops from \val{ids.iomt_random.XGBoost.mc} to \val{ids.iomt_time.XGBoost.mc}: TCP flooding from one or many sources is confused (F1 \val{cls.dostcp.f1} and \val{cls.ddostcp.f1}), and ARP spoofing reaches only \val{cls.arp.f1} on \val{cls.arp.n} test records (Fig.~\ref{fig:conf}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{ids_confusion}
+\caption{Row-normalised confusion matrix of XGBoost on CICIoMT2024, time-ordered split, first seed. Values below 0.02 are omitted.}
+\label{fig:conf}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Alert quality of XGBoost at assumed attack prevalence (calculated)}
+\label{tab:alerts}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & Recall & FPR & \multicolumn{3}{c}{Precision (\%) at prevalence} & False alerts \\
+\cmidrule(lr){5-7}
+Data & Threshold & (\%) & (\%) & $10^{-2}$ & $10^{-3}$ & $10^{-4}$ & per $10^6$ flows \\
+\midrule
+\tablebody{alerts}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Consequences.} Benchmarks contain far more attacks than hospital traffic. If one flow in ten thousand is malicious, only \val{op.impr_time.default.0.0001}\% (CICIDS2017) or \val{op.iomt_time.default.0.0001}\% (CICIoMT2024) of alerts are real (Table~\ref{tab:alerts}). Missed attacks may delay care or expose records, while false alarms consume staff time and may lead to blocking a medical device. The detector should therefore advise and not block automatically.
+
+\begin{table}[t]
+\caption{Recall (\%) on attack families absent from training}
+\label{tab:unseen}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Test & \multicolumn{2}{c}{Threshold 0.5} & \multicolumn{4}{c}{Threshold at 1\% FPR} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Held-out family & flows & XGB & RF & XGB & RF & MLP & IF \\
+\midrule
+\tablebody{unseen}
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\parbox{\linewidth}{\scriptsize XGB: XGBoost; RF: random forest; IF: isolation forest. The 1\% is set on validation data.}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{ids_unseen}
+\caption{Recall of XGBoost on each attack family when the family is in the training data and when it is withheld.}
+\label{fig:unseen}
+\end{figure}
+
+\textbf{Unseen attacks.} Withholding one family from training shows the main limitation (Table~\ref{tab:unseen}, Fig.~\ref{fig:unseen}). At the default threshold XGBoost finds \val{uns.ui.BruteForce.XGBoost.half}\% of brute-force, \val{uns.ui.PortScan.XGBoost.half}\% of port-scan and \val{uns.um.MQTT.XGBoost.half}\% of MQTT attack flows. A lower threshold recovers some families, and isolation forest detects \val{uns.um.MQTT.IsolationForest.one}\% of MQTT attacks without having seen any attack. DoS and DDoS remain detectable when withheld from CICIoMT2024 because each resembles the other. Accuracy on known families therefore says little about new ones.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{ids_adversarial}
+\caption{(a) Attack recall under constrained adaptive evasion (mean, bars: SD over five seeds). (b) Benign flows flagged after the same harmless modifications at the largest budget.}
+\label{fig:adv}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Adversarial training with and without benign controls (\%, except F1)}
+\label{tab:control}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & Clean & \multicolumn{2}{c}{Evasion rate} & \multicolumn{2}{c}{Modified benign flagged} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Model & Augmentation & F1 & large & very large & large & very large \\
+\midrule
+\tablebody{control}
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\scriptsize The control draws its own test sample, so evasion without augmentation differs slightly from Fig.~\ref{fig:adv}a.}
+\end{table*}
+
+\textbf{Evasion.} With the largest budget, \val{adv.XGBoost.very large}\% of detected attack flows evade XGBoost, \val{adv.RandomForest.very large}\% the random forest and \val{adv.MLP.very large}\% the MLP (Fig.~\ref{fig:adv}a). Quiet attacks benefit most: at the large budget \val{adv.fam2.ev}\% of detected \val{adv.fam2} flows evade the random forest. White-box gradient attacks on the MLP reduce recall to \val{pgd.0.2}\% at a perturbation of 0.2 standard deviations, although such perturbations need not correspond to real packets. Unconstrained Gaussian noise is a poor test: 1\% noise lowers XGBoost's F1 to \val{noise.XGBoost.0.01} by creating impossible records.
+
+\textbf{A misleading defence.} Adding modified attack flows to the training data reduces evasion to nearly zero (Table~\ref{tab:control}). We suspected that the models had learned to recognise the modification itself, and applied the same harmless changes to benign flows. These models then flag \val{ctl.ao.lo}--\val{ctl.ao.hi}\% of them (Fig.~\ref{fig:adv}b). Augmenting both classes removes the artefact: evasion stays at or below \val{ctl.ab.evhi}\% and modified benign flows are flagged at \val{ctl.ab.fplo}--\val{ctl.ab.fphi}\%. This was tested only with the kind of modification used in training.
+
+\textbf{Poisoning and features.} Relabelling 20\% of the training attacks as benign lowers random-forest recall from \val{poi.ui.RandomForest.0}\% to \val{poi.ui.RandomForest.0.2}\%; relabelling 40\% lowers it to \val{poi.ui.RandomForest.0.4}\%. SHAP values~\cite{lundberg2020} rank features (Fig.~\ref{fig:shap}), but the ten most important ones agree only partly between seeds (Jaccard index \val{shap.si.jac} and \val{shap.sm.jac}), and removing all ten changes F1 from \val{shap.si.full} to \val{shap.si.drop}. The features are redundant. SHAP explains what this model used and does not identify the cause of an attack.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{ids_shap}
+\caption{Mean absolute SHAP values of XGBoost, computed on time-ordered test data. Bars show the standard deviation over five seeds.}
+\label{fig:shap}
+\end{figure*}
+
+\section{Comparative Analysis}
+\textbf{Classical} is the cheapest and leaves recorded traffic exposed. \textbf{PQC only} removes that exposure under the lattice assumption, needs no new hardware and works at any distance. For most ABDM participants it is the reasonable choice, in agreement with~\cite{bsiqkd2024}. \textbf{QKD only} has the lowest processor cost, but it stops when the store is empty (with our failure assumptions the link is up \val{arch.avail}\% of the time), needs fibre between each pair of sites or trusted relays, and still needs an initial authentication key. \textbf{Hybrid} adds \val{proto.extra.us}\,$\mu$s and \val{proto.extra.b}\,B to PQC only and protects against a break of ML-KEM, but only for sessions that received a QKD key, and it carries the full cost of the QKD equipment, which we did not estimate.
+
+Our measurements support the hybrid for few, fixed, high-value links such as a hospital group's data centres. They do not support QKD for clinics, mobile users or individual devices.
+
 \section{Discussion}
+\textbf{ABDM integration.} The session protocol would replace the elliptic-curve step in the exchange between provider and user gateways. Consent artefacts, the consent manager and FHIR bundles need not change, but gateways would need PQC key registration and algorithm negotiation, which are for the National Health Authority to define. We have not tested against the ABDM sandbox.
 
-The empirical results confirm the technical feasibility of all four layers. QKD covers intra-city hospital networks under the simulated parameters; relay nodes or satellite links extend coverage nationally. ML-KEM-512 is $16{,}000\times$ faster than RSA-2048 at equivalent or higher security, making it suitable for IoMT edge devices.
+\textbf{Data protection.} The DPDP Act (Act 22 of 2023) requires reasonable security safeguards and erasure when consent is withdrawn~\cite{dpdp2023}; the 2025 Rules phase in obligations over eighteen months~\cite{dpdprules2025}. An append-only ledger conflicts with erasure if it holds personal data. Destroying the salt of a commitment makes it unlinkable in practice, but whether this counts as erasure is a legal question. We describe technical alignment and do not claim compliance.
 
-The hybrid QKD+ML-KEM approach provides defense-in-depth: if QKD is unavailable, ML-KEM maintains post-quantum security; if lattice assumptions weaken, QKD provides information-theoretic backup. SLH-DSA offers a conservative hash-based fallback for digital signatures.
+\textbf{Suitability for hospitals.} Neither dataset was recorded in a hospital. CICIoMT2024 comes from a laboratory with medical devices, and both reflect known tools. A deployment would need local benign traffic, a trial without blocking, and retraining as traffic changes.
 
-The CICIDS2017 evaluation reveals a meaningful trade-off: RF provides superior precision on known attack signatures, while MLP is better positioned for online learning. SHAP explainability enables actionable alert triage for hospital SOC staff. Adversarial robustness testing quantifies model resilience under feature perturbation.
+\section{Limitations}
+(1)~No QKD hardware was used; the supply is an analytical model that assumes characterised devices. (2)~Session demand, class shares and failure rates are assumptions; the policy result should be re-checked with real arrival data. (3)~Processor times come from one laptop-class machine with some background load; memory-limited medical devices were not tested. (4)~Protocol security rests on published combiner results; we made no formal proof or symbolic verification, and the code is not hardened against side channels. (5)~Network times are calculated. (6)~Gas was measured on a local virtual machine; consensus latency and permissioned platforms were not evaluated. (7)~Evasion was emulated on flow features, not replayed as packets. (8)~Rare classes have few test flows (Heartbleed: \val{cls.heartbleed.n}), so their metrics are unreliable. (9)~CICIoMT2024 keeps \val{ids.iomt_time.dup}\% repeated benign test records. (10)~The literature search was not systematic.
 
-\subsection{ABDM Regulatory Compliance}
-
-Deployment in India must comply with the \textbf{DPDP Act, 2023}~\cite{dpdp2023} and integrate with the ABDM/ABHA framework~\cite{abdm_docs}. The ABAC consent model aligns with DPDP's data-fiduciary obligations: patients retain sovereign control over EHR access delegation, consent has explicit purpose and duration, and the immutable audit trail satisfies accountability requirements. ABHA serves as the digital health identity; Aadhaar is an optional identity-proofing mechanism, not a mandatory core component.
-
-\subsection{Limitations}
-
-Key limitations: (1)~The QKD model omits decoy-state corrections and finite-key effects; practical WCP systems yield lower SKR. (2)~CICIDS2017 reflects 2017-era traffic; FHIR API injection and LLM-assisted attacks are absent; cross-dataset validation on TON\_IoT or CIC-IoT-2023 is required. (3)~PQC benchmarks are approximations from published results, not live measurements on a fixed platform. (4)~Fiber QKD infrastructure requires capital investment that may delay adoption in rural settings. (5)~End-to-end system latency was not measured in an integrated deployment.
-
-% ── 9. Future Work ───────────────────────────────────────────
 \section{Future Work}
+The most useful next steps are to replay modified packets through a real flow exporter; to collect consented, de-identified traffic and session statistics from a partner hospital; to verify the protocol symbolically; to run it on an ETSI-compatible QKD key-management system; to test the gateway in the ABDM sandbox; and to measure ML-KEM and ML-DSA on medical-device processors.
 
-Six directions merit investigation: (1)~\textit{Satellite QKD} via ISRO to bypass fiber range limits; (2)~\textit{Federated IDS} across hospital nodes without sharing raw traffic; (3)~\textit{Cross-dataset validation} on TON\_IoT and CIC-IoT-2023 for healthcare-specific IDS evaluation; (4)~\textit{Adversarial ML hardening} with gradient-based attacks (FGSM, PGD) against the MLP; (5)~\textit{End-to-end latency measurement} of the integrated architecture; (6)~\textit{ABDM Sandbox Pilot} on the National Health Authority API with partner hospitals.
-
-% ── 10. Conclusion ───────────────────────────────────────────
 \section{Conclusion}
+A health-record exchange can add QKD to post-quantum key establishment without risking availability, and losing the quantum link then costs no measurable delay. When keys are scarce, reserving them for sensitive sessions raises their coverage from \val{res.greedy.2.cov_HE}\% to \val{res.adaptive.2.cov_HE}\% in our simulation, and a large fixed reserve protects them as well as an adaptive one. On metropolitan links there is no scarcity, and for most participants PQC alone is adequate. The intrusion-detection results are a caution: near-perfect scores on known attacks coexist with near-zero recall on some unseen families, and a robust-looking defence can be an artefact of its own test. These findings come from simulation and laboratory measurement and need confirmation in a hospital setting.
 
-This paper presented and empirically validated a hybrid quantum-secured, ABDM-compatible, consent-aware digital health identity architecture for India. By unifying QKD (BB84/GLLP), NIST PQC (ML-KEM, ML-DSA, SLH-DSA), ABHA-based identity with ABAC consent management, Ethereum Blockchain audit, and a comparative RF/MLP IDS with SHAP explainability and adversarial robustness testing, the system provides \textit{layered hybrid security}---with QKD protecting the communication layer, PQC securing data and identity, blockchain ensuring integrity, and AI monitoring network threats. Expanded STRIDE analysis confirms resilience across all six threat categories. A complete open-source simulation suite and live full-stack web demonstration accompany this work.
+\section*{Reproducibility}
+Code, configuration, raw results and scripts that check every number in this paper against the result files are in the project repository. Datasets are downloaded from their publishers and verified by checksum.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-
 \end{document}

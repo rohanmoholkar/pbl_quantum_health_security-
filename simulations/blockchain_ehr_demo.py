@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. It is an in-memory hash chain without signatures.
+# Contract tests are in research/chain/.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 """
 blockchain_ehr_demo.py — ABDM-Compatible Blockchain EHR Simulation
 ===================================================================

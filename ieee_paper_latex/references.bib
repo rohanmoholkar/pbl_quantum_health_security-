@@ -1,140 +1,85 @@
-@article{gllp2004,
-  title={Security of quantum key distribution with imperfect devices},
-  author={Gottesman, Daniel and Lo, Hoi-Kwong and L{\"u}tkenhaus, Norbert and Preskill, John},
-  journal={Quantum Information and Computation},
-  volume={4},
-  number={5},
-  pages={325--360},
-  year={2004}
-}
+% Every entry with a DOI is checked against Crossref/DataCite by research/verify_references.py
+% (title match). Entries without a DOI carry an official URL that the same script resolves.
 
-@article{crystals2018,
-  title={CRYSTALS-Kyber: a CCA-secure module-lattice-based KEM},
-  author={Bos, Joppe and Ducas, L{\'e}o and Kiltz, Eike and Lepoint, Tancr{\`e}de and Lyubashevsky, Vadim and Schanck, John M and Schwabe, Peter and Seiler, Gregor and Stehl{\'e}, Damien},
-  journal={IEEE European Symposium on Security and Privacy (EuroS\&P)},
-  pages={353--367},
-  year={2018}
-}
+% ---------------------------------------------------------------- quantum threat, standards
+@article{shor1997, author={Shor, Peter W.}, title={Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer}, journal={SIAM Journal on Computing}, volume={26}, number={5}, pages={1484--1509}, year={1997}, doi={10.1137/S0097539795293172}}
+@article{gidney2021, author={Gidney, Craig and Eker{\aa}, Martin}, title={How to factor 2048 bit {RSA} integers in 8 hours using 20 million noisy qubits}, journal={Quantum}, volume={5}, pages={433}, year={2021}, doi={10.22331/q-2021-04-15-433}}
+@techreport{fips203, author={{National Institute of Standards and Technology}}, title={Module-Lattice-Based Key-Encapsulation Mechanism Standard}, institution={NIST}, type={FIPS}, number={203}, year={2024}, doi={10.6028/NIST.FIPS.203}}
+@techreport{fips204, author={{National Institute of Standards and Technology}}, title={Module-Lattice-Based Digital Signature Standard}, institution={NIST}, type={FIPS}, number={204}, year={2024}, doi={10.6028/NIST.FIPS.204}}
+@techreport{fips205, author={{National Institute of Standards and Technology}}, title={Stateless Hash-Based Digital Signature Standard}, institution={NIST}, type={FIPS}, number={205}, year={2024}, doi={10.6028/NIST.FIPS.205}}
+@techreport{sp80057, author={Barker, Elaine}, title={Recommendation for Key Management: Part 1 -- General}, institution={NIST}, type={Special Publication}, number={800-57 Part 1 Rev. 5}, year={2020}, doi={10.6028/NIST.SP.800-57pt1r5}}
+@techreport{sp80056c, author={Barker, Elaine and Chen, Lily and Davis, Richard}, title={Recommendation for Key-Derivation Methods in Key-Establishment Schemes}, institution={NIST}, type={Special Publication}, number={800-56C Rev. 2}, year={2020}, doi={10.6028/NIST.SP.800-56Cr2}}
+@techreport{sp800227, author={Alagic, Gorjan and Barker, Elaine and Chen, Lily and Moody, Dustin and Robinson, Angela and Silberg, Hamilton and Waller, Noah}, title={Recommendations for Key-Encapsulation Mechanisms}, institution={NIST}, type={Special Publication}, number={800-227}, year={2025}, doi={10.6028/NIST.SP.800-227}}
+@misc{rfc5869, author={Krawczyk, Hugo and Eronen, Pasi}, title={{HMAC}-based Extract-and-Expand Key Derivation Function ({HKDF})}, howpublished={RFC 5869, IETF}, year={2010}, doi={10.17487/RFC5869}}
+@misc{rfc8784, author={Fluhrer, Scott and Kampanakis, Panos and McGrew, David and Smyslov, Valery}, title={Mixing Preshared Keys in the Internet Key Exchange Protocol Version 2 ({IKEv2}) for Post-quantum Security}, howpublished={RFC 8784, IETF}, year={2020}, doi={10.17487/RFC8784}}
+@misc{rfc9370, author={Tjhai, CJ and Tomlinson, M. and Bartlett, G. and Fluhrer, S. and Van Geest, D. and Garcia-Morchon, O. and Smyslov, V.}, title={Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 ({IKEv2})}, howpublished={RFC 9370, IETF}, year={2023}, doi={10.17487/RFC9370}}
+@misc{rfc10024, author={Kwiatkowski, K. and Kampanakis, P. and Westerbaan, B. E. and Stebila, D.}, title={Post-Quantum Traditional ({PQ/T}) Hybrid Key Agreement Mechanisms for {TLS} 1.3}, howpublished={RFC 10024, IETF}, year={2026}, doi={10.17487/RFC10024}}
+@misc{etsi014, author={{ETSI ISG QKD}}, title={Quantum Key Distribution ({QKD}); Protocol and data format of {REST}-based key delivery {API}}, howpublished={ETSI GS QKD 014 V1.1.1}, year={2019}, url={https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_qkd014v010101p.pdf}}
 
-@article{fernandez2020towards,
-  title={Towards post-quantum blockchain: A review on secure networks and cryptography},
-  author={Fern{\'a}ndez-Caram{\'e}s, Tiago M and Fraga-Lamas, Paula},
-  journal={IEEE Access},
-  volume={8},
-  pages={21092--21110},
-  year={2020},
-  publisher={IEEE}
-}
+% ---------------------------------------------------------------- QKD
+@article{bb84, author={Bennett, Charles H. and Brassard, Gilles}, title={Quantum cryptography: Public key distribution and coin tossing}, journal={Theoretical Computer Science}, volume={560}, pages={7--11}, year={2014}, note={Reprint of the 1984 conference paper}, doi={10.1016/j.tcs.2014.05.025}}
+@article{gllp2004, author={Gottesman, Daniel and Lo, Hoi-Kwong and L{\"u}tkenhaus, Norbert and Preskill, John}, title={Security of quantum key distribution with imperfect devices}, journal={Quantum Information and Computation}, volume={4}, number={5}, pages={325--360}, year={2004}, doi={10.26421/QIC4.5-1}}
+@article{hwang2003, author={Hwang, Won-Young}, title={Quantum Key Distribution with High Loss: Toward Global Secure Communication}, journal={Physical Review Letters}, volume={91}, pages={057901}, year={2003}, doi={10.1103/PhysRevLett.91.057901}}
+@article{lo2005, author={Lo, Hoi-Kwong and Ma, Xiongfeng and Chen, Kai}, title={Decoy State Quantum Key Distribution}, journal={Physical Review Letters}, volume={94}, pages={230504}, year={2005}, doi={10.1103/PhysRevLett.94.230504}}
+@article{ma2005, author={Ma, Xiongfeng and Qi, Bing and Zhao, Yi and Lo, Hoi-Kwong}, title={Practical decoy state for quantum key distribution}, journal={Physical Review A}, volume={72}, pages={012326}, year={2005}, doi={10.1103/PhysRevA.72.012326}}
+@article{lim2014, author={Lim, Charles Ci Wen and Curty, Marcos and Walenta, Nino and Xu, Feihu and Zbinden, Hugo}, title={Concise security bounds for practical decoy-state quantum key distribution}, journal={Physical Review A}, volume={89}, pages={022307}, year={2014}, doi={10.1103/PhysRevA.89.022307}}
+@article{gys2004, author={Gobby, C. and Yuan, Z. L. and Shields, A. J.}, title={Quantum key distribution over 122 km of standard telecom fiber}, journal={Applied Physics Letters}, volume={84}, number={19}, pages={3762--3764}, year={2004}, doi={10.1063/1.1738173}}
+@article{xu2020, author={Xu, Feihu and Ma, Xiongfeng and Zhang, Qiang and Lo, Hoi-Kwong and Pan, Jian-Wei}, title={Secure quantum key distribution with realistic devices}, journal={Reviews of Modern Physics}, volume={92}, pages={025002}, year={2020}, doi={10.1103/RevModPhys.92.025002}}
+@article{plob2017, author={Pirandola, Stefano and Laurenza, Riccardo and Ottaviani, Carlo and Banchi, Leonardo}, title={Fundamental limits of repeaterless quantum communications}, journal={Nature Communications}, volume={8}, pages={15043}, year={2017}, doi={10.1038/ncomms15043}}
+@article{pittaluga2021, author={Pittaluga, Mirko and Minder, Mariella and Lucamarini, Marco and Sanzaro, Mirko and Woodward, Robert I. and Li, Ming-Jun and Yuan, Zhiliang and Shields, Andrew J.}, title={600-km repeater-like quantum communications with dual-band stabilization}, journal={Nature Photonics}, volume={15}, pages={530--535}, year={2021}, doi={10.1038/s41566-021-00811-0}}
+@article{chen2021, author={Chen, Yu-Ao and Zhang, Qiang and Chen, Teng-Yun and others}, title={An integrated space-to-ground quantum communication network over 4,600 kilometres}, journal={Nature}, volume={589}, pages={214--219}, year={2021}, doi={10.1038/s41586-020-03093-8}}
+@article{mehic2020, author={Mehic, Miralem and Niemiec, Marcin and Rass, Stefan and Ma, Jiajun and Peev, Momtchil and Aguado, Alejandro and Martin, Vicente and Schauer, Stefan and Poppe, Andreas and Pacher, Christoph and Voznak, Miroslav}, title={Quantum Key Distribution: A Networking Perspective}, journal={ACM Computing Surveys}, volume={53}, number={5}, pages={1--41}, year={2020}, doi={10.1145/3402192}}
+@article{cao2022, author={Cao, Yuan and Zhao, Yongli and Wang, Qin and Zhang, Jie and Ng, Soon Xin and Hanzo, Lajos}, title={The Evolution of Quantum Key Distribution Networks: On the Road to the Qinternet}, journal={IEEE Communications Surveys \& Tutorials}, volume={24}, number={2}, pages={839--894}, year={2022}, doi={10.1109/COMST.2022.3144219}}
+@misc{bsiqkd2024, author={{ANSSI and BSI and NLNCSA and Swedish NCSA}}, title={Position Paper on Quantum Key Distribution}, year={2024}, url={https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf}}
+@article{fujiwara2022, author={Fujiwara, Mikio and Nojima, Ryo and Tsurumaru, Toyohiro and Moriai, Shiho and Takeoka, Masahiro and Sasaki, Masahide}, title={Long-Term Secure Distributed Storage Using Quantum Key Distribution Network With Third-Party Verification}, journal={IEEE Transactions on Quantum Engineering}, volume={3}, pages={1--11}, year={2022}, doi={10.1109/TQE.2021.3135077}}
 
-@inproceedings{cicids2017,
-  title={Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization},
-  author={Sharafaldin, Iman and Lashkari, Arash Habibi and Ghorbani, Ali A.},
-  booktitle={4th International Conference on Information Systems Security and Privacy (ICISSP)},
-  year={2018},
-  address={Portugal},
-  month={January}
-}
+% ---------------------------------------------------------------- PQC and hybrid key establishment
+@inproceedings{giacon2018, author={Giacon, Federico and Heuer, Felix and Poettering, Bertram}, title={{KEM} Combiners}, booktitle={Public-Key Cryptography (PKC)}, series={LNCS}, volume={10769}, pages={190--218}, year={2018}, doi={10.1007/978-3-319-76578-5_7}}
+@inproceedings{bindel2019, author={Bindel, Nina and Brendel, Jacqueline and Fischlin, Marc and Goncalves, Brian and Stebila, Douglas}, title={Hybrid Key Encapsulation Mechanisms and Authenticated Key Exchange}, booktitle={Post-Quantum Cryptography (PQCrypto)}, series={LNCS}, volume={11505}, pages={206--226}, year={2019}, doi={10.1007/978-3-030-25510-7_12}}
+@inproceedings{muckle2020, author={Dowling, Benjamin and Hansen, Torben Brandt and Paterson, Kenneth G.}, title={Many a Mickle Makes a Muckle: A Framework for Provably Quantum-Secure Hybrid Key Exchange}, booktitle={Post-Quantum Cryptography (PQCrypto)}, series={LNCS}, volume={12100}, pages={483--502}, year={2020}, doi={10.1007/978-3-030-44223-1_26}}
+@article{garms2024, author={Garms, Lydia and Para{\"\i}so, Taofiq K. and Hanley, Neil and Khalid, Ayesha and Rafferty, Ciara and Grant, James and Newman, James and Shields, Andrew J. and Cid, Carlos and O'Neill, Maire}, title={Experimental Integration of Quantum Key Distribution and Post-Quantum Cryptography in a Hybrid Quantum-Safe Cryptosystem}, journal={Advanced Quantum Technologies}, volume={7}, number={4}, pages={2300304}, year={2024}, doi={10.1002/qute.202300304}}
+@inproceedings{sikeridis2020, author={Sikeridis, Dimitrios and Kampanakis, Panos and Devetsikiotis, Michael}, title={Post-Quantum Authentication in {TLS} 1.3: A Performance Study}, booktitle={Network and Distributed System Security Symposium (NDSS)}, year={2020}, doi={10.14722/ndss.2020.24203}}
+@inproceedings{paquin2020, author={Paquin, Christian and Stebila, Douglas and Tamvada, Goutam}, title={Benchmarking Post-quantum Cryptography in {TLS}}, booktitle={Post-Quantum Cryptography (PQCrypto)}, series={LNCS}, volume={12100}, pages={72--91}, year={2020}, doi={10.1007/978-3-030-44223-1_5}}
+@article{albalwy2026, author={Albalwy, Faisal}, title={Authenticated Key Release for Electronic Health Records During Migration to Post-Quantum Cryptography}, journal={Electronics}, volume={15}, number={21}, pages={4984}, year={2026}, doi={10.3390/electronics15214984}}
 
-@article{qkd_health_survey_2023,
-  title={Quantum Cryptography for Securing Health Information: A Review},
-  author={Djordjevic, Ivan B.},
-  journal={IEEE Access},
-  volume={11},
-  pages={23700--23720},
-  year={2023},
-  publisher={IEEE},
-  doi={10.1109/ACCESS.2023.3253748}
-}
+% ---------------------------------------------------------------- blockchain, health records, India
+@inproceedings{medrec2016, author={Azaria, Asaph and Ekblaw, Ariel and Vieira, Thiago and Lippman, Andrew}, title={{MedRec}: Using Blockchain for Medical Data Access and Permission Management}, booktitle={2nd International Conference on Open and Big Data (OBD)}, pages={25--30}, year={2016}, doi={10.1109/OBD.2016.11}}
+@inproceedings{kassab2019, author={Kassab, Mohamad and DeFranco, Joanna and Malas, Tarek and Graciano Neto, Valdemar Vicente and Destefanis, Giuseppe}, title={Blockchain: A Panacea for Electronic Health Records?}, booktitle={IEEE/ACM 1st International Workshop on Software Engineering for Healthcare (SEH)}, pages={21--24}, year={2019}, doi={10.1109/SEH.2019.00011}}
+@article{fernandez2020, author={Fern{\'a}ndez-Caram{\'e}s, Tiago M. and Fraga-Lamas, Paula}, title={Towards Post-Quantum Blockchain: A Review on Blockchain Cryptography Resistant to Quantum Computing Attacks}, journal={IEEE Access}, volume={8}, pages={21091--21116}, year={2020}, doi={10.1109/ACCESS.2020.2968985}}
+@misc{abdm, author={{National Health Authority, Government of India}}, title={{Ayushman Bharat Digital Mission}}, year={2026}, url={https://abdm.gov.in/}}
+@misc{nrcesfhir, author={{National Resource Centre for EHR Standards (NRCeS), C-DAC}}, title={{FHIR} Implementation Guide for {ABDM}}, year={2026}, url={https://nrces.in/ndhm/fhir/r4/index.html}}
+@misc{dpdp2023, author={{Parliament of India}}, title={{The Digital Personal Data Protection Act, 2023}}, howpublished={Act No. 22 of 2023}, year={2023}, url={https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf}}
 
-@article{blockchain_ehr_survey_2022,
-  title={Blockchain for Electronic Health Records: A Systematic Review and Research Challenges},
-  author={Kassab, Mohamad and DeFranco, Joanna and Malas, Tarek and Laplante, Philip and Destefanis, Giuseppe},
-  journal={IEEE Access},
-  volume={10},
-  pages={90577--90601},
-  year={2022},
-  publisher={IEEE},
-  doi={10.1109/ACCESS.2022.3201929}
-}
+% ---------------------------------------------------------------- intrusion detection
+@inproceedings{cicids2017, author={Sharafaldin, Iman and Habibi Lashkari, Arash and Ghorbani, Ali A.}, title={Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization}, booktitle={4th International Conference on Information Systems Security and Privacy (ICISSP)}, pages={108--116}, year={2018}, doi={10.5220/0006639801080116}}
+@inproceedings{engelen2021, author={Engelen, Gints and Rimmer, Vera and Joosen, Wouter}, title={Troubleshooting an Intrusion Detection Dataset: the {CICIDS2017} Case Study}, booktitle={IEEE Security and Privacy Workshops (SPW)}, pages={7--12}, year={2021}, doi={10.1109/SPW53761.2021.00009}}
+@inproceedings{liu2022, author={Liu, Lisa and Engelen, Gints and Lynar, Timothy and Essam, Daryl and Joosen, Wouter}, title={Error Prevalence in {NIDS} datasets: A Case Study on {CIC-IDS-2017} and {CSE-CIC-IDS-2018}}, booktitle={IEEE Conference on Communications and Network Security (CNS)}, pages={254--262}, year={2022}, doi={10.1109/CNS56114.2022.9947235}}
+@inproceedings{lanvin2023, author={Lanvin, Maxime and Gimenez, Pierre-Fran{\c c}ois and Han, Yufei and Majorczyk, Fr{\'e}d{\'e}ric and M{\'e}, Ludovic and Totel, {\'E}ric}, title={Errors in the {CICIDS2017} Dataset and the Significant Differences in Detection Performances It Makes}, booktitle={Risks and Security of Internet and Systems (CRiSIS)}, series={LNCS}, volume={13857}, pages={18--33}, year={2023}, doi={10.1007/978-3-031-31108-6_2}}
+@article{dadkhah2024, author={Dadkhah, Sajjad and Neto, Euclides Carlos Pinto and Ferreira, Raphael and Molokwu, Reginald Chukwuka and Sadeghi, Somayeh and Ghorbani, Ali A.}, title={{CICIoMT2024}: A benchmark dataset for multi-protocol security assessment in {IoMT}}, journal={Internet of Things}, volume={28}, pages={101351}, year={2024}, doi={10.1016/j.iot.2024.101351}}
+@misc{iotprism, author={Noura, Hassan N. and Salman, Ola}, title={Corrected-label, leakage-controlled flow records rebuilt from the packet captures of {CICIoT2023}, {CICIoMT2024} and {CIC IIoT 2025} (release 1.3)}, howpublished={Zenodo}, year={2026}, doi={10.5281/zenodo.24382005}}
+@inproceedings{sommer2010, author={Sommer, Robin and Paxson, Vern}, title={Outside the Closed World: On Using Machine Learning for Network Intrusion Detection}, booktitle={IEEE Symposium on Security and Privacy}, pages={305--316}, year={2010}, doi={10.1109/SP.2010.25}}
+@inproceedings{arp2022, author={Arp, Daniel and Quiring, Erwin and Pendlebury, Feargus and Warnecke, Alexander and Pierazzi, Fabio and Wressnegger, Christian and Cavallaro, Lorenzo and Rieck, Konrad}, title={Dos and Don'ts of Machine Learning in Computer Security}, booktitle={31st USENIX Security Symposium}, pages={3971--3988}, year={2022}, url={https://www.usenix.org/conference/usenixsecurity22/presentation/arp}}
+@article{apruzzese2022, author={Apruzzese, Giovanni and Andreolini, Mauro and Ferretti, Luca and Marchetti, Mirco and Colajanni, Michele}, title={Modeling Realistic Adversarial Attacks against Network Intrusion Detection Systems}, journal={Digital Threats: Research and Practice}, volume={3}, number={3}, pages={1--19}, year={2022}, doi={10.1145/3469659}}
+@inproceedings{pierazzi2020, author={Pierazzi, Fabio and Pendlebury, Feargus and Cortellazzi, Jacopo and Cavallaro, Lorenzo}, title={Intriguing Properties of Adversarial {ML} Attacks in the Problem Space}, booktitle={IEEE Symposium on Security and Privacy}, pages={1332--1349}, year={2020}, doi={10.1109/SP40000.2020.00073}}
+@article{thakkar2023, author={Thakkar, Ankit and Lohiya, Ritika}, title={A Review on Challenges and Future Research Directions for Machine Learning-Based Intrusion Detection System}, journal={Archives of Computational Methods in Engineering}, volume={30}, pages={4245--4269}, year={2023}, doi={10.1007/s11831-023-09943-8}}
+@article{lundberg2020, author={Lundberg, Scott M. and Erion, Gabriel and Chen, Hugh and DeGrave, Alex and Prutkin, Jordan M. and Nair, Bala and Katz, Ronit and Himmelfarb, Jonathan and Bansal, Nisha and Lee, Su-In}, title={From local explanations to global understanding with explainable {AI} for trees}, journal={Nature Machine Intelligence}, volume={2}, pages={56--67}, year={2020}, doi={10.1038/s42256-019-0138-9}}
+@inproceedings{xgboost2016, author={Chen, Tianqi and Guestrin, Carlos}, title={{XGBoost}: A Scalable Tree Boosting System}, booktitle={22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pages={785--794}, year={2016}, doi={10.1145/2939672.2939785}}
+@article{breiman2001, author={Breiman, Leo}, title={Random Forests}, journal={Machine Learning}, volume={45}, pages={5--32}, year={2001}, doi={10.1023/A:1010933404324}}
+@inproceedings{iforest2008, author={Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua}, title={Isolation Forest}, booktitle={IEEE International Conference on Data Mining (ICDM)}, pages={413--422}, year={2008}, doi={10.1109/ICDM.2008.17}}
 
-@article{pqc_iot_health_2024,
-  title={Post-Quantum Cryptography for Internet of Medical Things: A Comprehensive Survey},
-  author={Sikeridis, Dimitrios and Kampanakis, Panos and Devetsikiotis, Michael},
-  journal={IEEE Internet of Things Journal},
-  volume={11},
-  number={4},
-  pages={5928--5952},
-  year={2024},
-  publisher={IEEE},
-  doi={10.1109/JIOT.2023.3342398}
-}
-
-@article{ai_ids_healthcare_2023,
-  title={Machine Learning for Network Intrusion Detection in Healthcare: A Systematic Literature Review},
-  author={Thakkar, Ankit and Lohiya, Ritika},
-  journal={ACM Computing Surveys},
-  volume={55},
-  number={8},
-  pages={1--41},
-  year={2023},
-  publisher={ACM},
-  doi={10.1145/3544968}
-}
-
-@misc{dpdp2023,
-  title={The Digital Personal Data Protection Act, 2023},
-  author={{Government of India}},
-  howpublished={Ministry of Electronics and Information Technology, Gazette of India},
-  year={2023},
-  note={No. 60 of 2023}
-}
-
-% ── NIST PQC Standards (Added per review) ────────────────────
-
-@misc{nist_fips203,
-  title={{FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)}},
-  author={{National Institute of Standards and Technology}},
-  howpublished={Federal Information Processing Standards Publication 203},
-  year={2024},
-  month={August},
-  note={Formerly CRYSTALS-Kyber},
-  url={https://csrc.nist.gov/pubs/fips/203/final}
-}
-
-@misc{nist_fips204,
-  title={{FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)}},
-  author={{National Institute of Standards and Technology}},
-  howpublished={Federal Information Processing Standards Publication 204},
-  year={2024},
-  month={August},
-  note={Formerly CRYSTALS-Dilithium},
-  url={https://csrc.nist.gov/pubs/fips/204/final}
-}
-
-@misc{nist_fips205,
-  title={{FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)}},
-  author={{National Institute of Standards and Technology}},
-  howpublished={Federal Information Processing Standards Publication 205},
-  year={2024},
-  month={August},
-  note={Formerly SPHINCS+},
-  url={https://csrc.nist.gov/pubs/fips/205/final}
-}
-
-@misc{nist_pqc_migration,
-  title={{NIST IR 8547: Transition to Post-Quantum Cryptography Standards}},
-  author={{National Institute of Standards and Technology}},
-  howpublished={NIST Internal Report 8547},
-  year={2024},
-  url={https://csrc.nist.gov/pubs/ir/8547/final}
-}
-
-% ── ABDM Official Documentation ──────────────────────────────
-
-@misc{abdm_docs,
-  title={{Ayushman Bharat Digital Mission (ABDM) — Official Documentation}},
-  author={{National Health Authority, Government of India}},
-  howpublished={\url{https://abdm.gov.in}},
-  year={2024},
-  note={ABHA (Ayushman Bharat Health Account) specifications and HIE-CM consent framework}
-}
+% --- added with the experiments ---
+@techreport{ir8547, author={Moody, Dustin and Perlner, Ray and Regenscheid, Andrew and Robinson, Angela and Cooper, David}, title={Transition to Post-Quantum Cryptography Standards}, institution={NIST}, type={Internal Report}, number={8547}, year={2026}, doi={10.6028/NIST.IR.8547}}
+@misc{dosan2026, author={Dosan, Vasile-Laurentiu and Spooren, Paul and Moeckel, Sebastian and Zannotti, Alessandro and Lagarrigue, Alek and others}, title={Secure Medical Data Transmission Using Quantum Key Distribution and Post-Quantum Cryptography in Real-World Fiber Networks}, howpublished={arXiv:2608.18869}, year={2026}, doi={10.48550/arXiv.2608.18869}}
+@misc{raj2025, author={Raj, Amal and Balachandran, Vivek}, title={A Hybrid Encryption Framework Combining Classical, Post-Quantum, and {QKD} Methods}, howpublished={arXiv:2509.10551}, year={2025}, doi={10.48550/arXiv.2509.10551}}
+@misc{chenhybrid2025, author={Chen, Abel C. H.}, title={Hybrid Schemes of {NIST} Post-Quantum Cryptography Standard Algorithms and Quantum Key Distribution for Key Exchange and Digital Signature}, howpublished={arXiv:2510.02379}, year={2025}, doi={10.48550/arXiv.2510.02379}}
+@misc{cvitic2025, author={Cvitic, Ivan and Perakovic, Dragan and Pinto, Armando Nolasco}, title={Multi-Criteria Routing for Cryptographic Key Exchange in {QKD} Networks: Survey, Taxonomy, and a Conceptual Optimization Framework}, howpublished={arXiv:2511.15465}, year={2025}, doi={10.48550/arXiv.2511.15465}}
+@misc{prismpaper, author={Noura, Hassan N. and Salman, Ola}, title={{IoT-PRISM}: {CICIoT2023}, {CICIoMT2024} and {CIC IIoT 2025} Rebuilt from Their Packet Captures, with Sender-Derived Labels, Leakage-Controlled Splits and Flow Features for Intrusion Detection}, howpublished={arXiv:2612.10484}, year={2026}, doi={10.48550/arXiv.2612.10484}}
+@misc{pibabha2026, author={{Press Information Bureau, Government of India}}, title={{Ayushman Bharat Digital Mission} factsheet, 12 {August} 2026}, year={2026}, url={https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026812952101.pdf}}
+@misc{dpdprules2025, author={{Press Information Bureau, Government of India}}, title={{Digital Personal Data Protection Rules, 2025}: overview}, year={2025}, url={https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf}}
+@misc{fidelius, author={{mgrmtech}}, title={fidelius-cli: encryption and decryption for {ABDM} health-information exchange}, howpublished={open-source implementation}, year={2026}, url={https://github.com/mgrmtech/fidelius-cli}}
+@inproceedings{cheng2011, author={Cheng, Xianzhu and Sun, Yongmei and Ji, Yuefeng}, title={A {QoS}-supported scheme for quantum key distribution}, booktitle={International Conference on Advanced Intelligence and Awareness Internet (AIAI)}, pages={220--224}, year={2011}, doi={10.1049/cp.2011.1461}}
+@article{ddka2022, author={Chen, Liquan and Chen, Qianye and Zhao, Mengnan and Chen, Jingqi and Liu, Suhui and Zhao, Yongli}, title={{DDKA-QKDN}: Dynamic On-Demand Key Allocation Scheme for Quantum Internet of Things Secured by {QKD} Network}, journal={Entropy}, volume={24}, number={2}, pages={149}, year={2022}, doi={10.3390/e24020149}}
+@article{aprqkdn2022, author={Chen, Liquan and Zhang, Ziyan and Zhao, Mengnan and Yu, Kunliang and Liu, Suhui}, title={{APR-QKDN}: A Quantum Key Distribution Network Routing Scheme Based on Application Priority Ranking}, journal={Entropy}, volume={24}, number={11}, pages={1519}, year={2022}, doi={10.3390/e24111519}}
+@article{lauterbach2026, author={Lauterbach, Filip and Mehic, Miralem and Voznak, Miroslav}, title={Buffer-aware relay assistance for {QoS} in trusted-relay {QKD} networks under time-varying key supply}, journal={Optical Switching and Networking}, volume={62}, pages={100878}, year={2026}, doi={10.1016/j.osn.2026.100878}}
+@article{dervisevic2025, author={Dervisevic, Emir and Tankovic, Amina and Fazel, Ehsan and Kompella, Ramana and Fazio, Peppino and Voznak, Miroslav and Mehic, Miralem}, title={Quantum Key Distribution Networks - Key Management: A Survey}, journal={ACM Computing Surveys}, volume={57}, number={10}, pages={1--36}, year={2025}, doi={10.1145/3730575}}
+@misc{gidney2025, author={Gidney, Craig}, title={How to factor 2048 bit {RSA} integers with less than a million noisy qubits}, howpublished={arXiv:2505.15917}, year={2025}, doi={10.48550/arXiv.2505.15917}}

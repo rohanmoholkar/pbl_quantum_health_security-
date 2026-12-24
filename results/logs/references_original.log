@@ -1,0 +1,15 @@
+gllp2004                     URL UNCONFIRMED  sim=None year=None yr_ok=None au=None   <-- None
+crystals2018                 URL UNCONFIRMED  sim=None year=None yr_ok=None au=None   <-- None
+fernandez2020towards         URL UNCONFIRMED  sim=None year=None yr_ok=None au=None   <-- None
+cicids2017                   URL UNCONFIRMED  sim=None year=None yr_ok=None au=None   <-- None
+qkd_health_survey_2023       DOI NOT FOUND 10.1109/ACCESS.2023.3253748
+blockchain_ehr_survey_2022   DOI NOT FOUND 10.1109/ACCESS.2022.3201929
+pqc_iot_health_2024          DOI NOT FOUND 10.1109/JIOT.2023.3342398
+ai_ids_healthcare_2023       MISMATCH         sim=0.651 year=2022 yr_ok=True au=False   <-- Deep Learning for Android Malware Defenses: A Systematic Literature Review
+dpdp2023                     URL UNCONFIRMED  sim=None year=None yr_ok=None au=None   <-- None
+nist_fips203                 URL OK           sim=None year=None yr_ok=None au=None
+nist_fips204                 URL OK           sim=None year=None yr_ok=None au=None
+nist_fips205                 URL OK           sim=None year=None yr_ok=None au=None
+nist_pqc_migration           URL OK           sim=None year=None yr_ok=None au=None
+abdm_docs                    URL UNCONFIRMED  sim=None year=None yr_ok=None au=None   <-- None
+14 entries; unconfirmed: ['gllp2004', 'crystals2018', 'fernandez2020towards', 'cicids2017', 'qkd_health_survey_2023', 'blockchain_ehr_survey_2022', 'pqc_iot_health_2024', 'ai_ids_healthcare_2023', 'dpdp2023', 'abdm_docs']

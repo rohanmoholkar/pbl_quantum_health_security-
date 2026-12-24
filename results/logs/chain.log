@@ -1,0 +1,29 @@
+deploy                 1,738,170   930,803  0.54x
+authorise clinician       71,976    45,966  0.64x
+register patient       2,046,900    92,976  0.05x
+grant consent            193,046   120,714  0.63x
+anchor record hash       107,072    54,374  0.51x
+emergency access         176,454    96,003  0.54x
+rotate key               493,625    34,349  0.07x
+revoke consent            53,138    37,684  0.71x
+runtime bytes 7688 4061
+FAIL V1 | Consent for another department and one record only: write to the whole-record hash is refused | department, purpose and recordScope are stored but never checked
+FAIL V1 | After the admin revokes a doctor, their consents no longer give read access | getEHRHash() does not check authorizedDoctors
+FAIL V1 | Unauthorised party cannot read a patient's record hash from contract state | `patients` is a public mapping; chain state is world-readable
+FAIL V1 | No health information appears on-chain | free-text emergency reason and department names are published in events
+PASS V1 | Expired consent is refused | 
+PASS V1 | Revoked consent is refused | 
+PASS V1 | Stranger cannot anchor a record | 
+PASS V2 | Matching consent is accepted | 
+PASS V2 | Other purpose is refused | 
+PASS V2 | Other record scope is refused | 
+PASS V2 | Clinician who moved department is refused | 
+PASS V2 | Revoked clinician is refused at once | 
+PASS V2 | Emergency access is active inside its window | 
+PASS V2 | Another clinician cannot use that emergency grant | 
+PASS V2 | Revoked consent is refused | 
+PASS V2 | Expired consent is refused | 
+PASS V2 | Emergency access lapses after 4 h | 
+PASS V2 | Stranger cannot anchor a record | 
+PASS V2 | Consent longer than 365 days is rejected | 
+{'search_space': 100000000000000, 'measured_hashes_per_s_one_core': 11631650.0, 'days_one_core': 99.50500637548478, 'assumed_gpu_hashes_per_s': 20000000000.0, 'hours_at_assumed_gpu_rate': 1.3888888888888888, 'note': 'One-core rate measured with openssl speed (16-byte messages); the GPU rate is an assumption (order of magnitude of one high-end GPU). Worst case: full space'} {'authorise clinician': 54.38802593221076, 'register patient': 26.88865943899501, 'grant consent': 20.710108189605183, 'anchor record hash': 45.977857064037956, 'emergency access': 26.040852890013852, 'rotate key': 72.78232262947975, 'revoke consent': 66.34115274387007}

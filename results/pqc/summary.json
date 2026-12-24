@@ -1,0 +1,816 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:55:28+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "matplotlib": "3.11.2",
+      "cryptography": "51.0.1"
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "cde8cdad2c6d7fc928f2c8ab1a44faa300c43734df363462d179d48bb3f5b783"
+  },
+  "library": "OpenSSL 4.1.1 1 Dec 2026",
+  "load_average_at_start": 3.13037109375,
+  "settings": {
+    "processes": 5,
+    "batches": 10,
+    "min_batch_seconds": 0.01,
+    "warmup_seconds": 0.05,
+    "message_bytes": 1024
+  },
+  "consistency_with_protocol": {
+    "sum_of_primitives_us": 164.6806,
+    "protocol_measured_us": 174.23867227574974,
+    "ratio": 0.9451437952843031,
+    "ok": true,
+    "note": "classical handshake: 2 X25519 key generations, 2 exchanges, 2 ECDSA signatures, 2 verifications; DHKEM decapsulation includes a KDF"
+  },
+  "timings": [
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-2048 (RSASVE)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 100,
+      "median_us": 20387.582949999996,
+      "min_process_median_us": 17866.10465,
+      "max_process_median_us": 24100.14555,
+      "peak_heap_bytes": 33008
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-2048 (RSASVE)",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 9.733899999999998,
+      "min_process_median_us": 9.64845,
+      "max_process_median_us": 10.036950000000001,
+      "peak_heap_bytes": 2640
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-2048 (RSASVE)",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 325.39985,
+      "min_process_median_us": 324.48654999999997,
+      "max_process_median_us": 336.33540000000005,
+      "peak_heap_bytes": 12112
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-3072 (RSASVE)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 100,
+      "median_us": 72664.29139999999,
+      "min_process_median_us": 61837.0208,
+      "max_process_median_us": 84959.18709999998,
+      "peak_heap_bytes": 45616
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-3072 (RSASVE)",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 19.29285,
+      "min_process_median_us": 19.243850000000002,
+      "max_process_median_us": 19.6159,
+      "peak_heap_bytes": 3536
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "RSA-3072 (RSASVE)",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 925.6931500000001,
+      "min_process_median_us": 925.5264999999999,
+      "max_process_median_us": 929.8446999999999,
+      "peak_heap_bytes": 16720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ECDH P-256 (DHKEM)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 7.71185,
+      "min_process_median_us": 7.6142,
+      "max_process_median_us": 7.8184,
+      "peak_heap_bytes": 3792
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ECDH P-256 (DHKEM)",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 40.23015,
+      "min_process_median_us": 40.119299999999996,
+      "max_process_median_us": 40.619800000000005,
+      "peak_heap_bytes": 5216
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ECDH P-256 (DHKEM)",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 30.751350000000002,
+      "min_process_median_us": 30.71405,
+      "max_process_median_us": 31.18695,
+      "peak_heap_bytes": 5152
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519 (DHKEM)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 16.090400000000002,
+      "min_process_median_us": 15.72025,
+      "max_process_median_us": 16.12005,
+      "peak_heap_bytes": 880
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519 (DHKEM)",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 36.75845,
+      "min_process_median_us": 36.6746,
+      "max_process_median_us": 36.93035,
+      "peak_heap_bytes": 1408
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519 (DHKEM)",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 19.838300000000004,
+      "min_process_median_us": 19.76175,
+      "max_process_median_us": 19.95085,
+      "peak_heap_bytes": 1376
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-512",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 14.4743,
+      "min_process_median_us": 14.42065,
+      "max_process_median_us": 14.5292,
+      "peak_heap_bytes": 5680
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-512",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 10.784500000000001,
+      "min_process_median_us": 10.7335,
+      "max_process_median_us": 10.8281,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-512",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 17.0441,
+      "min_process_median_us": 17.013350000000003,
+      "max_process_median_us": 17.086349999999996,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-768",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 23.280949999999997,
+      "min_process_median_us": 23.255449999999996,
+      "max_process_median_us": 23.3127,
+      "peak_heap_bytes": 9264
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-768",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 15.4686,
+      "min_process_median_us": 15.45195,
+      "max_process_median_us": 15.53185,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-768",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 24.3,
+      "min_process_median_us": 24.108150000000002,
+      "max_process_median_us": 24.503300000000003,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-1024",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 35.08655,
+      "min_process_median_us": 34.99275,
+      "max_process_median_us": 35.168000000000006,
+      "peak_heap_bytes": 14128
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-1024",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 21.0199,
+      "min_process_median_us": 20.9897,
+      "max_process_median_us": 21.12125,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "ML-KEM-1024",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 32.3254,
+      "min_process_median_us": 32.1189,
+      "max_process_median_us": 32.71815,
+      "peak_heap_bytes": 720
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519MLKEM768 (hybrid)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 40.230399999999996,
+      "min_process_median_us": 39.8018,
+      "max_process_median_us": 40.760149999999996,
+      "peak_heap_bytes": 10032
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519MLKEM768 (hybrid)",
+      "op": "encaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 50.72515,
+      "min_process_median_us": 50.595,
+      "max_process_median_us": 51.035399999999996,
+      "peak_heap_bytes": 1072
+    },
+    {
+      "cls": "KEM",
+      "algorithm": "X25519MLKEM768 (hybrid)",
+      "op": "decaps",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 43.6243,
+      "min_process_median_us": 43.4912,
+      "max_process_median_us": 44.27895,
+      "peak_heap_bytes": 1040
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-2048 (PSS)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 100,
+      "median_us": 19841.979,
+      "min_process_median_us": 17589.958150000002,
+      "max_process_median_us": 25961.93665,
+      "peak_heap_bytes": 33008
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-2048 (PSS)",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 326.52485,
+      "min_process_median_us": 326.35415,
+      "max_process_median_us": 331.801,
+      "peak_heap_bytes": 13312
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-2048 (PSS)",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 10.47825,
+      "min_process_median_us": 10.3909,
+      "max_process_median_us": 10.55085,
+      "peak_heap_bytes": 4096
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-3072 (PSS)",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 100,
+      "median_us": 73620.6251,
+      "min_process_median_us": 68008.54204999999,
+      "max_process_median_us": 97506.10380000001,
+      "peak_heap_bytes": 45616
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-3072 (PSS)",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 930.6211500000001,
+      "min_process_median_us": 927.4564,
+      "max_process_median_us": 942.61935,
+      "peak_heap_bytes": 18048
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "RSA-3072 (PSS)",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 20.043300000000002,
+      "min_process_median_us": 20.0257,
+      "max_process_median_us": 20.4894,
+      "peak_heap_bytes": 5248
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ECDSA P-256",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 7.8286999999999995,
+      "min_process_median_us": 7.764899999999999,
+      "max_process_median_us": 7.9395500000000006,
+      "peak_heap_bytes": 3792
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ECDSA P-256",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 12.2302,
+      "min_process_median_us": 12.1678,
+      "max_process_median_us": 12.27185,
+      "peak_heap_bytes": 3008
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ECDSA P-256",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 34.1814,
+      "min_process_median_us": 34.06255,
+      "max_process_median_us": 44.7188,
+      "peak_heap_bytes": 5984
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "Ed25519",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 16.2787,
+      "min_process_median_us": 15.894099999999998,
+      "max_process_median_us": 16.6943,
+      "peak_heap_bytes": 1008
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "Ed25519",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 17.3778,
+      "min_process_median_us": 16.903299999999998,
+      "max_process_median_us": 17.9428,
+      "peak_heap_bytes": 1120
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "Ed25519",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 39.2132,
+      "min_process_median_us": 38.825,
+      "max_process_median_us": 41.0438,
+      "peak_heap_bytes": 1120
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-44",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 39.1246,
+      "min_process_median_us": 39.055949999999996,
+      "max_process_median_us": 39.1468,
+      "peak_heap_bytes": 42352
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-44",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 192.64545,
+      "min_process_median_us": 186.2549,
+      "max_process_median_us": 202.05129999999997,
+      "peak_heap_bytes": 68192
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-44",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 41.37865,
+      "min_process_median_us": 41.23725,
+      "max_process_median_us": 41.44225,
+      "peak_heap_bytes": 51808
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-65",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 74.66605,
+      "min_process_median_us": 74.6472,
+      "max_process_median_us": 74.8069,
+      "peak_heap_bytes": 77168
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-65",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 334.3952,
+      "min_process_median_us": 331.4167,
+      "max_process_median_us": 337.015,
+      "peak_heap_bytes": 100960
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-65",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 63.7191,
+      "min_process_median_us": 63.59415,
+      "max_process_median_us": 63.8904,
+      "peak_heap_bytes": 68192
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-87",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 99.48740000000001,
+      "min_process_median_us": 99.3663,
+      "max_process_median_us": 101.0723,
+      "peak_heap_bytes": 116080
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-87",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 411.4551,
+      "min_process_median_us": 351.1979,
+      "max_process_median_us": 444.02005,
+      "peak_heap_bytes": 150368
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "ML-DSA-87",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 101.21615,
+      "min_process_median_us": 101.11805000000001,
+      "max_process_median_us": 107.047,
+      "peak_heap_bytes": 101216
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 8441.10435,
+      "min_process_median_us": 8414.33355,
+      "max_process_median_us": 8815.208200000001,
+      "peak_heap_bytes": 1664
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 64231.687,
+      "min_process_median_us": 64148.02115,
+      "max_process_median_us": 66636.14605000001,
+      "peak_heap_bytes": 3456
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 66.36965000000001,
+      "min_process_median_us": 63.30565,
+      "max_process_median_us": 66.7646,
+      "peak_heap_bytes": 3056
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 133.54915,
+      "min_process_median_us": 132.72065,
+      "max_process_median_us": 135.0125,
+      "peak_heap_bytes": 1664
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 3087.1772,
+      "min_process_median_us": 3078.078,
+      "max_process_median_us": 3136.9426000000003,
+      "peak_heap_bytes": 3456
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 185.89780000000002,
+      "min_process_median_us": 181.30205,
+      "max_process_median_us": 199.85915,
+      "peak_heap_bytes": 3056
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "op": "keygen",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 8650.145700000001,
+      "min_process_median_us": 8633.6981,
+      "max_process_median_us": 8934.614599999999,
+      "peak_heap_bytes": 1664
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "op": "sign",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 143196.8119,
+      "min_process_median_us": 143091.375,
+      "max_process_median_us": 146997.95865000002,
+      "peak_heap_bytes": 3920
+    },
+    {
+      "cls": "SIG",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "op": "verify",
+      "processes": 5,
+      "batches": 50,
+      "median_us": 188.85265,
+      "min_process_median_us": 184.828,
+      "max_process_median_us": 199.35989999999998,
+      "peak_heap_bytes": 3168
+    }
+  ],
+  "sizes": {
+    "RSA-2048 (RSASVE)": {
+      "ciphertext": 256,
+      "shared_secret": 256,
+      "public_key_spki_der": 294
+    },
+    "RSA-3072 (RSASVE)": {
+      "ciphertext": 384,
+      "shared_secret": 384,
+      "public_key_spki_der": 422
+    },
+    "ECDH P-256 (DHKEM)": {
+      "ciphertext": 65,
+      "shared_secret": 32,
+      "public_key": 65,
+      "private_key": 32,
+      "public_key_spki_der": 91
+    },
+    "X25519 (DHKEM)": {
+      "ciphertext": 32,
+      "shared_secret": 32,
+      "public_key": 32,
+      "private_key": 32,
+      "public_key_spki_der": 44
+    },
+    "ML-KEM-512": {
+      "ciphertext": 768,
+      "shared_secret": 32,
+      "public_key": 800,
+      "private_key": 1632,
+      "public_key_spki_der": 822
+    },
+    "ML-KEM-768": {
+      "ciphertext": 1088,
+      "shared_secret": 32,
+      "public_key": 1184,
+      "private_key": 2400,
+      "public_key_spki_der": 1206
+    },
+    "ML-KEM-1024": {
+      "ciphertext": 1568,
+      "shared_secret": 32,
+      "public_key": 1568,
+      "private_key": 3168,
+      "public_key_spki_der": 1590
+    },
+    "X25519MLKEM768 (hybrid)": {
+      "ciphertext": 1120,
+      "shared_secret": 64,
+      "private_key": 2432
+    },
+    "RSA-2048 (PSS)": {
+      "signature": 256,
+      "public_key_spki_der": 294
+    },
+    "RSA-3072 (PSS)": {
+      "signature": 384,
+      "public_key_spki_der": 422
+    },
+    "ECDSA P-256": {
+      "signature": 72,
+      "public_key": 65,
+      "private_key": 32,
+      "public_key_spki_der": 91
+    },
+    "Ed25519": {
+      "signature": 64,
+      "public_key": 32,
+      "private_key": 32,
+      "public_key_spki_der": 44
+    },
+    "ML-DSA-44": {
+      "signature": 2420,
+      "public_key": 1312,
+      "private_key": 2560,
+      "public_key_spki_der": 1334
+    },
+    "ML-DSA-65": {
+      "signature": 3309,
+      "public_key": 1952,
+      "private_key": 4032,
+      "public_key_spki_der": 1974
+    },
+    "ML-DSA-87": {
+      "signature": 4627,
+      "public_key": 2592,
+      "private_key": 4896,
+      "public_key_spki_der": 2614
+    },
+    "SLH-DSA-SHA2-128s": {
+      "signature": 7856,
+      "public_key": 32,
+      "private_key": 64,
+      "public_key_spki_der": 50
+    },
+    "SLH-DSA-SHA2-128f": {
+      "signature": 17088,
+      "public_key": 32,
+      "private_key": 64,
+      "public_key_spki_der": 50
+    },
+    "SLH-DSA-SHA2-256s": {
+      "signature": 29792,
+      "public_key": 64,
+      "private_key": 128,
+      "public_key_spki_der": 82
+    }
+  },
+  "fips_check": {
+    "ML-KEM-512": {
+      "standard": "FIPS 203",
+      "category": 1,
+      "public_key": 800,
+      "private_key": 1632,
+      "ciphertext_or_signature": 768,
+      "library_matches": true
+    },
+    "ML-KEM-768": {
+      "standard": "FIPS 203",
+      "category": 3,
+      "public_key": 1184,
+      "private_key": 2400,
+      "ciphertext_or_signature": 1088,
+      "library_matches": true
+    },
+    "ML-KEM-1024": {
+      "standard": "FIPS 203",
+      "category": 5,
+      "public_key": 1568,
+      "private_key": 3168,
+      "ciphertext_or_signature": 1568,
+      "library_matches": true
+    },
+    "ML-DSA-44": {
+      "standard": "FIPS 204",
+      "category": 2,
+      "public_key": 1312,
+      "private_key": 2560,
+      "ciphertext_or_signature": 2420,
+      "library_matches": true
+    },
+    "ML-DSA-65": {
+      "standard": "FIPS 204",
+      "category": 3,
+      "public_key": 1952,
+      "private_key": 4032,
+      "ciphertext_or_signature": 3309,
+      "library_matches": true
+    },
+    "ML-DSA-87": {
+      "standard": "FIPS 204",
+      "category": 5,
+      "public_key": 2592,
+      "private_key": 4896,
+      "ciphertext_or_signature": 4627,
+      "library_matches": true
+    },
+    "SLH-DSA-SHA2-128s": {
+      "standard": "FIPS 205",
+      "category": 1,
+      "public_key": 32,
+      "private_key": 64,
+      "ciphertext_or_signature": 7856,
+      "library_matches": true
+    },
+    "SLH-DSA-SHA2-128f": {
+      "standard": "FIPS 205",
+      "category": 1,
+      "public_key": 32,
+      "private_key": 64,
+      "ciphertext_or_signature": 17088,
+      "library_matches": true
+    },
+    "SLH-DSA-SHA2-256s": {
+      "standard": "FIPS 205",
+      "category": 5,
+      "public_key": 64,
+      "private_key": 128,
+      "ciphertext_or_signature": 29792,
+      "library_matches": true
+    }
+  }
+}

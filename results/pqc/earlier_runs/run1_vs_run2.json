@@ -1,0 +1,389 @@
+{
+ "kind": "Two independent runs of the timing benchmark; the run with the lower load average is reported",
+ "load_average": [
+  3.7763671875,
+  4.03076171875
+ ],
+ "median_abs_rel_diff_all": 0.4829268395194126,
+ "max_abs_rel_diff_excluding_rsa_keygen": 0.7316663648894326,
+ "rows": [
+  {
+   "algorithm": "RSA-2048 (RSASVE)",
+   "op": "keygen",
+   "run1_median_us": 46803.7918,
+   "run2_median_us": 25254.854,
+   "rel_diff": -0.460410085834114
+  },
+  {
+   "algorithm": "RSA-2048 (RSASVE)",
+   "op": "encaps",
+   "run1_median_us": 18.65495,
+   "run2_median_us": 9.6297,
+   "rel_diff": -0.4837992061088344
+  },
+  {
+   "algorithm": "RSA-2048 (RSASVE)",
+   "op": "decaps",
+   "run1_median_us": 627.8750500000001,
+   "run2_median_us": 324.95165,
+   "rel_diff": -0.4824580941701698
+  },
+  {
+   "algorithm": "RSA-3072 (RSASVE)",
+   "op": "keygen",
+   "run1_median_us": 131141.0414,
+   "run2_median_us": 72701.04115,
+   "rel_diff": -0.44562708688387764
+  },
+  {
+   "algorithm": "RSA-3072 (RSASVE)",
+   "op": "encaps",
+   "run1_median_us": 37.580349999999996,
+   "run2_median_us": 19.3851,
+   "rel_diff": -0.4841692533464962
+  },
+  {
+   "algorithm": "RSA-3072 (RSASVE)",
+   "op": "decaps",
+   "run1_median_us": 1791.3645999999999,
+   "run2_median_us": 925.4508000000001,
+   "rel_diff": -0.4833822215756636
+  },
+  {
+   "algorithm": "ECDH P-256 (DHKEM)",
+   "op": "keygen",
+   "run1_median_us": 14.726849999999999,
+   "run2_median_us": 7.6865000000000006,
+   "rel_diff": -0.4780621789452598
+  },
+  {
+   "algorithm": "ECDH P-256 (DHKEM)",
+   "op": "encaps",
+   "run1_median_us": 77.7518,
+   "run2_median_us": 40.30195,
+   "rel_diff": -0.4816589455163739
+  },
+  {
+   "algorithm": "ECDH P-256 (DHKEM)",
+   "op": "decaps",
+   "run1_median_us": 59.56435,
+   "run2_median_us": 30.800800000000002,
+   "rel_diff": -0.48289874732117444
+  },
+  {
+   "algorithm": "X25519 (DHKEM)",
+   "op": "keygen",
+   "run1_median_us": 31.147399999999998,
+   "run2_median_us": 15.81185,
+   "rel_diff": -0.4923540969711757
+  },
+  {
+   "algorithm": "X25519 (DHKEM)",
+   "op": "encaps",
+   "run1_median_us": 70.13955,
+   "run2_median_us": 36.7088,
+   "rel_diff": -0.4766319430335667
+  },
+  {
+   "algorithm": "X25519 (DHKEM)",
+   "op": "decaps",
+   "run1_median_us": 38.35485,
+   "run2_median_us": 19.85035,
+   "rel_diff": -0.48245528270870575
+  },
+  {
+   "algorithm": "ML-KEM-512",
+   "op": "keygen",
+   "run1_median_us": 27.9219,
+   "run2_median_us": 14.458299999999998,
+   "rel_diff": -0.48218781673166955
+  },
+  {
+   "algorithm": "ML-KEM-512",
+   "op": "encaps",
+   "run1_median_us": 20.86535,
+   "run2_median_us": 10.851099999999999,
+   "rel_diff": -0.47994641834428853
+  },
+  {
+   "algorithm": "ML-KEM-512",
+   "op": "decaps",
+   "run1_median_us": 32.9978,
+   "run2_median_us": 17.066000000000003,
+   "rel_diff": -0.48281400578220357
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "op": "keygen",
+   "run1_median_us": 45.0873,
+   "run2_median_us": 23.3402,
+   "rel_diff": -0.4823331625535351
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "op": "encaps",
+   "run1_median_us": 29.924400000000002,
+   "run2_median_us": 15.49095,
+   "rel_diff": -0.4823304727914345
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "op": "decaps",
+   "run1_median_us": 46.738150000000005,
+   "run2_median_us": 24.159100000000002,
+   "rel_diff": -0.48309678496046593
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "op": "keygen",
+   "run1_median_us": 67.739,
+   "run2_median_us": 35.12705,
+   "rel_diff": -0.4814353621990287
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "op": "encaps",
+   "run1_median_us": 40.792,
+   "run2_median_us": 21.13515,
+   "rel_diff": -0.48188002549519515
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "op": "decaps",
+   "run1_median_us": 62.67184999999999,
+   "run2_median_us": 32.28789999999999,
+   "rel_diff": -0.48481016596765536
+  },
+  {
+   "algorithm": "X25519MLKEM768 (hybrid)",
+   "op": "keygen",
+   "run1_median_us": 78.14665,
+   "run2_median_us": 39.9145,
+   "rel_diff": -0.4892359429354938
+  },
+  {
+   "algorithm": "X25519MLKEM768 (hybrid)",
+   "op": "encaps",
+   "run1_median_us": 97.52000000000001,
+   "run2_median_us": 50.5977,
+   "rel_diff": -0.48115566037735846
+  },
+  {
+   "algorithm": "X25519MLKEM768 (hybrid)",
+   "op": "decaps",
+   "run1_median_us": 84.36295,
+   "run2_median_us": 43.4731,
+   "rel_diff": -0.4846896653092382
+  },
+  {
+   "algorithm": "RSA-2048 (PSS)",
+   "op": "keygen",
+   "run1_median_us": 42093.625100000005,
+   "run2_median_us": 19546.916449999997,
+   "rel_diff": -0.5356323813032678
+  },
+  {
+   "algorithm": "RSA-2048 (PSS)",
+   "op": "sign",
+   "run1_median_us": 659.0729,
+   "run2_median_us": 327.21975,
+   "rel_diff": -0.5035150891502291
+  },
+  {
+   "algorithm": "RSA-2048 (PSS)",
+   "op": "verify",
+   "run1_median_us": 20.4145,
+   "run2_median_us": 10.4153,
+   "rel_diff": -0.4898087143941806
+  },
+  {
+   "algorithm": "RSA-3072 (PSS)",
+   "op": "keygen",
+   "run1_median_us": 152465.77120000002,
+   "run2_median_us": 83383.08335,
+   "rel_diff": -0.45310293127615786
+  },
+  {
+   "algorithm": "RSA-3072 (PSS)",
+   "op": "sign",
+   "run1_median_us": 2060.4291000000003,
+   "run2_median_us": 930.35605,
+   "rel_diff": -0.548464904713295
+  },
+  {
+   "algorithm": "RSA-3072 (PSS)",
+   "op": "verify",
+   "run1_median_us": 74.83445,
+   "run2_median_us": 20.0806,
+   "rel_diff": -0.7316663648894326
+  },
+  {
+   "algorithm": "ECDSA P-256",
+   "op": "keygen",
+   "run1_median_us": 16.3265,
+   "run2_median_us": 7.8637999999999995,
+   "rel_diff": -0.5183413468900254
+  },
+  {
+   "algorithm": "ECDSA P-256",
+   "op": "sign",
+   "run1_median_us": 23.79905,
+   "run2_median_us": 12.2059,
+   "rel_diff": -0.48712658698561506
+  },
+  {
+   "algorithm": "ECDSA P-256",
+   "op": "verify",
+   "run1_median_us": 66.25980000000001,
+   "run2_median_us": 34.110600000000005,
+   "rel_diff": -0.48519917053779216
+  },
+  {
+   "algorithm": "Ed25519",
+   "op": "keygen",
+   "run1_median_us": 32.1147,
+   "run2_median_us": 15.9653,
+   "rel_diff": -0.5028662886466322
+  },
+  {
+   "algorithm": "Ed25519",
+   "op": "sign",
+   "run1_median_us": 34.1845,
+   "run2_median_us": 17.432199999999998,
+   "rel_diff": -0.49005543448053945
+  },
+  {
+   "algorithm": "Ed25519",
+   "op": "verify",
+   "run1_median_us": 77.20525,
+   "run2_median_us": 39.6475,
+   "rel_diff": -0.48646627010468846
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "op": "keygen",
+   "run1_median_us": 75.6662,
+   "run2_median_us": 39.192750000000004,
+   "rel_diff": -0.4820309464463657
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "op": "sign",
+   "run1_median_us": 383.6218,
+   "run2_median_us": 202.1915,
+   "rel_diff": -0.47294053674739034
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "op": "verify",
+   "run1_median_us": 80.179,
+   "run2_median_us": 41.45095,
+   "rel_diff": -0.48301986804524877
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "op": "keygen",
+   "run1_median_us": 144.6851,
+   "run2_median_us": 74.85945000000001,
+   "rel_diff": -0.4826042902828279
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "op": "sign",
+   "run1_median_us": 592.6091000000001,
+   "run2_median_us": 327.1368,
+   "rel_diff": -0.44797202742921105
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "op": "verify",
+   "run1_median_us": 123.73175,
+   "run2_median_us": 63.8198,
+   "rel_diff": -0.48420837820527074
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "op": "keygen",
+   "run1_median_us": 193.94594999999998,
+   "run2_median_us": 99.33335000000001,
+   "rel_diff": -0.48782972781849776
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "op": "sign",
+   "run1_median_us": 747.46955,
+   "run2_median_us": 383.06635,
+   "rel_diff": -0.4875157790708665
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "op": "verify",
+   "run1_median_us": 197.12009999999998,
+   "run2_median_us": 101.149,
+   "rel_diff": -0.4868661288219719
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128s",
+   "op": "keygen",
+   "run1_median_us": 16349.458149999999,
+   "run2_median_us": 8424.333299999998,
+   "rel_diff": -0.48473318059167614
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128s",
+   "op": "sign",
+   "run1_median_us": 124176.8333,
+   "run2_median_us": 64384.958,
+   "rel_diff": -0.48150587924519095
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128s",
+   "op": "verify",
+   "run1_median_us": 122.57165,
+   "run2_median_us": 65.3861,
+   "rel_diff": -0.46654793339242806
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128f",
+   "op": "keygen",
+   "run1_median_us": 257.71524999999997,
+   "run2_median_us": 137.2675,
+   "rel_diff": -0.4673675694395266
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128f",
+   "op": "sign",
+   "run1_median_us": 5986.51015,
+   "run2_median_us": 3111.5365,
+   "rel_diff": -0.4802420071065945
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128f",
+   "op": "verify",
+   "run1_median_us": 367.14585,
+   "run2_median_us": 191.32864999999998,
+   "rel_diff": -0.47887562939905226
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-256s",
+   "op": "keygen",
+   "run1_median_us": 16862.9158,
+   "run2_median_us": 8648.770700000001,
+   "rel_diff": -0.4871129760370385
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-256s",
+   "op": "sign",
+   "run1_median_us": 280594.33355,
+   "run2_median_us": 145079.91635,
+   "rel_diff": -0.4829549317176508
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-256s",
+   "op": "verify",
+   "run1_median_us": 368.25669999999997,
+   "run2_median_us": 195.0731,
+   "rel_diff": -0.47027956314168884
+  }
+ ]
+}

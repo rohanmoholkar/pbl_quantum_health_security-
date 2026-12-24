@@ -1,0 +1,146 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:38:22+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "matplotlib": "3.11.2",
+      "cryptography": "51.0.1"
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "3941db85de1a39113945985c63146a97120a16b8ff77cc4570ef0f19e9eb32fb"
+  },
+  "protocol": "impr_time",
+  "top": [
+    {
+      "feature": "Bwd Packet Length Min",
+      "mean_abs_shap": 1.63605535030365,
+      "sd": 0.4187973439693451,
+      "collinear_with": [
+        "Protocol"
+      ]
+    },
+    {
+      "feature": "Bwd Init Win Bytes",
+      "mean_abs_shap": 1.3995680809020996,
+      "sd": 0.1445920318365097,
+      "collinear_with": []
+    },
+    {
+      "feature": "Packet Length Min",
+      "mean_abs_shap": 0.6269059777259827,
+      "sd": 0.3069218099117279,
+      "collinear_with": [
+        "Fwd Packet Length Min",
+        "Protocol"
+      ]
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "mean_abs_shap": 0.5186384320259094,
+      "sd": 0.048567995429039,
+      "collinear_with": []
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "mean_abs_shap": 0.3991073668003082,
+      "sd": 0.116692915558815,
+      "collinear_with": [
+        "Bwd Segment Size Avg",
+        "Subflow Bwd Bytes"
+      ]
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "mean_abs_shap": 0.3616331219673157,
+      "sd": 0.03785140439867973,
+      "collinear_with": []
+    },
+    {
+      "feature": "Protocol",
+      "mean_abs_shap": 0.3511965870857239,
+      "sd": 0.20260898768901825,
+      "collinear_with": [
+        "Packet Length Min",
+        "Bwd Packet Length Min"
+      ]
+    },
+    {
+      "feature": "Active Min",
+      "mean_abs_shap": 0.338199645280838,
+      "sd": 0.04471273720264435,
+      "collinear_with": [
+        "Active Mean",
+        "Active Max"
+      ]
+    },
+    {
+      "feature": "FIN Flag Count",
+      "mean_abs_shap": 0.27172747254371643,
+      "sd": 0.07131689786911011,
+      "collinear_with": []
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "mean_abs_shap": 0.2576982378959656,
+      "sd": 0.23671403527259827,
+      "collinear_with": [
+        "Packet Length Min"
+      ]
+    },
+    {
+      "feature": "Fwd PSH Flags",
+      "mean_abs_shap": 0.251953125,
+      "sd": 0.056163057684898376,
+      "collinear_with": [
+        "PSH Flag Count"
+      ]
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "mean_abs_shap": 0.2393084019422531,
+      "sd": 0.05524364858865738,
+      "collinear_with": []
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "mean_abs_shap": 0.23610174655914307,
+      "sd": 0.0504964254796505,
+      "collinear_with": []
+    },
+    {
+      "feature": "Fwd Header Length",
+      "mean_abs_shap": 0.23311765491962433,
+      "sd": 0.10654433816671371,
+      "collinear_with": [
+        "Total Fwd Packet",
+        "ACK Flag Count"
+      ]
+    },
+    {
+      "feature": "Packet Length Std",
+      "mean_abs_shap": 0.2267104834318161,
+      "sd": 0.05469755828380585,
+      "collinear_with": [
+        "Packet Length Variance",
+        "Packet Length Max"
+      ]
+    }
+  ],
+  "spearman_between_seeds": 0.8785659704720038,
+  "top10_jaccard": 0.543956043956044,
+  "drop_top10": {
+    "f1_full": 0.9946206513536818,
+    "f1_without_top10": 0.9942703058613283,
+    "recall_without_top10": 0.9970821412123134
+  }
+}

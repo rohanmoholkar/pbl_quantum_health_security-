@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. It uses KDD Cup 99 (1999 traffic).
+# Superseded by research/ids/.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -54,7 +58,7 @@ acc = accuracy_score(y_test, y_pred)
 print(f"Model Accuracy: {acc * 100:.2f}%")
 
 # Create figures directory if it doesn't exist
-fig_dir = 'ieee_paper_latex/figures'
+fig_dir = 'ieee_paper_latex/figures/legacy'
 os.makedirs(fig_dir, exist_ok=True)
 
 # 1. Confusion Matrix

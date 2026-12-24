@@ -1,0 +1,57 @@
+OpenSSL 4.1.1 1 Dec 2026 load 3.13037109375
+KEM RSA-2048 (RSASVE)         keygen      20387.58 us  [17866.10, 24100.15] heap 33008
+KEM RSA-2048 (RSASVE)         encaps          9.73 us  [9.65, 10.04] heap 2640
+KEM RSA-2048 (RSASVE)         decaps        325.40 us  [324.49, 336.34] heap 12112
+KEM RSA-3072 (RSASVE)         keygen      72664.29 us  [61837.02, 84959.19] heap 45616
+KEM RSA-3072 (RSASVE)         encaps         19.29 us  [19.24, 19.62] heap 3536
+KEM RSA-3072 (RSASVE)         decaps        925.69 us  [925.53, 929.84] heap 16720
+KEM ECDH P-256 (DHKEM)        keygen          7.71 us  [7.61, 7.82] heap 3792
+KEM ECDH P-256 (DHKEM)        encaps         40.23 us  [40.12, 40.62] heap 5216
+KEM ECDH P-256 (DHKEM)        decaps         30.75 us  [30.71, 31.19] heap 5152
+KEM X25519 (DHKEM)            keygen         16.09 us  [15.72, 16.12] heap 880
+KEM X25519 (DHKEM)            encaps         36.76 us  [36.67, 36.93] heap 1408
+KEM X25519 (DHKEM)            decaps         19.84 us  [19.76, 19.95] heap 1376
+KEM ML-KEM-512                keygen         14.47 us  [14.42, 14.53] heap 5680
+KEM ML-KEM-512                encaps         10.78 us  [10.73, 10.83] heap 720
+KEM ML-KEM-512                decaps         17.04 us  [17.01, 17.09] heap 720
+KEM ML-KEM-768                keygen         23.28 us  [23.26, 23.31] heap 9264
+KEM ML-KEM-768                encaps         15.47 us  [15.45, 15.53] heap 720
+KEM ML-KEM-768                decaps         24.30 us  [24.11, 24.50] heap 720
+KEM ML-KEM-1024               keygen         35.09 us  [34.99, 35.17] heap 14128
+KEM ML-KEM-1024               encaps         21.02 us  [20.99, 21.12] heap 720
+KEM ML-KEM-1024               decaps         32.33 us  [32.12, 32.72] heap 720
+KEM X25519MLKEM768 (hybrid)   keygen         40.23 us  [39.80, 40.76] heap 10032
+KEM X25519MLKEM768 (hybrid)   encaps         50.73 us  [50.59, 51.04] heap 1072
+KEM X25519MLKEM768 (hybrid)   decaps         43.62 us  [43.49, 44.28] heap 1040
+SIG RSA-2048 (PSS)            keygen      19841.98 us  [17589.96, 25961.94] heap 33008
+SIG RSA-2048 (PSS)            sign          326.52 us  [326.35, 331.80] heap 13312
+SIG RSA-2048 (PSS)            verify         10.48 us  [10.39, 10.55] heap 4096
+SIG RSA-3072 (PSS)            keygen      73620.63 us  [68008.54, 97506.10] heap 45616
+SIG RSA-3072 (PSS)            sign          930.62 us  [927.46, 942.62] heap 18048
+SIG RSA-3072 (PSS)            verify         20.04 us  [20.03, 20.49] heap 5248
+SIG ECDSA P-256               keygen          7.83 us  [7.76, 7.94] heap 3792
+SIG ECDSA P-256               sign           12.23 us  [12.17, 12.27] heap 3008
+SIG ECDSA P-256               verify         34.18 us  [34.06, 44.72] heap 5984
+SIG Ed25519                   keygen         16.28 us  [15.89, 16.69] heap 1008
+SIG Ed25519                   sign           17.38 us  [16.90, 17.94] heap 1120
+SIG Ed25519                   verify         39.21 us  [38.83, 41.04] heap 1120
+SIG ML-DSA-44                 keygen         39.12 us  [39.06, 39.15] heap 42352
+SIG ML-DSA-44                 sign          192.65 us  [186.25, 202.05] heap 68192
+SIG ML-DSA-44                 verify         41.38 us  [41.24, 41.44] heap 51808
+SIG ML-DSA-65                 keygen         74.67 us  [74.65, 74.81] heap 77168
+SIG ML-DSA-65                 sign          334.40 us  [331.42, 337.01] heap 100960
+SIG ML-DSA-65                 verify         63.72 us  [63.59, 63.89] heap 68192
+SIG ML-DSA-87                 keygen         99.49 us  [99.37, 101.07] heap 116080
+SIG ML-DSA-87                 sign          411.46 us  [351.20, 444.02] heap 150368
+SIG ML-DSA-87                 verify        101.22 us  [101.12, 107.05] heap 101216
+SIG SLH-DSA-SHA2-128s         keygen       8441.10 us  [8414.33, 8815.21] heap 1664
+SIG SLH-DSA-SHA2-128s         sign        64231.69 us  [64148.02, 66636.15] heap 3456
+SIG SLH-DSA-SHA2-128s         verify         66.37 us  [63.31, 66.76] heap 3056
+SIG SLH-DSA-SHA2-128f         keygen        133.55 us  [132.72, 135.01] heap 1664
+SIG SLH-DSA-SHA2-128f         sign         3087.18 us  [3078.08, 3136.94] heap 3456
+SIG SLH-DSA-SHA2-128f         verify        185.90 us  [181.30, 199.86] heap 3056
+SIG SLH-DSA-SHA2-256s         keygen       8650.15 us  [8633.70, 8934.61] heap 1664
+SIG SLH-DSA-SHA2-256s         sign       143196.81 us  [143091.38, 146997.96] heap 3920
+SIG SLH-DSA-SHA2-256s         verify        188.85 us  [184.83, 199.36] heap 3168
+consistency {'sum_of_primitives_us': 164.6806, 'protocol_measured_us': 174.23867227574974, 'ratio': 0.9451437952843031, 'ok': True, 'note': 'classical handshake: 2 X25519 key generations, 2 exchanges, 2 ECDSA signatures, 2 verifications; DHKEM decapsulation includes a KDF'}
+FIPS size check: OK

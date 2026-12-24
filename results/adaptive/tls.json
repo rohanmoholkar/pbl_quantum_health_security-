@@ -1,0 +1,152 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:56:04+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "matplotlib": "3.11.2",
+      "cryptography": "51.0.1"
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "cde8cdad2c6d7fc928f2c8ab1a44faa300c43734df363462d179d48bb3f5b783"
+  },
+  "kind": "CPU time and bytes MEASURED in memory; model_ms is a MODEL (fibre delay 4.9 us/km, TCP initial window 10 x 1460 B)",
+  "skipped": "",
+  "rows": [
+    {
+      "group": "X25519",
+      "auth": "ECDSA P-256",
+      "handshakes": 13811,
+      "cpu_median_us": 214.7,
+      "cpu_p5_us": 213.8,
+      "cpu_p95_us": 223.3,
+      "client_bytes": 315,
+      "server_bytes": 666,
+      "certificate_bytes": 295,
+      "extra_rtts": 0,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 5.1187,
+        "50 km, 100 Mbit/s": 1.27318,
+        "500 km, 2 Mbit/s": 13.938699999999999,
+        "500 km, 100 Mbit/s": 10.09318
+      }
+    },
+    {
+      "group": "X25519",
+      "auth": "RSA-2048",
+      "handshakes": 5931,
+      "cpu_median_us": 498.8,
+      "cpu_p5_us": 496.5,
+      "cpu_p95_us": 515.5,
+      "client_bytes": 315,
+      "server_bytes": 1247,
+      "certificate_bytes": 691,
+      "extra_rtts": 0,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 7.7268,
+        "50 km, 100 Mbit/s": 1.6037599999999999,
+        "500 km, 2 Mbit/s": 16.546799999999998,
+        "500 km, 100 Mbit/s": 10.423759999999998
+      }
+    },
+    {
+      "group": "X25519MLKEM768",
+      "auth": "ECDSA P-256",
+      "handshakes": 10095,
+      "cpu_median_us": 296.7,
+      "cpu_p5_us": 294.0,
+      "cpu_p95_us": 304.3,
+      "client_bytes": 1499,
+      "server_bytes": 1753,
+      "certificate_bytes": 294,
+      "extra_rtts": 0,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 14.284699999999999,
+        "50 km, 100 Mbit/s": 1.53686,
+        "500 km, 2 Mbit/s": 23.1047,
+        "500 km, 100 Mbit/s": 10.35686
+      }
+    },
+    {
+      "group": "MLKEM768",
+      "auth": "ML-DSA-44",
+      "handshakes": 7111,
+      "cpu_median_us": 371.4,
+      "cpu_p5_us": 297.5,
+      "cpu_p95_us": 697.6,
+      "client_bytes": 1467,
+      "server_bytes": 7667,
+      "certificate_bytes": 3891,
+      "extra_rtts": 0,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 37.8874,
+        "50 km, 100 Mbit/s": 2.0821199999999997,
+        "500 km, 2 Mbit/s": 46.7074,
+        "500 km, 100 Mbit/s": 10.902119999999998
+      }
+    },
+    {
+      "group": "X25519MLKEM768",
+      "auth": "ML-DSA-65",
+      "handshakes": 4597,
+      "cpu_median_us": 589.6,
+      "cpu_p5_us": 439.0,
+      "cpu_p95_us": 1102.2,
+      "client_bytes": 1499,
+      "server_bytes": 10117,
+      "certificate_bytes": 5420,
+      "extra_rtts": 0,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 48.03359999999999,
+        "50 km, 100 Mbit/s": 2.4988799999999998,
+        "500 km, 2 Mbit/s": 56.85359999999999,
+        "500 km, 100 Mbit/s": 11.31888
+      }
+    },
+    {
+      "group": "MLKEM1024",
+      "auth": "ML-DSA-87",
+      "handshakes": 4291,
+      "cpu_median_us": 640.3,
+      "cpu_p5_us": 494.5,
+      "cpu_p95_us": 1153.7,
+      "client_bytes": 1851,
+      "server_bytes": 13841,
+      "certificate_bytes": 7378,
+      "extra_rtts": 0,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 64.3883,
+        "50 km, 100 Mbit/s": 2.87566,
+        "500 km, 2 Mbit/s": 73.2083,
+        "500 km, 100 Mbit/s": 11.695659999999998
+      }
+    },
+    {
+      "group": "X25519MLKEM768",
+      "auth": "SLH-DSA-SHA2-128f",
+      "handshakes": 830,
+      "cpu_median_us": 3579.6,
+      "cpu_p5_us": 3561.6,
+      "cpu_p95_us": 3628.4,
+      "client_bytes": 1435,
+      "server_bytes": 35794,
+      "certificate_bytes": 17274,
+      "extra_rtts": 1,
+      "model_ms": {
+        "50 km, 2 Mbit/s": 153.9656,
+        "50 km, 100 Mbit/s": 8.02792,
+        "500 km, 2 Mbit/s": 167.19559999999998,
+        "500 km, 100 Mbit/s": 21.25792
+      }
+    }
+  ]
+}
