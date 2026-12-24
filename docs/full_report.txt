@@ -1,3 +1,6 @@
+NOTE (December 2026): superseded, kept for history. This early report contains promotional and unsupported claims
+(for example "guaranteed", "zero fraud") and equates digital health identity with Aadhaar. See docs/RESEARCH_AUDIT.md.
+
 1.3 The Digital Health Imperative 
 The rapid digital transformation of healthcare in India is critical for accessibility and 
 efficiency18. However, this shift simultaneously creates a massive, centralized target—an 
