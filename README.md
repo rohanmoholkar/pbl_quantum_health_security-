@@ -49,31 +49,12 @@ Health records stay sensitive for decades, so traffic recorded today could be de
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph HIU["Requesting hospital (HIU)"]
-        IDS["Intrusion detection<br/>(advisory only)"]
-        G1["Gateway"]
-    end
-    CM["Consent manager"]
-    Q["QKD link and key stores<br/>+ reservation policy<br/>(simulated)"]
-    subgraph HIP["Hospital holding the record (HIP)"]
-        G2["Gateway"]
-        R[("Encrypted records<br/>AES-256-GCM")]
-    end
-    L["Consent ledger<br/>(salted commitments only)"]
-    IDS --- G1
-    G1 -- "consent request" --> CM
-    CM -- "signed consent" --> G2
-    G1 <== "ML-KEM-768 + X25519,<br/>plus QKD key if granted" ==> G2
-    G1 -.- Q
-    Q -.- G2
-    G2 --- R
-    G2 --> L
-    style Q stroke-dasharray: 5 5
-```
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture_dark.svg">
+<img width="100%" alt="Architecture. The requesting hospital asks the consent manager, which sends a signed consent to the hospital holding the record. The two gateways agree on a key with ML-KEM-768 and X25519, plus a QKD key if the reservation policy grants one. The holding hospital writes salted commitments to the consent ledger. Intrusion detection only raises alerts. The QKD link is simulated." src="docs/assets/architecture_light.svg">
+</picture>
 
-Every session uses post-quantum and classical keys. The policy decides which sessions also receive a QKD key. Dashed parts are simulated.
+Every session uses post-quantum and classical keys. The policy decides which sessions also receive a QKD key. The dashed part is simulated.
 
 | Layer | Built with | Role |
 |---|---|---|

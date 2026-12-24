@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 305" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker></defs>
+<rect x="10" y="92" width="250" height="203" rx="10" fill="#f6f8fa" stroke="#e4e4e4" stroke-width="1.2"/>
+<text x="135" y="281" font-size="12.5" fill="#59636e" font-weight="600" text-anchor="middle">Requesting hospital (HIU)</text>
+<rect x="620" y="92" width="250" height="203" rx="10" fill="#f6f8fa" stroke="#e4e4e4" stroke-width="1.2"/>
+<text x="745" y="281" font-size="12.5" fill="#59636e" font-weight="600" text-anchor="middle">Hospital holding the record (HIP)</text>
+<path d="M245 118 H278 V42 H328" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M550 42 H602 V118 H633" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M745 108 V67" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M249 137 H631" fill="none" stroke="#257de0" stroke-width="3.2" marker-start="url(#b)" marker-end="url(#b)"/>
+<path d="M245 153 H292 V218 H330" fill="none" stroke="#f47230" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M635 153 H588 V218 H550" fill="none" stroke="#f47230" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M135 162 V188" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M745 188 V164" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="25" y="108" width="220" height="54" rx="7" fill="#ffffff" stroke="#59636e" stroke-width="1.4"/>
+<text x="135.0" y="139.5" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">Gateway</text>
+<rect x="25" y="190" width="220" height="56" rx="7" fill="#ffffff" stroke="#59636e" stroke-width="1.4"/>
+<text x="135.0" y="215.0" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">Intrusion detection</text>
+<text x="135.0" y="232.0" font-size="12" fill="#59636e" font-weight="400" text-anchor="middle">alerts only, blocks nothing</text>
+<rect x="635" y="108" width="220" height="54" rx="7" fill="#ffffff" stroke="#59636e" stroke-width="1.4"/>
+<text x="745.0" y="139.5" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">Gateway</text>
+<rect x="635" y="190" width="220" height="56" rx="7" fill="#ffffff" stroke="#59636e" stroke-width="1.4"/>
+<text x="745.0" y="215.0" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">Encrypted records</text>
+<text x="745.0" y="232.0" font-size="12" fill="#59636e" font-weight="400" text-anchor="middle">AES-256-GCM</text>
+<rect x="330" y="17" width="220" height="50" rx="7" fill="#ffffff" stroke="#59636e" stroke-width="1.4"/>
+<text x="440.0" y="46.5" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">Consent manager</text>
+<rect x="635" y="17" width="220" height="48" rx="7" fill="#ffffff" stroke="#59636e" stroke-width="1.4"/>
+<text x="745.0" y="38.0" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">Consent ledger</text>
+<text x="745.0" y="55.0" font-size="12" fill="#59636e" font-weight="400" text-anchor="middle">salted commitments only</text>
+<rect x="330" y="188" width="220" height="60" rx="7" fill="#ffffff" stroke="#f47230" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="440.0" y="215.0" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">QKD link and key stores</text>
+<text x="440.0" y="232.0" font-size="12" fill="#59636e" font-weight="400" text-anchor="middle">reservation policy (simulated)</text>
+<text x="286" y="88" font-size="12" fill="#59636e" font-weight="400" text-anchor="start">consent request</text>
+<text x="594" y="88" font-size="12" fill="#59636e" font-weight="400" text-anchor="end">signed consent</text>
+<text x="440" y="126" font-size="13.5" fill="#191919" font-weight="600" text-anchor="middle">ML-KEM-768 + X25519</text>
+<text x="440" y="157" font-size="12" fill="#59636e" font-weight="400" text-anchor="middle">plus a QKD key if the policy grants it</text>
+</svg>

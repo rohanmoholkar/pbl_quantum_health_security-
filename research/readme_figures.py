@@ -1,4 +1,4 @@
-"""Two charts for README.md, light and dark, drawn from results/.   python research/readme_figures.py"""
+"""Charts (from results/) and architecture diagram for README.md, light and dark.   python research/readme_figures.py"""
 import os, sys
 import matplotlib
 matplotlib.use("Agg")
@@ -47,7 +47,30 @@ def unseen(mode, c):
     save(fig, f"unseen_attacks_{mode}")
 
 
+def architecture(mode, c):
+    fill = dict(light="#f6f8fa", dark="#151b23")[mode]; o = []
+    def text(x, y, t, size=13, color=c["ink"], weight="400", anchor="middle"): o.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{t}</text>')
+    def box(x, y, w, h, title, sub=None, edge=c["ink2"], dash="", bg=c["bg"]):
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{bg}" stroke="{edge}" stroke-width="1.4"{dash}/>'); m = x + w / 2
+        text(m, y + h / 2 + (4.5 if sub is None else -3), title, 13.5, weight="600")
+        if sub: text(m, y + h / 2 + 14, sub, 12, c["ink2"])
+    def line(d, col, w=1.6, extra=""): o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}"{extra}/>')
+    arrow = lambda k: f' marker-end="url(#{k})"'; dash = ' stroke-dasharray="5 4"'
+    for x, t in ((10, "Requesting hospital (HIU)"), (620, "Hospital holding the record (HIP)")):
+        o.append(f'<rect x="{x}" y="92" width="250" height="203" rx="10" fill="{fill}" stroke="{c["grid"]}" stroke-width="1.2"/>'); text(x + 125, 281, t, 12.5, c["ink2"], "600")
+    line("M245 118 H278 V42 H328", c["ink2"], extra=arrow("g")); line("M550 42 H602 V118 H633", c["ink2"], extra=arrow("g")); line("M745 108 V67", c["ink2"], extra=arrow("g"))
+    line("M249 137 H631", c["blue"], 3.2, ' marker-start="url(#b)" marker-end="url(#b)"')
+    line("M245 153 H292 V218 H330", c["orange"], extra=dash); line("M635 153 H588 V218 H550", c["orange"], extra=dash); line("M135 162 V188", c["ink2"], extra=arrow("g")); line("M745 188 V164", c["ink2"], extra=arrow("g"))
+    box(25, 108, 220, 54, "Gateway"); box(25, 190, 220, 56, "Intrusion detection", "alerts only, blocks nothing"); box(635, 108, 220, 54, "Gateway"); box(635, 190, 220, 56, "Encrypted records", "AES-256-GCM")
+    box(330, 17, 220, 50, "Consent manager"); box(635, 17, 220, 48, "Consent ledger", "salted commitments only"); box(330, 188, 220, 60, "QKD link and key stores", "reservation policy (simulated)", c["orange"], dash)
+    text(286, 88, "consent request", 12, c["ink2"], anchor="start"); text(594, 88, "signed consent", 12, c["ink2"], anchor="end")
+    text(440, 126, "ML-KEM-768 + X25519", 13.5, weight="600"); text(440, 157, "plus a QKD key if the policy grants it", 12, c["ink2"])
+    mark = lambda i, col, z: f'<marker id="{i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="{z}" markerHeight="{z}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{col}"/></marker>'
+    with open(f"{OUT}/architecture_{mode}.svg", "w") as f:
+        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 305" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><defs>{mark("g", c["ink2"], 7)}{mark("b", c["blue"], 4.2)}</defs>\n' + "\n".join(o) + "\n</svg>\n")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for m, c in MODE.items(): style(c); policy(m, c); unseen(m, c)
+    for m, c in MODE.items(): style(c); policy(m, c); unseen(m, c); architecture(m, c)
     print("wrote", sorted(os.listdir(OUT)))
