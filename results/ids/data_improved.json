@@ -1,0 +1,51 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:09:49+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "matplotlib": "3.11.2",
+      "cryptography": "51.0.1"
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "3941db85de1a39113945985c63146a97120a16b8ff77cc4570ef0f19e9eb32fb"
+  },
+  "dataset": "improved",
+  "rows": 2099976,
+  "features": 83,
+  "categorical": [],
+  "sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+  "constant_features": [],
+  "nan_cells": 10,
+  "duplicate_feature_rows": 263368,
+  "attack_rows": 505431,
+  "feature_vectors_with_conflicting_binary_label": 7,
+  "labels": {
+    "BENIGN": 1594545,
+    "Portscan": 159066,
+    "DoS Hulk": 158468,
+    "DDoS": 95144,
+    "Infiltration - Portscan": 71767,
+    "DoS GoldenEye": 7567,
+    "FTP-Patator": 3972,
+    "DoS Slowloris": 3859,
+    "SSH-Patator": 2961,
+    "DoS Slowhttptest": 1740,
+    "Botnet": 736,
+    "Web Attack - Brute Force": 73,
+    "Infiltration": 36,
+    "Web Attack - XSS": 18,
+    "Web Attack - SQL Injection": 13,
+    "Heartbleed": 11
+  },
+  "attempted_relabelled_benign": 11979
+}

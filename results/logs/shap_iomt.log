@@ -1,0 +1,11 @@
+iomt_time {'protocol': 'iomt_time', 'spearman_between_seeds': 0.8939763410057097, 'top10_jaccard': 0.5810855810855811, 'drop_top10': {'f1_full': 0.9994608512874196, 'f1_without_top10': 0.9992785005282177, 'recall_without_top10': 0.9994388239766824}}
+   {'feature': np.str_('ctx_src_pkts_s'), 'mean_abs_shap': 2.403675079345703, 'sd': 0.18233564496040344, 'collinear_with': []}
+   {'feature': np.str_('ctx_src_flows_s'), 'mean_abs_shap': 1.3773703575134277, 'sd': 0.11029393970966339, 'collinear_with': []}
+   {'feature': np.str_('ctx_dst_pkts_s'), 'mean_abs_shap': 0.9160677194595337, 'sd': 0.390318363904953, 'collinear_with': []}
+   {'feature': np.str_('hh_dst_heavy_senders_s'), 'mean_abs_shap': 0.49806708097457886, 'sd': 0.404050350189209, 'collinear_with': ['hh_dst_heavy_senders_10s']}
+   {'feature': np.str_('conn_state'), 'mean_abs_shap': 0.41955047845840454, 'sd': 0.15796545147895813, 'collinear_with': []}
+   {'feature': np.str_('id_mac_arp_replies_60s'), 'mean_abs_shap': 0.41429057717323303, 'sd': 0.11190125346183777, 'collinear_with': []}
+   {'feature': np.str_('first_payload_entropy'), 'mean_abs_shap': 0.3974848687648773, 'sd': 0.07183396816253662, 'collinear_with': []}
+   {'feature': np.str_('id_dst_ipmac_mismatch_share'), 'mean_abs_shap': 0.3550129234790802, 'sd': 0.04809030517935753, 'collinear_with': []}
+   {'feature': np.str_('pair_syn_60s'), 'mean_abs_shap': 0.349178284406662, 'sd': 0.06194629520177841, 'collinear_with': ['pair_syn_per_port_60s', 'sess_attempts_60s', 'pair_syn_10s', 'pair_syn_per_port_10s']}
+   {'feature': np.str_('ctx_dst_top_src_share'), 'mean_abs_shap': 0.3459050953388214, 'sd': 0.16419057548046112, 'collinear_with': []}

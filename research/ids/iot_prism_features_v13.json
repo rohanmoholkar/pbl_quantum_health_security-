@@ -1,0 +1,1696 @@
+{
+ "release": "1.3",
+ "analysis_prefixes": [
+  "ctx_all_",
+  "st_"
+ ],
+ "columns": {
+  "record_id": {
+   "role": "identifier"
+  },
+  "capture": {
+   "role": "identifier"
+  },
+  "piece": {
+   "role": "identifier"
+  },
+  "proto": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "svc": {
+   "role": "feature",
+   "group": "sender_fingerprint",
+   "window_s": 0,
+   "tags": []
+  },
+  "duration": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": []
+  },
+  "pkts": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "pkts_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "pkts_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "bytes_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "bytes_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "payload_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "payload_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "len_min": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "tool_constant"
+   ]
+  },
+  "len_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "len_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "len_std": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "len_fwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "len_bwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_mean": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_std": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_min": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_max": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_fwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_bwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "hdr_len_mean": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "syn_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "synack_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive"
+   ]
+  },
+  "ack_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "fin_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "rst_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "rst_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "psh_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "urg_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "ece_cnt": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "cwr_cnt": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "null_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "xmas_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "synfin_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "finonly_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "init_win_fwd": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "init_win_bwd": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "frag_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "df_share": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "ttl_std": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_echo_req": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_echo_rep": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_unreach": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_other": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "first_payload_fwd": {
+   "role": "feature",
+   "group": "sender_fingerprint",
+   "window_s": 0,
+   "tags": [
+    "tool_constant"
+   ]
+  },
+  "first_payload_entropy": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "zero_payload_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "http_reqs": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "http_post": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "http_uri_len_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_sql": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_xss": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_shell": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_traversal": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_pct": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_body_bytes": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "http_2xx": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "http_4xx": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "http_5xx": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "dns_queries": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "dns_responses": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "dns_nxdomain": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "dns_answers": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "arp_req": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": []
+  },
+  "arp_rep": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": []
+  },
+  "arp_gratuitous": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_connect": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_connack": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_publish": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_subscribe": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_pingreq": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_disconnect": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_malformed": {
+   "role": "feature",
+   "group": "mqtt_malformed",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "app_mqtt_refused": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_gre_type": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_gre_inner_proto": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_icmp_quoted_proto": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_icmp_quoted_svc": {
+   "role": "feature",
+   "group": "sender_fingerprint",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_auth_prompt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "app_auth_fail": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "app_http_hdr_lines": {
+   "role": "feature",
+   "group": "sender_fingerprint",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "app_http_incomplete": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "app_http_no_ua": {
+   "role": "feature",
+   "group": "sender_fingerprint",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "pkts_per_s": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "bytes_per_s": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": []
+  },
+  "bwd_fwd_pkt_ratio": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive"
+   ]
+  },
+  "dns_resp_without_query": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "lookahead_1s"
+   ]
+  },
+  "handshake": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "history_dependent",
+    "lookahead_1s"
+   ]
+  },
+  "conn_state": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "history_dependent",
+    "lookahead_1s"
+   ]
+  },
+  "pkts_wire": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "pkts_wire_per_s": {
+   "role": "feature",
+   "group": "xdir_timing",
+   "window_s": 0,
+   "tags": []
+  },
+  "payload_fwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "payload_fwd_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "iat_fwd_std": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_fwd_min": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_fwd_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "duration_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "ttl_change_fwd": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "payload_bwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "payload_bwd_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_bwd_std": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_bwd_min": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "iat_bwd_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive"
+   ]
+  },
+  "duration_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "ttl_change_bwd": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": []
+  },
+  "payload_std": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "superframe_sensitive",
+    "tool_constant"
+   ]
+  },
+  "app_mqtt_cut": {
+   "role": "feature",
+   "group": "mqtt_malformed",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "dns_private_answer": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "icmp_code_max": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "ip6": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "tcp_retx_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "tcp_retx_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "flow_age_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "ctx_dst_n_dport_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_dst_pkts_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_n_src": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_src_entropy": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_top_src_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_syn_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_synack_per_syn": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": [
+    "offset_sensitive"
+   ]
+  },
+  "ctx_dst_rst_out_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_icmp_rep_per_req": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": [
+    "offset_sensitive"
+   ]
+  },
+  "ctx_dst_frag_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_dst_n_src_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_dst_flows_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_pkts_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_n_dst": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_n_dport": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_odd_flag_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_syn_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_echo_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_arp_req_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_n_dst_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_src_n_dport_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_src_flows_s": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_failed_share_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": [
+    "lookahead_1s"
+   ]
+  },
+  "id_src_ipmac_mismatch_share": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "id_dst_ipmac_mismatch_share": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "id_arp_conflict": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "id_arp_unsolicited": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "id_arp_unsolicited_tol": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "l2_sensor",
+    "lookahead_1s"
+   ]
+  },
+  "id_ttl_dev_share": {
+   "role": "feature",
+   "group": "stack",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor",
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "id_dns_unmatched": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "l2_sensor"
+   ]
+  },
+  "id_dns_unmatched_tol": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "offset_sensitive",
+    "l2_sensor",
+    "lookahead_1s"
+   ]
+  },
+  "id_dns_duplicate": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "id_dns_answer_changed": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor",
+    "history_dependent",
+    "snaplen_sensitive"
+   ]
+  },
+  "id_mac_conflicting_claims_60s": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 60,
+   "tags": [
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "id_mac_relay_share_10s": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 10,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "hh_dst_heavy_senders_10s": {
+   "role": "feature",
+   "group": "hh",
+   "window_s": 10,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "hh_dst_heavy_senders_s": {
+   "role": "feature",
+   "group": "hh",
+   "window_s": 1,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "hh_dst_active_senders_s": {
+   "role": "feature",
+   "group": "hh",
+   "window_s": 1,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "hh_dst_sync_senders_s": {
+   "role": "feature",
+   "group": "hh",
+   "window_s": 1,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "pair_syn_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "pair_ndport_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "pair_syn_per_port_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "pair_synack_share_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "pair_rst_share_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "pair_syn_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "pair_ndport_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "pair_syn_per_port_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "pair_sweep_max_targets_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "pair_dst_never_active": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "pair_src_darknet_share_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "sess_attempts_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "sess_short_hs_share_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent",
+    "lookahead_1s"
+   ]
+  },
+  "sess_mqtt_connect_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "sess_mqtt_publish_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "flow_pkts_fwd_cum": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "flow_pkts_bwd_cum": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "flow_payload_fwd_cum": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "flow_payload_bwd_cum": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent",
+    "chain_drift"
+   ]
+  },
+  "flow_fin_seen": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "flow_rst_seen": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "ctx_dst_syn_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_dst_failed_share_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": [
+    "lookahead_1s"
+   ]
+  },
+  "ctx_dst_halfopen_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent",
+    "lookahead_1s"
+   ]
+  },
+  "ctx_dst_mqtt_connect_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_dst_mqtt_publish_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "ctx_dst_mqtt_refused_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": []
+  },
+  "tcp_zero_win_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "tcp_zero_win_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "id_fwd_src_macs": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 0,
+   "tags": [
+    "l2_sensor"
+   ]
+  },
+  "payload_repeat_share_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "tool_constant"
+   ]
+  },
+  "payload_entropy_fwd_mean": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "payload_entropy_fwd_min": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "frag_orphan_share": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "frag_small_cnt": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_ts_mask_req": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_time_exceeded": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "icmp_redirect": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_tls_client_hello": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_tls_alert": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_ssh_banner": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "app_mqtt_keepalive": {
+   "role": "feature",
+   "group": "sender_fingerprint",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive",
+    "tool_constant"
+   ]
+  },
+  "app_mqtt_clean_session": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive",
+    "tool_constant"
+   ]
+  },
+  "app_mqtt_publish_bytes": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "tool_constant"
+   ]
+  },
+  "sess_http_reqs_10s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 10,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "sess_http_4xx_share_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent",
+    "snaplen_sensitive"
+   ]
+  },
+  "id_mac_arp_replies_60s": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 60,
+   "tags": [
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "id_mac_gratuitous_60s": {
+   "role": "feature",
+   "group": "l2",
+   "window_s": 60,
+   "tags": [
+    "l2_sensor",
+    "history_dependent"
+   ]
+  },
+  "tcp_dup_ack_fwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "tcp_dup_ack_bwd": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": []
+  },
+  "ctx_src_dport_entropy": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "ctx_src_dst_entropy": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 1,
+   "tags": []
+  },
+  "dns_qtype": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive",
+    "tool_constant"
+   ]
+  },
+  "ctx_src_dns_nxdomain_share_60s": {
+   "role": "feature",
+   "group": "windowed",
+   "window_s": 60,
+   "tags": [
+    "history_dependent"
+   ]
+  },
+  "http_uri_entropy": {
+   "role": "feature",
+   "group": "record",
+   "window_s": 0,
+   "tags": [
+    "snaplen_sensitive"
+   ]
+  },
+  "id_dns_answer_changed_chain": {
+   "role": "analysis"
+  },
+  "label": {
+   "role": "ground_truth"
+  },
+  "label_capture": {
+   "role": "ground_truth"
+  },
+  "label_behaviour": {
+   "role": "ground_truth"
+  },
+  "label_rule": {
+   "role": "ground_truth"
+  },
+  "victim_effect": {
+   "role": "ground_truth"
+  },
+  "attack_response": {
+   "role": "ground_truth"
+  },
+  "attack_response_udp": {
+   "role": "ground_truth"
+  },
+  "attacker_involved": {
+   "role": "ground_truth"
+  },
+  "attacker_background": {
+   "role": "ground_truth"
+  },
+  "background_service": {
+   "role": "ground_truth"
+  },
+  "relayed_pkts": {
+   "role": "ground_truth"
+  },
+  "own_pkts": {
+   "role": "ground_truth"
+  },
+  "attack_pkt_share": {
+   "role": "ground_truth"
+  },
+  "n_attackers_1s": {
+   "role": "ground_truth"
+  },
+  "n_attackers_10s": {
+   "role": "ground_truth"
+  },
+  "r2_window_match": {
+   "role": "ground_truth"
+  },
+  "r2_record_match": {
+   "role": "ground_truth"
+  },
+  "att_peer_pkts_s": {
+   "role": "ground_truth"
+  },
+  "att_peer_pkts_11s": {
+   "role": "ground_truth"
+  },
+  "peer_attacked_5s": {
+   "role": "ground_truth"
+  },
+  "target_under_attack": {
+   "role": "ground_truth"
+  },
+  "split": {
+   "role": "sampling"
+  },
+  "sample_weight": {
+   "role": "sampling"
+  },
+  "minute": {
+   "role": "sampling"
+  },
+  "history_s": {
+   "role": "sampling"
+  },
+  "history_incomplete": {
+   "role": "sampling"
+  },
+  "lookahead_s": {
+   "role": "sampling"
+  },
+  "lookahead_incomplete": {
+   "role": "sampling"
+  },
+  "resp_lookback_s": {
+   "role": "sampling"
+  },
+  "refs_incomplete": {
+   "role": "sampling"
+  },
+  "binding_known_share": {
+   "role": "sampling"
+  },
+  "chain_id": {
+   "role": "sampling"
+  },
+  "chain_age_s": {
+   "role": "sampling"
+  },
+  "release": {
+   "role": "sampling"
+  },
+  "dir_basis": {
+   "role": "eval_key"
+  },
+  "src_ip": {
+   "role": "eval_key"
+  },
+  "dst_ip": {
+   "role": "eval_key"
+  },
+  "src_mac": {
+   "role": "eval_key"
+  },
+  "dst_mac": {
+   "role": "eval_key"
+  },
+  "sport": {
+   "role": "eval_key"
+  },
+  "dport": {
+   "role": "eval_key"
+  },
+  "ts0": {
+   "role": "eval_key"
+  },
+  "first_frame": {
+   "role": "eval_key"
+  },
+  "last_frame": {
+   "role": "eval_key"
+  },
+  "dir_from_history": {
+   "role": "eval_key"
+  },
+  "flow_id": {
+   "role": "eval_key"
+  },
+  "tuple_id": {
+   "role": "eval_key"
+  },
+  "slice": {
+   "role": "eval_key"
+  },
+  "superframe_share": {
+   "role": "eval_key"
+  },
+  "trunc_share": {
+   "role": "eval_key"
+  },
+  "side0_pkts": {
+   "role": "eval_key"
+  },
+  "side1_pkts": {
+   "role": "eval_key"
+  }
+ },
+ "groups": [
+  "hh",
+  "l2",
+  "mqtt_malformed",
+  "record",
+  "sender_fingerprint",
+  "stack",
+  "windowed",
+  "xdir_timing"
+ ],
+ "tags": {
+  "offset_sensitive": "depends on which side of the tap stamps a packet first (request / reply order within a second); the per-capture tap offset differs",
+  "l2_sensor": "needs a sensor on the hosts' layer-2 segment (MAC addresses, both directions of every flow)",
+  "history_dependent": "needs up to 60 s (or the whole capture) of earlier traffic; truncated in recordings of about a minute (history_incomplete)",
+  "chain_drift": "compares with a reference kept for the whole chain (first TTL, first sighting of an address), or counts from the start of the chain (cumulative flow counters): drifts with the age of the chain also when the 60-s history is complete; not a default input of the main benchmark of captures that run for hours",
+  "superframe_sensitive": "counts captured frames; a capture taken after segmentation offload holds coalesced frames (key file: superframe_share), whose share differs per capture",
+  "lookahead_1s": "includes the second after the record's own (connection state of the flow): known 3 s after the record starts, not 2 s",
+  "snaplen_sensitive": "read from the captured bytes of a packet; a capture with a short snap length (key file: trunc_share) cuts them, so the value differs between datasets for the same traffic",
+  "tool_constant": "a constant of the sender's tool or client (payload size, repeated payload, keep-alive value, client-id length): it can identify the tool rather than the attack"
+ }
+}
