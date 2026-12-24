@@ -4,7 +4,7 @@ import random
 import numpy as np
 import joblib
 
-app = Flask(__name__, static_folder='.', static_url_path='')
+app = Flask(__name__, static_folder='web', static_url_path='')
 
 print("=== Booting Full-Stack AI Defense Server (CICIDS2017) ===")
 

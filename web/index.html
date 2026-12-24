@@ -33,7 +33,7 @@
         <div class="hero-inner">
             <span class="hero-badge">PBL-3 Research Project — IEEE Format</span>
             <h1>Quantum-Secured<br><span class="glow-text">Healthcare Data</span></h1>
-            <p class="hero-desc">A four-pillar defense architecture combining Quantum Key Distribution, NIST Post-Quantum Cryptography (ML-KEM, ML-DSA), AI Intrusion Detection with SHAP explainability, and ABDM-compatible Blockchain consent management — providing layered hybrid security for India's digital health ecosystem.</p>
+            <p class="hero-desc">A four-pillar defense architecture combining Quantum Key Distribution, NIST Post-Quantum Cryptography (ML-KEM, ML-DSA), AI Intrusion Detection with SHAP explainability, and ledger-based consent management — a research prototype for health-record exchange, not connected to ABDM.</p>
             <div class="hero-actions">
                 <a href="#demo" class="btn-glow">Launch AI Demo</a>
                 <a href="#pillars" class="btn-ghost">View Architecture ↓</a>
@@ -73,8 +73,8 @@
                 <h3>Post-Quantum Cryptography</h3>
                 <p>NIST-standardized ML-KEM (FIPS 203) and ML-DSA (FIPS 204) — lattice-based key establishment and signatures designed to resist known quantum attacks.</p>
                 <div class="pillar-cmd">
-                    <code>python simulations/pqc_compare.py</code>
-                    <button class="copy-btn" data-cmd="python simulations/pqc_compare.py" aria-label="Copy command">
+                    <code>python research/pqc/run_bench.py</code>
+                    <button class="copy-btn" data-cmd="python research/pqc/run_bench.py" aria-label="Copy command">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                     </button>
                 </div>
@@ -85,10 +85,10 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 </div>
                 <h3>AI Intrusion Detection</h3>
-                <p>Random Forest vs MLP on 2.83M CICIDS2017 samples with SHAP explainability, adversarial robustness testing, and expanded metrics (Macro-F1, PR-AUC, per-class recall).</p>
+                <p>Six models on corrected CICIDS2017 and medical-device traffic, tested in time order, on unseen attack families and against constrained evasion.</p>
                 <div class="pillar-cmd">
-                    <code>python simulations/advanced_ai_intrusion_detection.py</code>
-                    <button class="copy-btn" data-cmd="python simulations/advanced_ai_intrusion_detection.py" aria-label="Copy command">
+                    <code>python research/ids/evaluate.py impr_time</code>
+                    <button class="copy-btn" data-cmd="python research/ids/evaluate.py impr_time" aria-label="Copy command">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                     </button>
                 </div>
@@ -99,10 +99,10 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                 </div>
                 <h3>Blockchain & ABDM Identity</h3>
-                <p>ABHA-based identity with RBAC + ABAC consent management, emergency break-glass access, key rotation, and immutable audit logs. No raw health data on-chain.</p>
+                <p>Consent rules for purpose, scope, department and expiry, emergency access and key rotation. The ledger holds salted commitments, never health data.</p>
                 <div class="pillar-cmd">
-                    <code>python simulations/blockchain_ehr_demo.py</code>
-                    <button class="copy-btn" data-cmd="python simulations/blockchain_ehr_demo.py" aria-label="Copy command">
+                    <code>.venv-chain/bin/python research/chain/run_chain.py</code>
+                    <button class="copy-btn" data-cmd=".venv-chain/bin/python research/chain/run_chain.py" aria-label="Copy command">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                     </button>
                 </div>
@@ -113,7 +113,7 @@
     <!-- Live AI Demo -->
     <section id="demo" class="section demo-section">
         <h2 class="section-title fade-in">Live AI Intrusion Detection</h2>
-        <p class="section-subtitle fade-in">Authentic inference on real CICIDS2017 network telemetry — no simulated data.</p>
+        <p class="section-subtitle fade-in">Replays recorded flows from the CICIDS2017 test split through a trained random forest.</p>
 
         <div class="demo-layout fade-in">
             <!-- Left: Controls + Stats -->
