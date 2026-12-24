@@ -51,3 +51,5 @@ results/ids/parts/
 !results/logs/*.log
 # LaTeX by-products
 ieee_paper_latex/main.blg
+
+!ieee_paper_latex/figures/*.pdf
