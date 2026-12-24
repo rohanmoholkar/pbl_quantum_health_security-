@@ -1,0 +1,205 @@
+load 0.10 greedy     HE 0.991±0.006 R 0.991 use 0.102 outageHE 0.824 gain +0.000±0.000
+load 0.10 exclusive  HE 1.000±0.000 R 0.000 use 0.021 outageHE 1.000 gain +0.009±0.006
+load 0.10 static     HE 0.999±0.002 R 0.984 use 0.101 outageHE 0.985 gain +0.008±0.005
+load 0.10 adaptive   HE 0.998±0.003 R 0.985 use 0.101 outageHE 0.979 gain +0.007±0.004
+load 0.30 greedy     HE 0.971±0.013 R 0.971 use 0.302 outageHE 0.424 gain +0.000±0.000
+load 0.30 exclusive  HE 0.989±0.008 R 0.000 use 0.062 outageHE 0.872 gain +0.018±0.006
+load 0.30 static     HE 0.983±0.011 R 0.965 use 0.301 outageHE 0.745 gain +0.012±0.003
+load 0.30 adaptive   HE 0.987±0.009 R 0.962 use 0.300 outageHE 0.829 gain +0.016±0.005
+load 0.50 greedy     HE 0.979±0.008 R 0.979 use 0.503 outageHE 0.421 gain +0.000±0.000
+load 0.50 exclusive  HE 0.993±0.004 R 0.000 use 0.102 outageHE 0.836 gain +0.013±0.005
+load 0.50 static     HE 0.987±0.006 R 0.975 use 0.502 outageHE 0.684 gain +0.008±0.003
+load 0.50 adaptive   HE 0.991±0.004 R 0.972 use 0.501 outageHE 0.805 gain +0.012±0.004
+load 0.80 greedy     HE 0.905±0.007 R 0.905 use 0.743 outageHE 0.141 gain +0.000±0.000
+load 0.80 exclusive  HE 0.986±0.006 R 0.000 use 0.162 outageHE 0.623 gain +0.081±0.002
+load 0.80 static     HE 0.981±0.006 R 0.878 use 0.738 outageHE 0.423 gain +0.076±0.002
+load 0.80 adaptive   HE 0.985±0.006 R 0.852 use 0.722 outageHE 0.591 gain +0.080±0.002
+load 1.00 greedy     HE 0.791±0.009 R 0.791 use 0.818 outageHE 0.174 gain +0.000±0.000
+load 1.00 exclusive  HE 0.977±0.009 R 0.000 use 0.202 outageHE 0.554 gain +0.186±0.003
+load 1.00 static     HE 0.972±0.010 R 0.739 use 0.812 outageHE 0.405 gain +0.181±0.003
+load 1.00 adaptive   HE 0.977±0.010 R 0.724 use 0.801 outageHE 0.534 gain +0.186±0.003
+load 1.25 greedy     HE 0.686±0.007 R 0.686 use 0.883 outageHE 0.089 gain +0.000±0.000
+load 1.25 exclusive  HE 0.982±0.008 R 0.000 use 0.253 outageHE 0.547 gain +0.297±0.002
+load 1.25 static     HE 0.978±0.009 R 0.608 use 0.878 outageHE 0.392 gain +0.293±0.003
+load 1.25 adaptive   HE 0.982±0.008 R 0.597 use 0.868 outageHE 0.524 gain +0.296±0.003
+load 1.50 greedy     HE 0.602±0.007 R 0.602 use 0.927 outageHE 0.175 gain +0.000±0.000
+load 1.50 exclusive  HE 0.982±0.009 R 0.000 use 0.303 outageHE 0.538 gain +0.380±0.003
+load 1.50 static     HE 0.979±0.010 R 0.503 use 0.922 outageHE 0.398 gain +0.377±0.004
+load 1.50 adaptive   HE 0.981±0.009 R 0.494 use 0.912 outageHE 0.515 gain +0.380±0.003
+load 2.00 greedy     HE 0.481±0.003 R 0.481 use 0.984 outageHE 0.065 gain +0.000±0.000
+load 2.00 exclusive  HE 0.984±0.006 R 0.000 use 0.402 outageHE 0.391 gain +0.502±0.004
+load 2.00 static     HE 0.981±0.007 R 0.353 use 0.979 outageHE 0.264 gain +0.500±0.004
+load 2.00 adaptive   HE 0.983±0.006 R 0.346 use 0.968 outageHE 0.374 gain +0.502±0.004
+load 3.00 greedy     HE 0.325±0.003 R 0.325 use 1.000 outageHE 0.001 gain +0.000±0.000
+load 3.00 exclusive  HE 0.977±0.008 R 0.000 use 0.601 outageHE 0.271 gain +0.652±0.006
+load 3.00 static     HE 0.974±0.009 R 0.162 use 0.999 outageHE 0.141 gain +0.649±0.006
+load 3.00 adaptive   HE 0.976±0.009 R 0.161 use 0.996 outageHE 0.252 gain +0.651±0.006
+load 5.00 greedy     HE 0.195±0.002 R 0.195 use 1.000 outageHE 0.000 gain +0.000±0.000
+load 5.00 exclusive  HE 0.800±0.006 R 0.000 use 0.820 outageHE 0.174 gain +0.605±0.005
+load 5.00 static     HE 0.795±0.006 R 0.045 use 0.999 outageHE 0.105 gain +0.600±0.005
+load 5.00 adaptive   HE 0.799±0.006 R 0.044 use 0.999 outageHE 0.163 gain +0.604±0.005
+load 8.00 greedy     HE 0.121±0.001 R 0.121 use 1.000 outageHE 0.000 gain +0.000±0.000
+load 8.00 exclusive  HE 0.570±0.005 R 0.000 use 0.942 outageHE 0.018 gain +0.449±0.004
+load 8.00 static     HE 0.567±0.005 R 0.009 use 0.999 outageHE 0.010 gain +0.446±0.004
+load 8.00 adaptive   HE 0.569±0.005 R 0.009 use 0.999 outageHE 0.017 gain +0.448±0.004
+load 0.10 static90   HE 1.000±0.000 R 0.974 use 0.101 outageHE 1.000 gain +0.009±0.006
+load 0.30 static90   HE 0.988±0.009 R 0.960 use 0.300 outageHE 0.858 gain +0.017±0.005
+load 0.50 static90   HE 0.992±0.004 R 0.972 use 0.501 outageHE 0.807 gain +0.012±0.004
+load 0.80 static90   HE 0.985±0.006 R 0.852 use 0.722 outageHE 0.591 gain +0.080±0.002
+load 1.00 static90   HE 0.977±0.010 R 0.724 use 0.801 outageHE 0.534 gain +0.186±0.003
+load 1.25 static90   HE 0.982±0.008 R 0.597 use 0.868 outageHE 0.524 gain +0.296±0.003
+load 1.50 static90   HE 0.981±0.009 R 0.494 use 0.912 outageHE 0.515 gain +0.380±0.003
+load 2.00 static90   HE 0.983±0.006 R 0.346 use 0.968 outageHE 0.374 gain +0.502±0.004
+load 3.00 static90   HE 0.976±0.009 R 0.161 use 0.996 outageHE 0.252 gain +0.651±0.006
+load 5.00 static90   HE 0.799±0.006 R 0.044 use 0.999 outageHE 0.163 gain +0.604±0.005
+load 8.00 static90   HE 0.569±0.005 R 0.009 use 0.999 outageHE 0.017 gain +0.448±0.004
+L 25 lam 1 load 0.00 greedy HE 1.000 all 1.000
+L 25 lam 1 load 0.00 adaptive HE 1.000 all 1.000
+L 25 lam 5 load 0.00 greedy HE 0.993 all 0.993
+L 25 lam 5 load 0.00 adaptive HE 0.999 all 0.992
+L 25 lam 20 load 0.00 greedy HE 0.985 all 0.985
+L 25 lam 20 load 0.00 adaptive HE 0.998 all 0.981
+L 25 lam 100 load 0.02 greedy HE 0.956 all 0.956
+L 25 lam 100 load 0.02 adaptive HE 0.969 all 0.955
+L 50 lam 1 load 0.00 greedy HE 1.000 all 1.000
+L 50 lam 1 load 0.00 adaptive HE 1.000 all 1.000
+L 50 lam 5 load 0.00 greedy HE 0.998 all 0.998
+L 50 lam 5 load 0.00 adaptive HE 1.000 all 0.998
+L 50 lam 20 load 0.01 greedy HE 0.986 all 0.986
+L 50 lam 20 load 0.01 adaptive HE 0.998 all 0.984
+L 50 lam 100 load 0.07 greedy HE 0.966 all 0.966
+L 50 lam 100 load 0.07 adaptive HE 0.976 all 0.965
+L 75 lam 1 load 0.00 greedy HE 1.000 all 1.000
+L 75 lam 1 load 0.00 adaptive HE 1.000 all 1.000
+L 75 lam 5 load 0.01 greedy HE 0.998 all 0.998
+L 75 lam 5 load 0.01 adaptive HE 1.000 all 0.998
+L 75 lam 20 load 0.04 greedy HE 0.989 all 0.989
+L 75 lam 20 load 0.04 adaptive HE 0.999 all 0.986
+L 75 lam 100 load 0.22 greedy HE 0.975 all 0.975
+L 75 lam 100 load 0.22 adaptive HE 0.985 all 0.973
+L 100 lam 1 load 0.01 greedy HE 1.000 all 1.000
+L 100 lam 1 load 0.01 adaptive HE 1.000 all 1.000
+L 100 lam 5 load 0.04 greedy HE 1.000 all 1.000
+L 100 lam 5 load 0.04 adaptive HE 1.000 all 0.999
+L 100 lam 20 load 0.17 greedy HE 0.995 all 0.995
+L 100 lam 20 load 0.17 adaptive HE 1.000 all 0.989
+L 100 lam 100 load 0.86 greedy HE 0.877 all 0.877
+L 100 lam 100 load 0.86 adaptive HE 0.990 all 0.855
+L 110 lam 1 load 0.02 greedy HE 1.000 all 1.000
+L 110 lam 1 load 0.02 adaptive HE 1.000 all 1.000
+L 110 lam 5 load 0.08 greedy HE 0.998 all 0.998
+L 110 lam 5 load 0.08 adaptive HE 1.000 all 0.997
+L 110 lam 20 load 0.30 greedy HE 0.991 all 0.991
+L 110 lam 20 load 0.30 adaptive HE 0.996 all 0.988
+L 110 lam 100 load 1.52 greedy HE 0.601 all 0.601
+L 110 lam 100 load 1.52 adaptive HE 0.982 all 0.590
+L 120 lam 1 load 0.03 greedy HE 1.000 all 1.000
+L 120 lam 1 load 0.03 adaptive HE 1.000 all 1.000
+L 120 lam 5 load 0.14 greedy HE 1.000 all 1.000
+L 120 lam 5 load 0.14 adaptive HE 1.000 all 1.000
+L 120 lam 20 load 0.57 greedy HE 0.986 all 0.986
+L 120 lam 20 load 0.57 adaptive HE 0.999 all 0.981
+L 120 lam 100 load 2.84 greedy HE 0.343 all 0.343
+L 120 lam 100 load 2.84 adaptive HE 0.991 all 0.342
+L 130 lam 1 load 0.06 greedy HE 1.000 all 1.000
+L 130 lam 1 load 0.06 adaptive HE 1.000 all 1.000
+L 130 lam 5 load 0.30 greedy HE 0.991 all 0.991
+L 130 lam 5 load 0.30 adaptive HE 0.998 all 0.990
+L 130 lam 20 load 1.19 greedy HE 0.757 all 0.757
+L 130 lam 20 load 1.19 adaptive HE 0.996 all 0.722
+L 130 lam 100 load 5.94 greedy HE 0.164 all 0.164
+L 130 lam 100 load 5.94 adaptive HE 0.753 all 0.163
+L 140 lam 1 load 0.16 greedy HE 1.000 all 1.000
+L 140 lam 1 load 0.16 adaptive HE 1.000 all 1.000
+L 140 lam 5 load 0.79 greedy HE 0.995 all 0.995
+L 140 lam 5 load 0.79 adaptive HE 1.000 all 0.992
+L 140 lam 20 load 3.17 greedy HE 0.308 all 0.308
+L 140 lam 20 load 3.17 adaptive HE 0.997 all 0.306
+L 140 lam 100 load 15.86 greedy HE 0.063 all 0.063
+L 140 lam 100 load 15.86 adaptive HE 0.313 all 0.063
+L 150 lam 1 load 0.93 greedy HE 1.000 all 1.000
+L 150 lam 1 load 0.93 adaptive HE 1.000 all 1.000
+L 150 lam 5 load 4.66 greedy HE 0.223 all 0.223
+L 150 lam 5 load 4.66 adaptive HE 0.915 all 0.221
+L 150 lam 20 load 18.65 greedy HE 0.056 all 0.056
+L 150 lam 20 load 18.65 adaptive HE 0.273 all 0.056
+L 150 lam 100 load 93.24 greedy HE 0.011 all 0.011
+L 150 lam 100 load 93.24 adaptive HE 0.057 all 0.011
+t_cover_h 1 0.8 greedy 0.913 0.913
+t_cover_h 1 0.8 exclusive 0.992 0.0
+t_cover_h 1 0.8 adaptive 0.99 0.87
+t_cover_h 1 2.0 greedy 0.48 0.48
+t_cover_h 1 2.0 exclusive 0.983 0.0
+t_cover_h 1 2.0 adaptive 0.983 0.347
+t_cover_h 2 0.8 greedy 0.913 0.913
+t_cover_h 2 0.8 exclusive 0.992 0.0
+t_cover_h 2 0.8 adaptive 0.991 0.861
+t_cover_h 2 2.0 greedy 0.48 0.48
+t_cover_h 2 2.0 exclusive 0.983 0.0
+t_cover_h 2 2.0 adaptive 0.983 0.345
+t_cover_h 4 0.8 greedy 0.913 0.913
+t_cover_h 4 0.8 exclusive 0.992 0.0
+t_cover_h 4 0.8 adaptive 0.991 0.861
+t_cover_h 4 2.0 greedy 0.48 0.48
+t_cover_h 4 2.0 exclusive 0.983 0.0
+t_cover_h 4 2.0 adaptive 0.983 0.345
+t_cover_h 8 0.8 greedy 0.913 0.913
+t_cover_h 8 0.8 exclusive 0.992 0.0
+t_cover_h 8 0.8 adaptive 0.991 0.861
+t_cover_h 8 2.0 greedy 0.48 0.48
+t_cover_h 8 2.0 exclusive 0.983 0.0
+t_cover_h 8 2.0 adaptive 0.983 0.345
+mttr_h 1 0.8 greedy 0.922 0.922
+mttr_h 1 0.8 exclusive 0.999 0.0
+mttr_h 1 0.8 adaptive 0.999 0.87
+mttr_h 1 2.0 greedy 0.484 0.484
+mttr_h 1 2.0 exclusive 0.994 0.0
+mttr_h 1 2.0 adaptive 0.993 0.348
+mttr_h 2 0.8 greedy 0.913 0.913
+mttr_h 2 0.8 exclusive 0.992 0.0
+mttr_h 2 0.8 adaptive 0.991 0.861
+mttr_h 2 2.0 greedy 0.48 0.48
+mttr_h 2 2.0 exclusive 0.983 0.0
+mttr_h 2 2.0 adaptive 0.983 0.345
+mttr_h 8 0.8 greedy 0.878 0.878
+mttr_h 8 0.8 exclusive 0.957 0.0
+mttr_h 8 0.8 adaptive 0.956 0.826
+mttr_h 8 2.0 greedy 0.422 0.422
+mttr_h 8 2.0 exclusive 0.86 0.0
+mttr_h 8 2.0 adaptive 0.859 0.304
+store_keys 25000 0.8 greedy 0.903 0.903
+store_keys 25000 0.8 exclusive 0.986 0.0
+store_keys 25000 0.8 adaptive 0.986 0.281
+store_keys 25000 2.0 greedy 0.476 0.476
+store_keys 25000 2.0 exclusive 0.977 0.0
+store_keys 25000 2.0 adaptive 0.977 0.088
+store_keys 100000 0.8 greedy 0.913 0.913
+store_keys 100000 0.8 exclusive 0.992 0.0
+store_keys 100000 0.8 adaptive 0.991 0.861
+store_keys 100000 2.0 greedy 0.48 0.48
+store_keys 100000 2.0 exclusive 0.983 0.0
+store_keys 100000 2.0 adaptive 0.983 0.345
+store_keys 400000 0.8 greedy 0.952 0.952
+store_keys 400000 0.8 exclusive 0.998 0.0
+store_keys 400000 0.8 adaptive 0.997 0.885
+store_keys 400000 2.0 greedy 0.489 0.489
+store_keys 400000 2.0 exclusive 0.994 0.0
+store_keys 400000 2.0 adaptive 0.993 0.347
+share_long 0.05 0.8 greedy 0.908 0.908
+share_long 0.05 0.8 exclusive 0.992 0.0
+share_long 0.05 0.8 adaptive 0.991 0.871
+share_long 0.05 2.0 greedy 0.481 0.481
+share_long 0.05 2.0 exclusive 0.989 0.0
+share_long 0.05 2.0 adaptive 0.988 0.433
+share_long 0.18 0.8 greedy 0.913 0.913
+share_long 0.18 0.8 exclusive 0.992 0.0
+share_long 0.18 0.8 adaptive 0.991 0.861
+share_long 0.18 2.0 greedy 0.48 0.48
+share_long 0.18 2.0 exclusive 0.983 0.0
+share_long 0.18 2.0 adaptive 0.983 0.345
+share_long 0.4 0.8 greedy 0.914 0.914
+share_long 0.4 0.8 exclusive 0.987 0.0
+share_long 0.4 0.8 adaptive 0.987 0.826
+share_long 0.4 2.0 greedy 0.47 0.47
+share_long 0.4 2.0 exclusive 0.863 0.0
+share_long 0.4 2.0 adaptive 0.863 0.174

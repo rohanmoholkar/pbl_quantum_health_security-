@@ -1,0 +1,19 @@
+PASS classical: both sides derive the same key
+PASS pqc: both sides derive the same key
+PASS qkd: both sides derive the same key
+PASS hybrid: both sides derive the same key
+PASS fallback: both sides derive the same key
+PASS stripping 'hybrid' to 'fallback' on the wire is detected
+PASS changing the sensitivity class on the wire is detected
+PASS key changes if any one component changes
+PASS a QKD key ID cannot be used twice
+classical {'median_us': 174.23867227574974, 'ci95_us': [174.1666673568257, 174.4312814257124], 'sd_us': 0.34745869021273584, 'wire_bytes': 310, 'qkd_bits_used': 0}
+pqc {'median_us': 674.6774426950462, 'ci95_us': [654.7742070638221, 690.335484125234], 'sd_us': 43.68675005420851, 'wire_bytes': 8988, 'qkd_bits_used': 0}
+qkd {'median_us': 14.412824443920893, 'ci95_us': [14.377947448304406, 14.432685070291715], 'sd_us': 0.05990801792012762, 'wire_bytes': 206, 'qkd_bits_used': 256}
+hybrid {'median_us': 726.8688124087121, 'ci95_us': [707.7051211295098, 747.111884670125], 'sd_us': 48.44859585577022, 'wire_bytes': 9083, 'qkd_bits_used': 256}
+fallback {'median_us': 717.2948636042956, 'ci95_us': [697.3012887801115, 748.7307660854781], 'sd_us': 57.79232019583741, 'wire_bytes': 9065, 'qkd_bits_used': 0}
+2000 0.5 0.5
+20000 2.6 2.7
+200000 22.1 21.8
+2000000 219.9 214.6
+20000000 2285.4 2241.4

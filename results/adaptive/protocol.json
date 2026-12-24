@@ -1,0 +1,178 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:35:48+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sklearn": "1.10.0",
+      "pandas": "3.1.2",
+      "xgboost": "3.5.0",
+      "shap": "0.54.1",
+      "matplotlib": "3.11.2",
+      "cryptography": "51.0.1"
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "3941db85de1a39113945985c63146a97120a16b8ff77cc4570ef0f19e9eb32fb"
+  },
+  "kind": "MEASURED on this machine, both endpoints in one process, no network; QKD keys simulated",
+  "tests": {
+    "classical: both sides derive the same key": true,
+    "pqc: both sides derive the same key": true,
+    "qkd: both sides derive the same key": true,
+    "hybrid: both sides derive the same key": true,
+    "fallback: both sides derive the same key": true,
+    "stripping 'hybrid' to 'fallback' on the wire is detected": true,
+    "changing the sensitivity class on the wire is detected": true,
+    "key changes if any one component changes": true,
+    "a QKD key ID cannot be used twice": true
+  },
+  "establishment": {
+    "classical": {
+      "median_us": 174.23867227574974,
+      "ci95_us": [
+        174.1666673568257,
+        174.4312814257124
+      ],
+      "sd_us": 0.34745869021273584,
+      "wire_bytes": 310,
+      "qkd_bits_used": 0
+    },
+    "pqc": {
+      "median_us": 674.6774426950462,
+      "ci95_us": [
+        654.7742070638221,
+        690.335484125234
+      ],
+      "sd_us": 43.68675005420851,
+      "wire_bytes": 8988,
+      "qkd_bits_used": 0
+    },
+    "qkd": {
+      "median_us": 14.412824443920893,
+      "ci95_us": [
+        14.377947448304406,
+        14.432685070291715
+      ],
+      "sd_us": 0.05990801792012762,
+      "wire_bytes": 206,
+      "qkd_bits_used": 256
+    },
+    "hybrid": {
+      "median_us": 726.8688124087121,
+      "ci95_us": [
+        707.7051211295098,
+        747.111884670125
+      ],
+      "sd_us": 48.44859585577022,
+      "wire_bytes": 9083,
+      "qkd_bits_used": 256
+    },
+    "fallback": {
+      "median_us": 717.2948636042956,
+      "ci95_us": [
+        697.3012887801115,
+        748.7307660854781
+      ],
+      "sd_us": 57.79232019583741,
+      "wire_bytes": 9065,
+      "qkd_bits_used": 0
+    }
+  },
+  "aes256gcm": {
+    "2000": {
+      "encrypt": {
+        "median_us": 0.48544061489563695,
+        "ci95_us": [
+          0.48302665824633795,
+          0.48773228155672066
+        ],
+        "sd_us": 0.002928220529153596
+      },
+      "decrypt": {
+        "median_us": 0.4865883496685338,
+        "ci95_us": [
+          0.48457218447697803,
+          0.49070299536082923
+        ],
+        "sd_us": 0.003932068043011784
+      }
+    },
+    "20000": {
+      "encrypt": {
+        "median_us": 2.6477705245032865,
+        "ci95_us": [
+          2.6399528256642566,
+          2.668799958714978
+        ],
+        "sd_us": 0.025797525938923007
+      },
+      "decrypt": {
+        "median_us": 2.6597350262716364,
+        "ci95_us": [
+          2.646580279058088,
+          2.673801637237222
+        ],
+        "sd_us": 0.05636182198410008
+      }
+    },
+    "200000": {
+      "encrypt": {
+        "median_us": 22.05188140833799,
+        "ci95_us": [
+          21.998765225285407,
+          22.067796989018046
+        ],
+        "sd_us": 0.03810574268486095
+      },
+      "decrypt": {
+        "median_us": 21.78073774188594,
+        "ci95_us": [
+          21.768943279411623,
+          21.79735828740675
+        ],
+        "sd_us": 0.0261931981143234
+      }
+    },
+    "2000000": {
+      "encrypt": {
+        "median_us": 219.9438206977054,
+        "ci95_us": [
+          219.5458895830291,
+          220.626877788245
+        ],
+        "sd_us": 0.6917553316961818
+      },
+      "decrypt": {
+        "median_us": 214.63451127562186,
+        "ci95_us": [
+          213.55616374184257,
+          216.23459938184723
+        ],
+        "sd_us": 1.3223955780194872
+      }
+    },
+    "20000000": {
+      "encrypt": {
+        "median_us": 2285.406255396083,
+        "ci95_us": [
+          2277.463616337627,
+          2311.1197515390813
+        ],
+        "sd_us": 23.217691990516407
+      },
+      "decrypt": {
+        "median_us": 2241.432259324938,
+        "ci95_us": [
+          2234.3906457535923,
+          2245.197887532413
+        ],
+        "sd_us": 10.739218738477438
+      }
+    }
+  }
+}
