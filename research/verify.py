@@ -5,7 +5,7 @@
   references   3. every \\cite has an entry, every entry was confirmed in Crossref/DataCite/URL, none is unused
   names        4. standardised algorithm names and parameter sets, artefact sizes against FIPS 203/204/205, wording
   reruns       5. seeded experiments repeated in a temporary folder and compared value by value
-  latex        6. the paper compiles without undefined references or overfull lines
+  latex        6. both papers compile without undefined references or overfull lines
   data         7. SHA-256 of the raw datasets that are present
 
 Checks run at the same time. Exit code 1 if any fails; a check that cannot run is reported as SKIP, never as PASS.
@@ -19,7 +19,8 @@ from compare_runs import leaves
 
 PAPER = f"{ROOT}/ieee_paper_latex"
 SUPPLEMENTARY = {"qkd_channel"}      # generated and checked, but not shown in the paper
-TEX = open(f"{PAPER}/main.tex").read(); CODE = re.sub(r"(?<!\\)%.*", "", TEX)
+PAPERS = ("main", "short")          # full paper and 5-page version; both use the same generated numbers
+CODE = "\n".join(re.sub(r"(?<!\\)%.*", "", open(f"{PAPER}/{p}.tex").read()) for p in PAPERS)
 BIB = open(f"{PAPER}/references.bib").read()
 
 
@@ -112,9 +113,14 @@ def reruns():
 
 def latex():
     if not shutil.which("tectonic"): return None, "tectonic not installed"
+    with ThreadPoolExecutor(2) as ex: r = dict(zip(PAPERS, ex.map(compile_paper, PAPERS)))
+    return all(ok for ok, _ in r.values()), "; ".join(f"{p}: {m}" for p, (_, m) in r.items())
+
+
+def compile_paper(name):
     with tempfile.TemporaryDirectory() as t:
-        rc, out = sh(["tectonic", "-X", "compile", "main.tex", "--outdir", t, "--keep-logs"], cwd=PAPER)
-        log = open(f"{t}/main.log", errors="replace").read() if os.path.exists(f"{t}/main.log") else out
+        rc, out = sh(["tectonic", "-X", "compile", f"{name}.tex", "--outdir", t, "--keep-logs"], cwd=PAPER)
+        log = open(f"{t}/{name}.log", errors="replace").read() if os.path.exists(f"{t}/{name}.log") else out
     bad = sorted(set(re.findall(r"(?:Citation|Reference) `[^']+' .*undefined|^! .*|Overfull \\hbox \((?:[2-9]|\d\d+)\.\d+pt[^\n]*", log, re.M)))
     pages = re.search(r"\((\d+) pages?", log)
     return rc == 0 and not bad, f"{pages.group(1) if pages else '?'} pages; " + (str(bad[:5]) if bad else "no undefined references, no overfull lines")

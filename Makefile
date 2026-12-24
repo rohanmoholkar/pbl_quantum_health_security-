@@ -47,7 +47,7 @@ references:
 paper:
 	$(PY) research/paper_numbers.py
 	$(PY) research/figures.py
-	cd ieee_paper_latex && tectonic -X compile main.tex
+	cd ieee_paper_latex && tectonic -X compile main.tex && tectonic -X compile short.tex
 verify:
 	$(PY) research/verify.py
 demo:

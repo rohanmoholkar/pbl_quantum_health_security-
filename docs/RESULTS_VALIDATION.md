@@ -4,12 +4,12 @@
 
 | Check | Question | Last result |
 |---|---|---|
-| numbers | Does every number and table in the paper equal `results/`? | PASS: 788 numbers, 12 tables |
+| numbers | Does every number and table in the paper equal `results/`? | PASS: 791 numbers, 13 tables |
 | figures | Do the figures exist, and are they identical to a fresh drawing? | PASS: 8 figures |
 | references | Is every citation defined, and every entry confirmed in a registry? | PASS: 71 entries |
 | names | Are algorithm names, parameter sets, sizes and NIST categories correct? | PASS: 27 sizes, 9 categories |
 | reruns | Do seeded experiments give the same values again? | PASS: 9,374 values identical; 9 of 9 protocol tests |
-| latex | Does the paper compile without undefined references? | PASS: 12 pages |
+| latex | Do both papers compile without undefined references? | PASS: full paper 12 pages, short version 5 pages |
 | data | Do the dataset files have the recorded SHA-256? | PASS: 10 files |
 
 The number check covers values written with `\val{...}` and the generated tables. Parameters typed in the text (for example “7 days in 20 s steps”) were compared with `research/config.json` by hand. The `reruns` check repeats one of five seeds for detection; timings are not repeated.

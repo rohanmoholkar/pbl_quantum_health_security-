@@ -43,7 +43,7 @@ for L in (10., 25., 50., 75., 100., 125., 150.):
     c = cur[L]; f = lambda k: (fin[k].get(L) or {}).get("rate") or 0
     R.append(row(f"{L:.0f}", f"{100 * c['qber_signal']:.2f}", rate(c["decoy_asym_bps"]), rate(f("100000") * 1e9), rate(f("10000000") * 1e9), rate(f("1000000000") * 1e9), n((fin["10000000"].get(L) or {}).get("block_seconds") or 0) if f("10000000") else "--", n(f("10000000") * 1e9 / 256, 0 if f("10000000") * 1e9 / 256 > 10 else 1)))
     V[f"qkd.fin7.{L:.0f}"] = rate(f("10000000") * 1e9); V[f"qkd.fin5.{L:.0f}"] = rate(f("100000") * 1e9); V[f"qkd.asym.{L:.0f}"] = rate(c["decoy_asym_bps"])
-TAB["qkd"] = R
+TAB["qkd"] = R; V["qkd.keys.100"] = f"{(fin['10000000'][100.]['rate'] * 1e9) / 256:.0f}"
 # ---------------------------------------------------------------- PQC
 T = pd.DataFrame(J["p"]["timings"]); sz, fc = J["p"]["sizes"], J["p"]["fips_check"]
 us = lambda a, o: float(T[(T.algorithm == a) & (T.op == o)].median_us.iloc[0])
@@ -98,6 +98,7 @@ C = J["c"]; TAB["gas"] = [row(k.capitalize(), n(C["gas_v1"][k]), n(C["gas_v2"][k
 V["abha.days"] = f"{C['abha_enumeration']['days_one_core']:.0f}"; V["abha.rate"] = f"{C['abha_enumeration']['measured_hashes_per_s_one_core'] / 1e6:.1f}"; V["abha.gpu"] = f"{C['abha_enumeration']['hours_at_assumed_gpu_rate']:.1f}"
 V["gas.v1.fail"] = str(sum(not t["holds"] for t in C["tests"] if t["contract"] == "V1")); V["gas.v1.n"] = str(sum(t["contract"] == "V1" for t in C["tests"])); V["gas.v2.n"] = str(sum(t["contract"] == "V2" and t["holds"] for t in C["tests"]))
 V["gas.sig.ecdsa"], V["gas.sig.mldsa65"], V["gas.sig.floor"] = n(C["signature_calldata_gas"]["ECDSA (64 B)"]), n(C["signature_calldata_gas"]["ML-DSA-65 (3309 B)"]), n(C["signature_calldata_gas_eip7623_floor"]["ML-DSA-65 (3309 B)"])
+V["gas.v1.reg"], V["gas.v2.reg"] = n(C["gas_v1"]["register patient"]), n(C["gas_v2"]["register patient"])
 V["gas.grant.ops"] = f"{C['max_ops_per_s_if_chain_did_nothing_else']['grant consent']:.0f}"
 # ---------------------------------------------------------------- IDS, known attacks
 MN = dict(LogReg="Logistic regression", RandomForest="Random forest", ExtraTrees="Extra trees", XGBoost="XGBoost", MLP="MLP", IsolationForest="Isolation forest$^{a}$"); R = []
@@ -106,6 +107,7 @@ for k, p in enumerate(("impr_time", "iomt_time")):
     for m in MN:
         s = EV[p]["summary"][m]; R.append(row(MN[m], pm(s["f1"]), f"{s['precision']['mean']:.4f}", f"{s['recall']['mean']:.4f}", f"{s['mcc']['mean']:.4f}", f"{s['pr_auc']['mean']:.4f}", pc(s["fpr"]["mean"], 3), pc(s["fnr"]["mean"], 2), pc(s["lowfpr_fpr"]["mean"], 2), pm(s["mc_macro_f1"], 3) if "mc_macro_f1" in s else "--"))
 TAB["ids"] = R
+TAB["ids_short"] = [row(MN[m], *[x for p in ("impr_time", "iomt_time") for s in (EV[p]["summary"][m],) for x in (f"{s['f1']['mean']:.4f}", pc(s["fpr"]["mean"], 2), f"{s['mc_macro_f1']['mean']:.3f}" if m != "IsolationForest" else "--")]) for m in MN]
 PD = dict(orig_random=("CICIDS2017", "random, duplicates and port kept"), orig_dedup=("CICIDS2017", "random, de-duplicated, no port"), impr_random=("Corrected", "random, de-duplicated"), impr_time=("Corrected", "by time, de-duplicated"), iomt_random=("CICIoMT2024", "random"), iomt_time=("CICIoMT2024", "by time")); R = []
 for p, (a, b) in PD.items():
     i, x, f = EV[p]["info"], EV[p]["summary"]["XGBoost"], EV[p]["summary"]["RandomForest"]

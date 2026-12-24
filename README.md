@@ -118,7 +118,7 @@ cd ieee_paper_latex
 tectonic -X compile main.tex      # or pdflatex, bibtex, pdflatex, pdflatex
 ```
 
-Every number, table and figure in the paper is generated from `results/`. `make verify` fails if they differ. The draft has not been submitted or peer reviewed.
+`main.tex` is the full paper (12 pages) and `short.tex` a 5-page version. Every number, table and figure in both is generated from `results/`. `make verify` fails if they differ. The draft has not been submitted or peer reviewed.
 
 The notebook `cicids2017-safeml.ipynb` is third-party work by William Bridges, edited by Koorosh Aslansefat (SafeML), and is not part of this project's contribution.
 
