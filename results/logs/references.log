@@ -1,0 +1,73 @@
+shor1997                     OK               sim=1.0 year=1997 yr_ok=True au=True
+gidney2021                   OK               sim=1.0 year=2021 yr_ok=True au=True
+sp80057                      OK               sim=1.0 year=2020 yr_ok=True au=True
+fips205                      OK               sim=1.0 year=2024 yr_ok=True au=True
+sp800227                     OK               sim=1.0 year=2025 yr_ok=True au=True
+sp80056c                     OK               sim=1.0 year=2020 yr_ok=True au=True
+fips204                      OK               sim=1.0 year=2024 yr_ok=True au=True
+fips203                      OK               sim=1.0 year=2024 yr_ok=True au=True
+rfc5869                      OK               sim=1.0 year=2010 yr_ok=True au=True
+rfc8784                      OK               sim=1.0 year=2020 yr_ok=True au=True
+rfc10024                     OK               sim=1.0 year=2026 yr_ok=True au=True
+rfc9370                      OK               sim=1.0 year=2023 yr_ok=True au=True
+bb84                         OK               sim=1.0 year=2014 yr_ok=True au=True
+etsi014                      URL OK           sim=None year=None yr_ok=None au=None
+gllp2004                     OK               sim=1.0 year=2004 yr_ok=True au=True
+hwang2003                    OK               sim=1.0 year=2003 yr_ok=True au=True
+lo2005                       OK               sim=1.0 year=2005 yr_ok=True au=True
+ma2005                       OK               sim=1.0 year=2005 yr_ok=True au=True
+lim2014                      OK               sim=1.0 year=2014 yr_ok=True au=True
+gys2004                      OK               sim=1.0 year=2004 yr_ok=True au=True
+xu2020                       OK               sim=1.0 year=2020 yr_ok=True au=True
+plob2017                     OK               sim=1.0 year=2017 yr_ok=True au=True
+pittaluga2021                OK               sim=1.0 year=2021 yr_ok=True au=True
+chen2021                     OK               sim=1.0 year=2021 yr_ok=True au=True
+fujiwara2022                 OK               sim=1.0 year=2022 yr_ok=True au=True
+mehic2020                    OK               sim=1.0 year=2020 yr_ok=True au=True
+cao2022                      OK               sim=1.0 year=2022 yr_ok=True au=True
+kyber2018                    OK               sim=1.0 year=2018 yr_ok=True au=True
+giacon2018                   OK               sim=1.0 year=2018 yr_ok=True au=True
+bindel2019                   OK               sim=1.0 year=2019 yr_ok=True au=True
+bsiqkd2024                   URL OK           sim=None year=None yr_ok=None au=None
+muckle2020                   OK               sim=1.0 year=2020 yr_ok=True au=True
+garms2024                    OK               sim=0.992 year=2024 yr_ok=True au=True
+sikeridis2020                OK               sim=1.0 year=2020 yr_ok=True au=True
+medrec2016                   OK               sim=1.0 year=2016 yr_ok=True au=True
+paquin2020                   OK               sim=1.0 year=2020 yr_ok=True au=True
+albalwy2026                  OK               sim=1.0 year=2026 yr_ok=True au=True
+kassab2019                   OK               sim=1.0 year=2019 yr_ok=True au=True
+abdm                         URL OK           sim=None year=None yr_ok=None au=None
+dpdp2023                     URL OK           sim=None year=None yr_ok=None au=None
+nrcesfhir                    URL OK           sim=None year=None yr_ok=None au=None
+fernandez2020                OK               sim=1.0 year=2020 yr_ok=True au=True
+cicids2017                   OK               sim=1.0 year=2018 yr_ok=True au=True
+engelen2021                  OK               sim=1.0 year=2021 yr_ok=True au=True
+liu2022                      OK               sim=1.0 year=2022 yr_ok=True au=True
+lanvin2023                   OK               sim=1.0 year=2023 yr_ok=True au=True
+sommer2010                   OK               sim=1.0 year=2010 yr_ok=True au=True
+dadkhah2024                  OK               sim=1.0 year=2024 yr_ok=True au=True
+iotprism                     OK               sim=0.951 year=2026 yr_ok=True au=True
+arp2022                      URL OK           sim=None year=None yr_ok=None au=None
+apruzzese2022                OK               sim=1.0 year=2022 yr_ok=True au=True
+pierazzi2020                 OK               sim=1.0 year=2020 yr_ok=True au=True
+thakkar2023                  OK               sim=1.0 year=2023 yr_ok=True au=True
+xgboost2016                  OK               sim=1.0 year=2016 yr_ok=True au=True
+breiman2001                  OK               sim=1.0 year=2001 yr_ok=True au=True
+lundberg2020                 OK               sim=1.0 year=2020 yr_ok=True au=True
+iforest2008                  OK               sim=1.0 year=2008 yr_ok=True au=True
+ir8547                       OK               sim=1.0 year=2026 yr_ok=True au=True
+raj2025                      OK               sim=1.0 year=2025 yr_ok=True au=True
+dosan2026                    OK               sim=1.0 year=2026 yr_ok=True au=True
+pibabha2026                  URL OK           sim=None year=None yr_ok=None au=None
+chenhybrid2025               OK               sim=1.0 year=2025 yr_ok=True au=True
+cvitic2025                   OK               sim=1.0 year=2025 yr_ok=True au=True
+dpdprules2025                URL OK           sim=None year=None yr_ok=None au=None
+prismpaper                   OK               sim=1.0 year=2026 yr_ok=True au=True
+fidelius                     URL OK           sim=None year=None yr_ok=None au=None
+cheng2011                    OK               sim=1.0 year=2011 yr_ok=True au=True
+ddka2022                     OK               sim=1.0 year=2022 yr_ok=True au=True
+aprqkdn2022                  OK               sim=1.0 year=2022 yr_ok=True au=True
+dervisevic2025               OK               sim=1.0 year=2025 yr_ok=True au=True
+lauterbach2026               OK               sim=1.0 year=2026 yr_ok=True au=True
+gidney2025                   OK               sim=1.0 year=2025 yr_ok=True au=True
+72 entries; unconfirmed: []

@@ -1,0 +1,135 @@
+{
+  "entries": [
+    {
+      "key": "gllp2004",
+      "title": "security of quantum key distribution with imperfect devices",
+      "doi": null,
+      "url": null,
+      "http": 0,
+      "status": "URL UNCONFIRMED"
+    },
+    {
+      "key": "crystals2018",
+      "title": "crystals kyber a cca secure module lattice based kem",
+      "doi": null,
+      "url": null,
+      "http": 0,
+      "status": "URL UNCONFIRMED"
+    },
+    {
+      "key": "fernandez2020towards",
+      "title": "towards post quantum blockchain a review on secure networks and cryptography",
+      "doi": null,
+      "url": null,
+      "http": 0,
+      "status": "URL UNCONFIRMED"
+    },
+    {
+      "key": "cicids2017",
+      "title": "toward generating a new intrusion detection dataset and intrusion traffic characterization",
+      "doi": null,
+      "url": null,
+      "http": 0,
+      "status": "URL UNCONFIRMED"
+    },
+    {
+      "key": "qkd_health_survey_2023",
+      "title": "quantum cryptography for securing health information a review",
+      "doi": "10.1109/ACCESS.2023.3253748",
+      "url": null,
+      "status": "DOI NOT FOUND",
+      "http": 404
+    },
+    {
+      "key": "blockchain_ehr_survey_2022",
+      "title": "blockchain for electronic health records a systematic review and research challenges",
+      "doi": "10.1109/ACCESS.2022.3201929",
+      "url": null,
+      "status": "DOI NOT FOUND",
+      "http": 404
+    },
+    {
+      "key": "pqc_iot_health_2024",
+      "title": "post quantum cryptography for internet of medical things a comprehensive survey",
+      "doi": "10.1109/JIOT.2023.3342398",
+      "url": null,
+      "status": "DOI NOT FOUND",
+      "http": 404
+    },
+    {
+      "key": "ai_ids_healthcare_2023",
+      "title": "machine learning for network intrusion detection in healthcare a systematic literature review",
+      "doi": "10.1145/3544968",
+      "url": null,
+      "registry": "Crossref",
+      "retracted": false,
+      "registered_title": "Deep Learning for Android Malware Defenses: A Systematic Literature Review",
+      "registered_year": 2022,
+      "similarity": 0.651,
+      "author_ok": false,
+      "year_ok": true,
+      "status": "MISMATCH"
+    },
+    {
+      "key": "dpdp2023",
+      "title": "the digital personal data protection act 2023",
+      "doi": null,
+      "url": null,
+      "http": 0,
+      "status": "URL UNCONFIRMED"
+    },
+    {
+      "key": "nist_fips203",
+      "title": "fips 203 module lattice based key encapsulation mechanism standard ml kem",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "http": 200,
+      "status": "URL OK"
+    },
+    {
+      "key": "nist_fips204",
+      "title": "fips 204 module lattice based digital signature standard ml dsa",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "http": 200,
+      "status": "URL OK"
+    },
+    {
+      "key": "nist_fips205",
+      "title": "fips 205 stateless hash based digital signature standard slh dsa",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "http": 200,
+      "status": "URL OK"
+    },
+    {
+      "key": "nist_pqc_migration",
+      "title": "nist ir 8547 transition to post quantum cryptography standards",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "http": 200,
+      "status": "URL OK"
+    },
+    {
+      "key": "abdm_docs",
+      "title": "ayushman bharat digital mission abdm official documentation",
+      "doi": null,
+      "url": null,
+      "http": 0,
+      "status": "URL UNCONFIRMED"
+    }
+  ],
+  "total": 14,
+  "unconfirmed": [
+    "gllp2004",
+    "crystals2018",
+    "fernandez2020towards",
+    "cicids2017",
+    "qkd_health_survey_2023",
+    "blockchain_ehr_survey_2022",
+    "pqc_iot_health_2024",
+    "ai_ids_healthcare_2023",
+    "dpdp2023",
+    "abdm_docs"
+  ]
+}
