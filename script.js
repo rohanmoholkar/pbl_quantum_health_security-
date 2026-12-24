@@ -166,7 +166,7 @@
 
     async function analyzeOne() {
         const ts = new Date().toLocaleTimeString('en-GB', {hour12: false});
-        addLine(`[${ts}] Intercepting network flow on Health-API :443 …`, 'muted');
+        addLine(`[${ts}] Replaying a recorded CICIDS2017 flow …`, 'muted');
 
         try {
             const res = await fetch('/api/analyze_traffic');
@@ -196,10 +196,10 @@
 
             // ── Model prediction ──────────────────────────────────
             if (d.is_attack_prediction) {
-                addLine(`  ✗ [BLOCKED] INTRUSION DETECTED — Source blacklisted`, 'danger');
-                addLine(`    → Quantum firewall rule injected. EHR access revoked.`, 'error');
+                addLine(`  ✗ [ALERT] Classified as attack — flagged for review`, 'danger');
+                addLine(`    → Demo only: nothing is blocked and no access is changed.`, 'error');
             } else {
-                addLine(`  ✓ [PASSED]  Benign traffic — forwarded to health API`, 'success');
+                addLine(`  ✓ [OK]  Classified as benign`, 'success');
             }
 
             // ── Confidence bar ────────────────────────────────────

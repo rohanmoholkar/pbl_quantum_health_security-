@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. Its timings are typed-in constants, not measurements.
+# Measured values come from research/pqc/run_bench.py.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 """
 pqc_compare.py — Post-Quantum vs Classical Cryptography Benchmark
 ==================================================================
@@ -20,9 +24,9 @@ For hardware-reproducible results, use liboqs or pqcrypto Python bindings
 on a fixed reference platform.
 
 Output:
-  - ieee_paper_latex/figures/pqc_comparison.png        (speed chart)
-  - ieee_paper_latex/figures/pqc_sizes_comparison.png  (artifact sizes)
-  - ieee_paper_latex/figures/pqc_benchmark_table.png   (full table)
+  - ieee_paper_latex/figures/legacy/pqc_comparison.png        (speed chart)
+  - ieee_paper_latex/figures/legacy/pqc_sizes_comparison.png  (artifact sizes)
+  - ieee_paper_latex/figures/legacy/pqc_benchmark_table.png   (full table)
 Reference Section: 3.2 / Table I & Figure 2 in main.tex
 """
 import os
@@ -31,7 +35,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-FIG_DIR = os.path.join(os.path.dirname(__file__), '..', 'ieee_paper_latex', 'figures')
+FIG_DIR = os.path.join(os.path.dirname(__file__), '..', 'ieee_paper_latex', 'figures', 'legacy')
 os.makedirs(FIG_DIR, exist_ok=True)
 
 # ── Benchmark Data ────────────────────────────────────────────

@@ -19,9 +19,9 @@ try:
     print("✓ CICIDS2017 Random Forest model loaded")
     print(f"  Model classes (binary): {model.classes_}")
     print(f"  Label encoder classes ({len(le.classes_)}): {list(le.classes_)}")
-except FileNotFoundError as e:
-    print(f"✗ ERROR: Model file not found — {e}")
-    print("  Run: python simulations/cicids2017_training.py  to generate models first.")
+except Exception as e:  # missing file, or a pickle from another scikit-learn version
+    print(f"✗ ERROR: Model could not be loaded — {e}")
+    print("  Run: python research/build_demo.py --write  to rebuild the demo files.")
     model = scaler = le = None
 
 # ── Load test samples ─────────────────────────────────────────
@@ -50,11 +50,12 @@ except FileNotFoundError as e:
 
 print("Server Ready!")
 
-# ── Display feature names (CICIDS2017 first 5 features) ──────
-DISPLAY_FEATURES = [
-    "Flow Duration", "Total Fwd Packets", "Total Bwd Packets",
-    "Flow Bytes/s", "Flow Packets/s"
-]
+# ── Displayed features: name → column index in the CICIDS2017 feature matrix ──
+# (column 0 is the destination port; the original list was shifted by one)
+DISPLAY_FEATURES = {
+    "Flow Duration": 1, "Total Fwd Packets": 2, "Total Bwd Packets": 3,
+    "Flow Bytes/s": 14, "Flow Packets/s": 15
+}
 
 # ── Attack-type severity / colour mapping for the frontend ────
 ATTACK_META = {
@@ -97,7 +98,7 @@ def analyze_traffic():
     if model is None or X_test is None:
         return jsonify({
             "status": "error",
-            "message": "Model or dataset not loaded. Run cicids2017_training.py first."
+            "message": "Model or dataset not loaded. Run: python research/build_demo.py --write"
         }), 503
 
     # ── Sample one authentic row ──────────────────────────────
@@ -115,10 +116,9 @@ def analyze_traffic():
     pred_is_attack = bool(pred_binary == 1)
 
     # ── Build display telemetry ───────────────────────────────
-    telemetry = {}
-    for i, name in enumerate(DISPLAY_FEATURES):
-        if i < len(sample):
-            telemetry[name] = round(float(sample[i]), 4)
+    # The stored sample is standardised; show the original units.
+    raw = scaler.inverse_transform(sample.reshape(1, -1))[0]
+    telemetry = {name: round(float(raw[i]), 2) for name, i in DISPLAY_FEATURES.items()}
 
     # ── Attack metadata for richer frontend display ───────────
     meta = ATTACK_META.get(true_label, {'severity': 'unknown', 'color': '#94a3b8', 'icon': '?'})

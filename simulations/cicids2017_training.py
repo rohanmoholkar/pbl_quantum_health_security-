@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. Its split leaks duplicates and the scaler sees
+# test rows. It still produces the demo model; research/ids/ holds the reported results.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 """
 CICIDS2017 Intrusion Detection — Comparative ML Training Pipeline
 =================================================================
@@ -14,12 +18,12 @@ Expanded metrics per review:
   - Training/CV/Test scores with mean ± std
 
 Outputs:
-  - ieee_paper_latex/figures/cicids_roc_comparison.png
-  - ieee_paper_latex/figures/cicids_pr_curve.png
-  - ieee_paper_latex/figures/cicids_confusion_matrix.png
-  - ieee_paper_latex/figures/cicids_learning_curve.png
-  - ieee_paper_latex/figures/cicids_attack_distribution.png
-  - ieee_paper_latex/figures/cicids_shap_importance.png
+  - ieee_paper_latex/figures/legacy/cicids_roc_comparison.png
+  - ieee_paper_latex/figures/legacy/cicids_pr_curve.png
+  - ieee_paper_latex/figures/legacy/cicids_confusion_matrix.png
+  - ieee_paper_latex/figures/legacy/cicids_learning_curve.png
+  - ieee_paper_latex/figures/legacy/cicids_attack_distribution.png
+  - ieee_paper_latex/figures/legacy/cicids_shap_importance.png
   - models/cicids_rf_model.pkl
   - models/cicids_scaler.pkl
   - models/cicids_label_encoder.pkl
@@ -53,7 +57,7 @@ from sklearn.metrics import (
 
 warnings.filterwarnings('ignore')
 
-FIG_DIR   = 'ieee_paper_latex/figures'
+FIG_DIR   = 'ieee_paper_latex/figures/legacy'
 MODEL_DIR = 'models'
 DATA_DIR  = 'datasets/cicids2017'
 
@@ -533,7 +537,8 @@ demo_size = min(100000, len(X_test))
 np.save(os.path.join(DATA_DIR, 'X_test_sample.npy'), X_test[:demo_size])
 np.save(os.path.join(DATA_DIR, 'y_test_sample.npy'), y_test[:demo_size])
 # Save raw labels for demo display
-y_raw_test = y_raw[len(y_raw) - len(y_test):][:demo_size]
+# (fixed: the labels must follow the same shuffle as X_test and y_test)
+y_raw_test = le.inverse_transform(y_multi_test)[:demo_size]
 np.save(os.path.join(DATA_DIR, 'y_test_labels.npy'), y_raw_test)
 
 print(f"  ✓ Models saved to {MODEL_DIR}/")

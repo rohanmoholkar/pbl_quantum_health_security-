@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. It assumes a constant 3% error rate and therefore
+# overestimates the rate. Superseded by research/qkd/.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 """
 qkd_model.py — QKD Secure Key Rate Simulation
 ==============================================
@@ -31,7 +35,7 @@ Simulation Parameters (explicitly stated for reproducibility):
   │ Decoy-state analysis           │ Not included         │
   └────────────────────────────────┴──────────────────────┘
 
-Output: ieee_paper_latex/figures/qkd_skr_vs_distance.png
+Output: ieee_paper_latex/figures/legacy/qkd_skr_vs_distance.png
 Reference Section: 3.1 / Figure 1 in main.tex
 """
 import os
@@ -54,7 +58,7 @@ DISTANCE_MIN_KM       = 0
 DISTANCE_MAX_KM       = 150
 DISTANCE_STEPS        = 300
 
-FIG_DIR = os.path.join(os.path.dirname(__file__), '..', 'ieee_paper_latex', 'figures')
+FIG_DIR = os.path.join(os.path.dirname(__file__), '..', 'ieee_paper_latex', 'figures', 'legacy')
 os.makedirs(FIG_DIR, exist_ok=True)
 
 

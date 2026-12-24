@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. It only illustrates the flow and performs no real
+# ML-KEM, ML-DSA or AES. The working protocol is research/adaptive/protocol.py.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 """
 hybrid_crypto_demo.py — Hybrid QKD + ML-KEM Cryptography Demo
 ===============================================================
@@ -20,7 +24,7 @@ Fallback logic (Point 21):
          → raise security event / log
          → continue service
 
-Output: ieee_paper_latex/figures/hybrid_crypto_flow.png
+Output: ieee_paper_latex/figures/legacy/hybrid_crypto_flow.png
 """
 
 import os
@@ -34,7 +38,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-FIG_DIR = os.path.join(os.path.dirname(__file__), '..', 'ieee_paper_latex', 'figures')
+FIG_DIR = os.path.join(os.path.dirname(__file__), '..', 'ieee_paper_latex', 'figures', 'legacy')
 os.makedirs(FIG_DIR, exist_ok=True)
 
 

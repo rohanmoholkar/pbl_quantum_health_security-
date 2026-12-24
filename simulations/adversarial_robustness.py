@@ -1,3 +1,7 @@
+# NOTE (2026-12 audit): this is an ORIGINAL script, kept for history. Gaussian noise creates flows that cannot exist;
+# superseded by the constrained attacks in research/ids/evasion.py.
+# Its figures now go to ieee_paper_latex/figures/legacy/ and are not used in the paper.
+# See docs/RESEARCH_AUDIT.md.
 """
 adversarial_robustness.py — Adversarial Robustness Evaluation
 =============================================================
@@ -14,7 +18,7 @@ attackers who may attempt:
   - Data poisoning (not tested here — requires retraining)
   - Model drift (not tested — requires temporal data)
 
-Output: ieee_paper_latex/figures/adversarial_robustness.png
+Output: ieee_paper_latex/figures/legacy/adversarial_robustness.png
 """
 
 import os
@@ -29,7 +33,7 @@ from sklearn.metrics import f1_score, accuracy_score, precision_score, recall_sc
 
 MODEL_DIR = 'models'
 DATA_DIR  = 'datasets/cicids2017'
-FIG_DIR   = 'ieee_paper_latex/figures'
+FIG_DIR   = 'ieee_paper_latex/figures/legacy'
 os.makedirs(FIG_DIR, exist_ok=True)
 
 # ── Load model and test data ──────────────────────────────────
