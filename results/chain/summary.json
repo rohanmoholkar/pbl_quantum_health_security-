@@ -1,0 +1,234 @@
+{
+  "_environment": {
+    "utc": "2026-12-24T08:49:02+00:00",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.12.13",
+    "packages": {
+      "numpy": null,
+      "scipy": null,
+      "sklearn": null,
+      "pandas": null,
+      "xgboost": null,
+      "shap": null,
+      "matplotlib": null,
+      "cryptography": null
+    },
+    "git_commit": "75aaf64",
+    "config_sha256": "5b78e40a0b88b4510f6260e64d3c10cf67d07cb588d8c37d779f906c3e377caf"
+  },
+  "kind": "MEASURED gas on a local EVM; block capacity is arithmetic",
+  "solc": "0.8.28",
+  "evm": "cancun rules, optimizer 200 runs",
+  "gas_v1": {
+    "deploy": 1738170,
+    "authorise clinician": 71976,
+    "register patient": 2046900,
+    "grant consent": 193046,
+    "anchor record hash": 107072,
+    "emergency access": 176454,
+    "rotate key": 493625,
+    "revoke consent": 53138
+  },
+  "gas_v2": {
+    "deploy": 930803,
+    "authorise clinician": 45966,
+    "register patient": 92976,
+    "grant consent": 120714,
+    "anchor record hash": 54374,
+    "emergency access": 96003,
+    "rotate key": 34349,
+    "revoke consent": 37684
+  },
+  "runtime_bytes": {
+    "v1": 7688,
+    "v2": 4061
+  },
+  "tests": [
+    {
+      "contract": "V1",
+      "claim": "Consent for another department and one record only: write to the whole-record hash is refused",
+      "expected": false,
+      "observed": true,
+      "holds": false,
+      "note": "department, purpose and recordScope are stored but never checked"
+    },
+    {
+      "contract": "V1",
+      "claim": "After the admin revokes a doctor, their consents no longer give read access",
+      "expected": false,
+      "observed": true,
+      "holds": false,
+      "note": "getEHRHash() does not check authorizedDoctors"
+    },
+    {
+      "contract": "V1",
+      "claim": "Unauthorised party cannot read a patient's record hash from contract state",
+      "expected": false,
+      "observed": true,
+      "holds": false,
+      "note": "`patients` is a public mapping; chain state is world-readable"
+    },
+    {
+      "contract": "V1",
+      "claim": "No health information appears on-chain",
+      "expected": true,
+      "observed": false,
+      "holds": false,
+      "note": "free-text emergency reason and department names are published in events"
+    },
+    {
+      "contract": "V1",
+      "claim": "Expired consent is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V1",
+      "claim": "Revoked consent is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V1",
+      "claim": "Stranger cannot anchor a record",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Matching consent is accepted",
+      "expected": true,
+      "observed": true,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Other purpose is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Other record scope is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Clinician who moved department is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Revoked clinician is refused at once",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Emergency access is active inside its window",
+      "expected": true,
+      "observed": true,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Another clinician cannot use that emergency grant",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Revoked consent is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Expired consent is refused",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Emergency access lapses after 4 h",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Stranger cannot anchor a record",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    },
+    {
+      "contract": "V2",
+      "claim": "Consent longer than 365 days is rejected",
+      "expected": false,
+      "observed": false,
+      "holds": true,
+      "note": ""
+    }
+  ],
+  "abha_enumeration": {
+    "search_space": 100000000000000,
+    "measured_hashes_per_s_one_core": 11631650.0,
+    "days_one_core": 99.50500637548478,
+    "assumed_gpu_hashes_per_s": 20000000000.0,
+    "hours_at_assumed_gpu_rate": 1.3888888888888888,
+    "note": "One-core rate measured with openssl speed (16-byte messages); the GPU rate is an assumption (order of magnitude of one high-end GPU). Worst case: full space"
+  },
+  "assumed_block_gas": 30000000,
+  "assumed_slot_s": 12,
+  "max_ops_per_s_if_chain_did_nothing_else": {
+    "authorise clinician": 54.38802593221076,
+    "register patient": 26.88865943899501,
+    "grant consent": 20.710108189605183,
+    "anchor record hash": 45.977857064037956,
+    "emergency access": 26.040852890013852,
+    "rotate key": 72.78232262947975,
+    "revoke consent": 66.34115274387007
+  },
+  "signature_calldata_gas": {
+    "ECDSA (64 B)": 1024,
+    "ML-DSA-44 (2420 B)": 38720,
+    "ML-DSA-65 (3309 B)": 52944,
+    "SLH-DSA-128s (7856 B)": 125696
+  },
+  "signature_calldata_gas_eip7623_floor": {
+    "ECDSA (64 B)": 2560,
+    "ML-DSA-44 (2420 B)": 96800,
+    "ML-DSA-65 (3309 B)": 132360,
+    "SLH-DSA-128s (7856 B)": 314240
+  }
+}
