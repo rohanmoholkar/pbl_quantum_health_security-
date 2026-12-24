@@ -9,6 +9,7 @@
 ![Solidity](https://img.shields.io/badge/solidity-0.8.28-6a4ce2)
 ![Post-quantum](https://img.shields.io/badge/NIST-ML--KEM%20%7C%20ML--DSA-00a888)
 ![References](https://img.shields.io/badge/references-71%20verified-0aac23)
+[![License](https://img.shields.io/badge/license-MIT-59636e)](LICENSE)
 
 [**Full paper**](ieee_paper_latex/main.pdf) · [**5-page paper**](ieee_paper_latex/short.pdf) · [**Audit**](docs/RESEARCH_AUDIT.md) · [**Quick start**](#quick-start) · [**Demo**](#web-demo)
 
@@ -122,4 +123,4 @@ PBL-3 project, *Quantum-Secured ABDM-Compatible Digital Health Identity System f
 
 **Data and credits.** CICIDS2017 (Sharafaldin et al.), its [corrected version](https://intrusion-detection.distrinet-research.be/CNS2022/) (Liu et al.) and the [rebuilt CICIoMT2024](https://zenodo.org/records/24382005) (Noura and Salman). The notebook in `notebooks/third_party/` is by William Bridges and Koorosh Aslansefat ([SafeML](https://github.com/ISorokos/SafeML)).
 
-**License.** Academic coursework. No open-source license has been chosen yet, so please ask before reusing the code.
+**License.** The code is released under the [MIT License](LICENSE). It does not cover the papers in `ieee_paper_latex/`, whose rights stay with the author, or third-party material: the datasets keep their providers' terms, and the SafeML notebook has [its own MIT notice](notebooks/third_party/LICENSE).

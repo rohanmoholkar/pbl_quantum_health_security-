@@ -8,6 +8,7 @@ authors:
     given-names: "Rohan Sanjeev"
     affiliation: "Department of Information Technology, Manipal University Jaipur"
 repository-code: "https://github.com/rohanmoholkar/pbl_quantum_health_security-"
+license: MIT
 keywords:
   - quantum key distribution
   - post-quantum cryptography
