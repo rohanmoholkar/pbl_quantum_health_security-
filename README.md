@@ -81,6 +81,7 @@ make verify       # check papers against results and repeat seeded experiments
 | `make research` | Runs every experiment, then rebuilds tables, figures and papers |
 | `make paper` | Rebuilds numbers, figures and both PDFs from stored results |
 | `make references` | Checks every reference against Crossref, DataCite or its web page |
+| `make test` | Checks the web demo: files served, labels and predictions |
 | `make demo` | Starts the web demo |
 
 ## Web demo
@@ -100,6 +101,7 @@ If the model does not load, run `.venv/bin/python research/build_demo.py --write
 ├── docs/                audit, literature review, methods, limitations, reviews
 ├── blockchain/          original and revised consent contracts
 ├── app.py, web/         web demo
+├── tests/               smoke test for the web demo
 ├── datasets/, models/   CICIDS2017 and the demo model
 ├── simulations/         original scripts, kept for history
 ├── scripts/             original report generators, kept for history

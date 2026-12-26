@@ -4,6 +4,7 @@
 #   make data       download, verify and convert the intrusion-detection data
 #   make research   run every experiment, then tables, figures and paper
 #   make verify     check paper against results, repeat seeded experiments, compile
+#   make test       smoke test of the web demo
 #   make demo       start the web demo on http://localhost:5001
 PY    := .venv/bin/python
 CHAIN := .venv-chain/bin/python
@@ -12,7 +13,7 @@ LOG    = 2>&1 | tee results/logs/$(1).log
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
-.PHONY: setup data research qkd pqc adaptive chain ids references paper verify demo
+.PHONY: setup data research qkd pqc adaptive chain ids references paper verify test demo
 setup:
 	python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 	python3.12 -m venv .venv-chain && .venv-chain/bin/pip install -r research/chain/requirements-chain.txt
@@ -51,5 +52,7 @@ paper:
 	cd ieee_paper_latex && tectonic -X compile main.tex && tectonic -X compile short.tex
 verify:
 	$(PY) research/verify.py
+test:
+	$(PY) tests/test_app.py
 demo:
 	$(PY) app.py
