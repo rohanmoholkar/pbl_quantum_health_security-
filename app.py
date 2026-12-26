@@ -45,7 +45,7 @@ try:
 
 except FileNotFoundError as e:
     print(f"✗ ERROR: Dataset file not found — {e}")
-    print("  Run: python simulations/cicids2017_training.py  to generate test samples first.")
+    print("  Run: git checkout -- datasets/cicids2017  to restore the test samples.")
     X_test = y_test = y_labels = y_binary_from_labels = None
 
 print("Server Ready!")
@@ -98,7 +98,7 @@ def analyze_traffic():
     if model is None or X_test is None:
         return jsonify({
             "status": "error",
-            "message": "Model or dataset not loaded. Run: python research/build_demo.py --write"
+            "message": "Model or dataset not loaded. The server log shows the command that fixes it."
         }), 503
 
     # ── Sample one authentic row ──────────────────────────────
@@ -148,4 +148,4 @@ def analyze_traffic():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5001)
+    app.run(port=5001)  # no debug mode: its debugger can run code

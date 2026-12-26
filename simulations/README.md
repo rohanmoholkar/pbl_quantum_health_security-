@@ -10,6 +10,7 @@ The first version of the project, kept for history. **Results from these scripts
 | `adversarial_robustness.py` | Noise creates impossible traffic | [`research/ids/evasion.py`](../research/ids/evasion.py) |
 | `hybrid_crypto_demo.py` | Illustration without real cryptography | [`research/adaptive/protocol.py`](../research/adaptive/protocol.py) |
 | `blockchain_ehr_demo.py` | In-memory chain without signatures | [`research/chain`](../research/chain) |
+| `ai_demo_interactive.py` | Invents random feature values and prints blocking that never happens | [`app.py`](../app.py), which replays recorded flows |
 | `ai_intrusion_detection.py`, `advanced_ai_intrusion_detection.py` | Use traffic from 1999 | [`research/ids`](../research/ids) |
 
 Run them from the repository root, for example `python simulations/qkd_model.py`.
